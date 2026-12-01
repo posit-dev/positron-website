@@ -230,6 +230,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         color: #949494;
     }
 
+    .download-card .card-note {
+        margin-top: 1rem;
+        margin-bottom: 0;
+        padding-top: 0.75rem;
+        border-top: 1px solid #f0f0f0;
+        font-size: 0.8rem;
+        color: #707073;
+    }
+
 
     .download-card .download-option a.download-link {
         display: flex;
@@ -524,7 +533,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
     const LICENSE_CONSENT_KEY = 'positron-license-accepted';
     const INSTALLER_PREFIX = 'https://cdn.posit.co/positron/releases/';
-    const INSTALLER_EXTENSIONS = ['.exe', '.dmg', '.deb', '.rpm'];
+    const INSTALLER_EXTENSIONS = ['.exe', '.dmg', '.deb', '.rpm', '.zip'];
 
     let licenseDialog = null;
     let pendingDownload = null;
@@ -921,6 +930,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./updating.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Updating Positron</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./windows-portable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Windows Zip and Portable Mode</span></a>
   </div>
 </li>
       </ul>
@@ -1627,6 +1642,12 @@ System install
 </div>
 <p><a href="https://cdn.posit.co/positron/releases/win/x86_64/Positron-2026.11.1-4-Setup-x64.exe" class="download-link"><i class="fa-solid fa-download" aria-hidden="true"></i> 494M</a></p>
 </div>
+<div class="download-option">
+<div class="option-label">
+Portable <span class="option-meta">(.zip)</span>
+</div>
+<p><a href="https://cdn.posit.co/positron/releases/win/x86_64/Positron-win32-2026.11.1-4-x64.zip" class="download-link"><i class="fa-solid fa-download" aria-hidden="true"></i> 735M</a></p>
+</div>
 </div>
 <div class="download-group">
 <p>
@@ -1644,7 +1665,16 @@ System install
 </div>
 <p><a href="https://cdn.posit.co/positron/releases/win/arm64/Positron-2026.11.1-4-Setup-arm64.exe" class="download-link"><i class="fa-solid fa-download" aria-hidden="true"></i> 482M</a></p>
 </div>
+<div class="download-option">
+<div class="option-label">
+Portable <span class="option-meta">(.zip)</span>
 </div>
+<p><a href="https://cdn.posit.co/positron/releases/win/arm64/Positron-win32-2026.11.1-4-arm64.zip" class="download-link"><i class="fa-solid fa-download" aria-hidden="true"></i> 723M</a></p>
+</div>
+</div>
+<p class="card-note">
+The portable .zip runs without installing. See <a href="windows-portable.html">Windows Zip and Portable Mode</a>.
+</p>
 </div>
 <div id="card-linux" class="download-card">
 <h4 class="anchored">
@@ -1696,7 +1726,7 @@ SHA-256 checksums
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Platform</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Installer</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">File</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Size</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">SHA-256</th>
 </tr>
@@ -1715,16 +1745,28 @@ SHA-256 checksums
 <td style="text-align: left;"><span class="checksum" onclick="copyChecksum('98a9ced6352000103b3779c9d74aebdee28bc2c6666a51460184185d888a1eea', this)" title="Click to copy full checksum">98a9ced</span></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Windows 10, 11 x64 (portable zip)</td>
+<td style="text-align: left;"><a href="https://cdn.posit.co/positron/releases/win/x86_64/Positron-win32-2026.11.1-4-x64.zip">Positron-win32-2026.11.1-4-x64.zip</a></td>
+<td style="text-align: left;">735M</td>
+<td style="text-align: left;"><span class="checksum" onclick="copyChecksum('9316c072e5f97a63da18a6b5869f95583296304995e7368e63d4ee18e6dc18ec', this)" title="Click to copy full checksum">9316c07</span></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Windows 11 arm64 (system level install)</td>
 <td style="text-align: left;"><a href="https://cdn.posit.co/positron/releases/win/arm64/Positron-2026.11.1-4-Setup-arm64.exe">Positron-2026.11.1-4-Setup-arm64.exe</a></td>
 <td style="text-align: left;">482M</td>
 <td style="text-align: left;"><span class="checksum" onclick="copyChecksum('3bc9aead657865f896fb29ea953f2bdfb7852fd5e6f40e068f1f41704c405047', this)" title="Click to copy full checksum">3bc9aea</span></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Windows 11 arm64 (user level install)</td>
 <td style="text-align: left;"><a href="https://cdn.posit.co/positron/releases/win/arm64/Positron-2026.11.1-4-UserSetup-arm64.exe">Positron-2026.11.1-4-UserSetup-arm64.exe</a></td>
 <td style="text-align: left;">482M</td>
 <td style="text-align: left;"><span class="checksum" onclick="copyChecksum('39946181f10983593ebccfe4126c9ecf7fec1d2efcae194327e41a065ee050fd', this)" title="Click to copy full checksum">3994618</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Windows 11 arm64 (portable zip)</td>
+<td style="text-align: left;"><a href="https://cdn.posit.co/positron/releases/win/arm64/Positron-win32-2026.11.1-4-arm64.zip">Positron-win32-2026.11.1-4-arm64.zip</a></td>
+<td style="text-align: left;">723M</td>
+<td style="text-align: left;"><span class="checksum" onclick="copyChecksum('82050a44e28a82332b882038642bf7da44ce9661c0db68ad267eb4d1612b4f42', this)" title="Click to copy full checksum">82050a4</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">MacOS 11.0+ (arm64/Apple Silicon)</td>

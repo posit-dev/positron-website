@@ -37,6 +37,10 @@ System install
 
 [ 494M](https://cdn.posit.co/positron/releases/win/x86_64/Positron-2026.11.1-4-Setup-x64.exe)
 
+Portable (.zip)
+
+[ 735M](https://cdn.posit.co/positron/releases/win/x86_64/Positron-win32-2026.11.1-4-x64.zip)
+
 **ARM64** (Windows 11)
 
 User install
@@ -46,6 +50,12 @@ User install
 System install
 
 [ 482M](https://cdn.posit.co/positron/releases/win/arm64/Positron-2026.11.1-4-Setup-arm64.exe)
+
+Portable (.zip)
+
+[ 723M](https://cdn.posit.co/positron/releases/win/arm64/Positron-win32-2026.11.1-4-arm64.zip)
+
+The portable .zip runs without installing. See [Windows Zip and Portable Mode](windows-portable.llms.md).
 
 ####  Linux
 
@@ -71,12 +81,14 @@ System install
 
 SHA-256 checksums
 
-| Platform | Installer | Size | SHA-256 |
+| Platform | File | Size | SHA-256 |
 |:---|:---|:---|:---|
 | Windows 10, 11 x64 (system level install) | [Positron-2026.11.1-4-Setup-x64.exe](https://cdn.posit.co/positron/releases/win/x86_64/Positron-2026.11.1-4-Setup-x64.exe) | 494M | 48d5110 |
 | Windows 10, 11 x64 (user level install) | [Positron-2026.11.1-4-UserSetup-x64.exe](https://cdn.posit.co/positron/releases/win/x86_64/Positron-2026.11.1-4-UserSetup-x64.exe) | 494M | 98a9ced |
+| Windows 10, 11 x64 (portable zip) | [Positron-win32-2026.11.1-4-x64.zip](https://cdn.posit.co/positron/releases/win/x86_64/Positron-win32-2026.11.1-4-x64.zip) | 735M | 9316c07 |
 | Windows 11 arm64 (system level install) | [Positron-2026.11.1-4-Setup-arm64.exe](https://cdn.posit.co/positron/releases/win/arm64/Positron-2026.11.1-4-Setup-arm64.exe) | 482M | 3bc9aea |
 | Windows 11 arm64 (user level install) | [Positron-2026.11.1-4-UserSetup-arm64.exe](https://cdn.posit.co/positron/releases/win/arm64/Positron-2026.11.1-4-UserSetup-arm64.exe) | 482M | 3994618 |
+| Windows 11 arm64 (portable zip) | [Positron-win32-2026.11.1-4-arm64.zip](https://cdn.posit.co/positron/releases/win/arm64/Positron-win32-2026.11.1-4-arm64.zip) | 723M | 82050a4 |
 | MacOS 11.0+ (arm64/Apple Silicon) | [Positron-2026.11.1-4-arm64.dmg](https://cdn.posit.co/positron/releases/mac/arm64/Positron-2026.11.1-4-arm64.dmg) | 881M | 50617f1 |
 | MacOS 11.0+ (x64/Intel) | [Positron-2026.11.1-4-x64.dmg](https://cdn.posit.co/positron/releases/mac/x64/Positron-2026.11.1-4-x64.dmg) | 911M | 2ab487e |
 | Debian-based Linux x64 (Ubuntu 20+) | [Positron-2026.11.1-4-x64.deb](https://cdn.posit.co/positron/releases/deb/x86_64/Positron-2026.11.1-4-x64.deb) | 507M | 3569815 |

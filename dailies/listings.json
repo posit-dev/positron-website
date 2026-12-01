@@ -1,18 +1,23 @@
 [
   {
-    "listing": "/welcome.html",
+    "listing": "/features.html",
     "items": []
   },
   {
-    "listing": "/tutorials.html",
-    "items": [
-      "/tutorial-get-started-ipynb.html",
-      "/tutorial-migrate-from-vscode.html",
-      "/tutorial-ai-notebooks.html",
-      "/tutorial-get-started-quarto.html",
-      "/tutorial-migrate-from-rstudio.html",
-      "/tutorial-ai-quarto.html"
-    ]
+    "listing": "/assistant-getting-started.html",
+    "items": []
+  },
+  {
+    "listing": "/ai-features.html",
+    "items": []
+  },
+  {
+    "listing": "/assistant.html",
+    "items": []
+  },
+  {
+    "listing": "/language-guides.html",
+    "items": []
   },
   {
     "listing": "/older-releases.html",
@@ -36,23 +41,18 @@
     ]
   },
   {
-    "listing": "/language-guides.html",
-    "items": []
+    "listing": "/tutorials.html",
+    "items": [
+      "/tutorial-get-started-ipynb.html",
+      "/tutorial-migrate-from-vscode.html",
+      "/tutorial-ai-notebooks.html",
+      "/tutorial-get-started-quarto.html",
+      "/tutorial-migrate-from-rstudio.html",
+      "/tutorial-ai-quarto.html"
+    ]
   },
   {
-    "listing": "/assistant.html",
-    "items": []
-  },
-  {
-    "listing": "/ai-features.html",
-    "items": []
-  },
-  {
-    "listing": "/assistant-getting-started.html",
-    "items": []
-  },
-  {
-    "listing": "/features.html",
+    "listing": "/welcome.html",
     "items": []
   }
 ]
