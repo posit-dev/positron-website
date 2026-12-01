@@ -94,7 +94,6 @@ website:
           contents:
             - welcome.qmd
             - download.qmd
-            - windows-portable.qmd
         - section: "Configuration"
           contents:
             - keyboard-shortcuts.qmd
@@ -102,6 +101,7 @@ website:
             - git.qmd
             - extensions.qmd
             - updating.qmd
+            - windows-portable.qmd
         - section: "User Interface"
           href: layout.qmd
           contents:

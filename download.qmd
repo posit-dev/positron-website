@@ -165,7 +165,7 @@ cat('<div class="download-cards">
 ', dl$win_zip_arm64, '
 </div>
 </div>
-<p class="card-note">The portable .zip runs without installing. See <a href="windows-portable.html">Windows zip and portable mode</a>.</p>
+<p class="card-note">The portable .zip runs without installing. See <a href="windows-portable.html">Windows Zip and Portable Mode</a>.</p>
 </div>
 
 <div id="card-linux" class="download-card">
