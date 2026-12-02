@@ -177,7 +177,7 @@ Run _Posit Assistant: Configure AI Providers_ from the Command Palette. Under **
 :::
 
 ::: {.callout-note}
-GitHub Copilot Agent is in preview. For account requirements, see [Agent engines](https://assistant.posit.co/docs/getting-started/agent-engines/) in the Posit Assistant documentation.
+GitHub Copilot Agent is in preview. For account requirements, see [GitHub Copilot Agent](https://assistant.posit.co/docs/getting-started/agent-engines/#github-copilot-agent) in the Posit Assistant documentation.
 :::
 
 Positron also does not have inline chat, so {{< kbd mac=Command-I win=Ctrl-I linux=Ctrl-I >}} does not open a chat in the editor, a notebook, or the terminal. Ask Posit Assistant in the chat pane instead.
