@@ -26,6 +26,12 @@ Beyond your active files, selected code, and project structure, Posit Assistant 
 
 To learn how to enable it and get set up, visit the [Get Started guide](assistant-getting-started.qmd).
 
+::: {.callout-note}
+## Looking for inline chat?
+
+Positron no longer has inline chat, which opened a small chat in the editor, a notebook, or the terminal. It went away with the GitHub Copilot Chat extension, which Positron no longer includes. Use the Posit Assistant chat pane instead.
+:::
+
 ## Features
 
 Posit Assistant has a rich set of features with the highlights listed below.

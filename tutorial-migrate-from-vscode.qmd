@@ -180,6 +180,8 @@ Run _Posit Assistant: Configure AI Providers_ from the Command Palette. Under **
 GitHub Copilot Agent is in preview. For account requirements, see [Agent engines](https://assistant.posit.co/docs/getting-started/agent-engines/) in the Posit Assistant documentation.
 :::
 
+Positron also does not have inline chat, so {{< kbd mac=Command-I win=Ctrl-I linux=Ctrl-I >}} does not open a chat in the editor, a notebook, or the terminal. Ask Posit Assistant in the chat pane instead.
+
 # Let Positron manage your Python environments
 
 In VS Code you often install a Python version yourself and then point the editor at it. Positron can do more of this for you.
