@@ -156,7 +156,7 @@ PR conventions from past patch releases:
 
 ## 7. After the PR merges
 
-Merging does not publish positron.posit.co. A merge to `main` republishes positron.posit.co/dailies only. Patches publish the same way monthly releases do: the [Release Documentation Bundles](https://github.com/posit-dev/positron-website/actions/workflows/release-docs-bundles.yml) workflow builds from `main`, reads `RELEASE_VERSION` from `_environment`, and publishes the rendered site to the root of `gh-pages`. So this PR has to merge before that workflow runs.
+Merging does not publish positron.posit.co. A merge to `main` republishes positron.posit.co/dailies only. Patches publish the same way monthly releases do: the [Release Documentation Bundles](https://github.com/posit-dev/positron-builds/actions/workflows/website-release-docs-bundles.yml) workflow in positron-builds builds from `main`, reads `RELEASE_VERSION` from `_environment`, and starts `publish-release-site.yml` in this repository, which publishes the rendered site to the root of `gh-pages`. So this PR has to merge before that workflow runs.
 
 ⏸ Tell the user this step is still outstanding once the PR merges. Leave the workflow run to them.
 

@@ -6,7 +6,7 @@ project:
   resources:
     # Videos are served from cdn.posit.co, never from the built site. Excluding
     # them here keeps them out of every profile's output and out of the docs
-    # bundles published by release-docs-bundles.yml. See videos/README.md.
+    # bundles published by website-release-docs-bundles.yml in positron-builds. See videos/README.md.
     - "!videos/**"
 
 execute:
