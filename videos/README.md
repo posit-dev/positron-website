@@ -11,18 +11,20 @@ and pages load them from the CDN instead.
 
 ## How these reach the CDN
 
-When a change under `videos/` is merged to `main`, the
-[`publish-videos.yml`](../.github/workflows/publish-videos.yml) workflow syncs
-this directory to S3 and invalidates the CloudFront cache. The sync is additive:
-it uploads new or changed files and never deletes existing ones. You can also
-run the workflow manually from the Actions tab once you have write access.
+After a change under `videos/` is merged to `main`, start the
+[`website-publish-assets-videos.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-publish-assets-videos.yml)
+workflow in `posit-dev/positron-builds` (a private repository) and select
+"videos". It syncs this directory to S3 and invalidates the CloudFront cache.
+The sync is additive: it uploads new or changed files and never deletes existing
+ones. The workflow does not run on a merge: this repository is public, so the
+AWS roles do not trust it.
 
 Videos publish to the `releases` channel only. They are evergreen and identical
 across channels, so the dailies build references these same URLs.
 
-Because assets publish on merge, **a PR that adds a new video will show a broken
-player in its Netlify preview** until the change lands on `main`. Merge the
-video first, then write the page that uses it, the same way
+Because videos publish from `main`, **a PR that adds a new video will show a broken
+player in its Netlify preview** until the change lands on `main` and the workflow
+has run. Merge the video first, start the workflow, then write the page that uses it, the same way
 `release-notes/assets/` works.
 
 ## Referencing a video

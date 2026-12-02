@@ -75,7 +75,7 @@ Key formatting rules:
 
 Two sites are published from the `gh-pages` branch, and **merging to `main` does not update the released site**:
 
-- **positron.posit.co** (the root of `gh-pages`) serves the released docs. Only `release-docs-bundles.yml` publishes here, and only when `release_channel` is `releases`, so the site changes when we ship a release or a patch, not when a PR merges.
+- **positron.posit.co** (the root of `gh-pages`) serves the released docs. Only `publish-release-site.yml` publishes here. The Release Documentation Bundles workflow in `posit-dev/positron-builds` starts it, and only when `release_channel` is `releases`, so the site changes when we ship a release or a patch, not when a PR merges.
 - **positron.posit.co/dailies** serves the docs for the in-development version. `build-and-deploy.yml` republishes it from `main` on every merge.
 
 Both live on one branch. The root publish preserves `dailies/` and `CNAME`; the dailies publish writes only into `dailies/`. The two jobs share the `gh-pages-deploy` concurrency group, so a release publish and a merge to `main` queue instead of overwriting each other.
@@ -85,11 +85,15 @@ A fix to the released site therefore needs a release publish, not a merge. Land 
 GitHub Actions:
 
 - `build-and-deploy.yml`: renders on every PR and every push to `main`. PRs get a Netlify deploy preview at `pr-<n>--positron-website-preview.netlify.app`; fork PRs get no preview, because they cannot read secrets. Pushes to `main` also render the dailies overlay and publish it to `gh-pages` under `dailies/`.
-- `release-docs-bundles.yml`: builds the versioned docs bundles for the GitHub release and S3, and publishes the rendered `_site` to the `gh-pages` root.
+- `publish-release-site.yml`: renders the released docs and publishes `_site` to the `gh-pages` root. It uses no secret. The docs bundles workflow in positron-builds starts it for a `releases` run.
 - `lint.yml`: URL checking on PRs, plus the script tests for the redirect stubs and the LLM bundles.
-- `publish-release-notes.yml`: manual workflow for S3/CloudFront deployment of the release notes markdown.
-- `publish-release-notes-assets.yml`: syncs `release-notes/assets/` (images, GIFs) to S3/CloudFront. Runs automatically when assets change on `main`, plus manual dispatch. See `release-notes/assets/README.md`.
-- `publish-videos.yml`: syncs `videos/` to the CDN. See "Videos" below.
+
+The workflows that write to S3 and CloudFront are in `posit-dev/positron-builds`, a private repository, because this repository is public and no AWS role trusts it. Each one checks out this repository and is started by hand from the Actions page of positron-builds:
+
+- [`website-release-docs-bundles.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-release-docs-bundles.yml) (Release Documentation Bundles): builds the versioned docs bundles for the GitHub release and S3. For a `releases` run it also starts `publish-release-site.yml` here.
+- [`website-publish-release-notes.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-publish-release-notes.yml): uploads the release notes markdown.
+- [`website-publish-assets-videos.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-publish-assets-videos.yml): syncs `release-notes/assets/` and `videos/` to the CDN. **It does not run on a merge.** Start it after the merge. See `release-notes/assets/README.md` and "Videos" below.
+- [`website-update-all-releases-json.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-update-all-releases-json.yml): updates the Workbench `all-releases.json` files.
 
 Netlify now serves PR previews only. It no longer builds or serves production.
 
@@ -101,10 +105,10 @@ GitHub Pages does not read `_redirects`, but it stays the single source of truth
 
 **Read `videos/README.md` before adding, replacing, or referencing a video.** It is the authoritative reference; the summary here is only so you know the shape of the workflow.
 
-Videos are **not served by the docs site**. They are published to `cdn.posit.co` by `.github/workflows/publish-videos.yml` and referenced from pages by absolute CDN URL. Adding one is a three-step sequence, and the order matters:
+Videos are **not served by the docs site**. They are published to `cdn.posit.co` by the `website-publish-assets-videos.yml` workflow in positron-builds and referenced from pages by absolute CDN URL. Adding one is a three-step sequence, and the order matters:
 
 1. **Encode and add the file** to `videos/` (cap at 1600px/30fps, drop silent audio tracks, use `-movflags +faststart`), then run `bash videos/generate-posters.sh` to make its poster frame. Check the poster is a sensible thumbnail rather than a splash screen or empty editor; add a per-file offset in the script if not.
-2. **Merge that change to `main` first.** Publishing happens on merge, so a PR that adds a video and the page using it in one go will show a broken player in its Netlify preview.
+2. **Merge that change to `main` first, then start the publish workflow in positron-builds.** The workflow publishes from `main`, so a PR that adds a video and the page using it in one go will show a broken player in its Netlify preview.
 3. **Then reference it** with the `cdn-video` shortcode, writing both the video and poster URLs out in full:
 
 ```

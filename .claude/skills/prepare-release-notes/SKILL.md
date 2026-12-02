@@ -160,6 +160,6 @@ Once the image looks right, convert the temporary preview reference into the com
 
 ## 5. How the asset reaches the CDN
 
-You do not upload assets by hand. When a change under `release-notes/assets/` merges to `main`, the `publish-release-notes-assets.yml` workflow syncs the directory to S3 and invalidates CloudFront (additive sync, never deletes). See `release-notes/assets/README.md`.
+You do not upload assets by hand. After a change under `release-notes/assets/` merges to `main`, someone starts the `website-publish-assets-videos.yml` workflow in positron-builds, which syncs the directory to S3 and invalidates CloudFront (additive sync, never deletes). It does not run on a merge; tell the user that this step is outstanding. See `release-notes/assets/README.md`.
 
 This means you can also work in two steps if you want to preview the *real* CDN rendering rather than the in-product approximation: merge an assets-only change first so the file goes live on the CDN, then author `next.md` against the live URL. Either order is fine.

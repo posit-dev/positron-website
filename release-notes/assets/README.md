@@ -6,16 +6,17 @@ notes that use them.
 
 ## How these reach the CDN
 
-When a change under `release-notes/assets/` is merged to `main`, the
-[`publish-release-notes-assets.yml`](../../.github/workflows/publish-release-notes-assets.yml)
-workflow syncs this directory to S3 and invalidates the CloudFront cache. The
-sync is additive: it uploads new or changed files and never deletes existing
-ones. You can also run the workflow manually from the Actions tab (for example,
-to publish to the `staging` or `dailies` channel) once you have write access.
+After a change under `release-notes/assets/` is merged to `main`, start the
+[`website-publish-assets-videos.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-publish-assets-videos.yml)
+workflow in `posit-dev/positron-builds` (a private repository) and select
+"assets". It syncs this directory to S3 and invalidates the CloudFront cache.
+The sync is additive: it uploads new or changed files and never deletes existing
+ones. The workflow does not run on a merge: this repository is public, so the
+AWS roles do not trust it. To publish to the `staging` or `dailies` channel,
+select that channel when you start the workflow.
 
-Because assets publish on merge, you can merge an assets-only change first, then
-author the release notes against the live CDN URL and preview the real
-rendering.
+You can merge an assets-only change first, start the workflow, then author the
+release notes against the live CDN URL and preview the real rendering.
 
 ## Naming and referencing
 
