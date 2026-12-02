@@ -88,7 +88,7 @@ GitHub Actions:
 - `publish-release-site.yml`: renders the released docs and publishes `_site` to the `gh-pages` root. It uses no secret. The docs bundles workflow in positron-builds starts it for a `releases` run.
 - `lint.yml`: URL checking on PRs, plus the script tests for the redirect stubs and the LLM bundles.
 
-The workflows that write to S3 and CloudFront are in `posit-dev/positron-builds`, a private repository, because this repository is public and no AWS role trusts it. Each one checks out this repository and is started by hand from the Actions page of positron-builds:
+The workflows that write to S3 and CloudFront are in `posit-dev/positron-builds`, an internal repository, because this repository is public and no AWS role trusts it. Each one checks out this repository and is started by hand from the Actions page of positron-builds:
 
 - [`website-release-docs-bundles.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-release-docs-bundles.yml) (Release Documentation Bundles): builds the versioned docs bundles for the GitHub release and S3. For a `releases` run it also starts `publish-release-site.yml` here.
 - [`website-publish-release-notes.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-publish-release-notes.yml): uploads the release notes markdown.

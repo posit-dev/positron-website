@@ -138,7 +138,8 @@ jobs:
     # Shared with the publish-site job in publish-release-site.yml: two
     # workflows now write to gh-pages, and both push with --force, so a release
     # publish overlapping a merge to main could drop the other's commit. Queue
-    # them instead of cancelling, so neither publish is lost.
+    # them instead of cancelling. GitHub keeps one pending run per group: a
+    # third run cancels a waiting one, and positron-builds reports that failure.
     concurrency: gh-pages-deploy
     permissions:
       contents: write

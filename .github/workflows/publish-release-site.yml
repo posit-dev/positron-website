@@ -14,7 +14,7 @@ on:
         required: false
         type: string
       ref:
-        description: 'Branch or tag to build the docs from. Leave as main except when publishing a fix to the already-released site from a backport branch.'
+        description: 'Branch, tag or commit to build the docs from. The docs bundles workflow in positron-builds passes the commit that it built.'
         required: false
         type: string
         default: main

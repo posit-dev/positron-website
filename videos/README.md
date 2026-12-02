@@ -13,7 +13,7 @@ and pages load them from the CDN instead.
 
 After a change under `videos/` is merged to `main`, start the
 [`website-publish-assets-videos.yml`](https://github.com/posit-dev/positron-builds/actions/workflows/website-publish-assets-videos.yml)
-workflow in `posit-dev/positron-builds` (a private repository) and select
+workflow in `posit-dev/positron-builds` (an internal repository) and select
 "videos". It syncs this directory to S3 and invalidates the CloudFront cache.
 The sync is additive: it uploads new or changed files and never deletes existing
 ones. The workflow does not run on a merge: this repository is public, so the
