@@ -14,7 +14,7 @@ For what each provider needs and how to sign in, see [Providers](https://assista
 | Anthropic | {{< fa check >}} | |
 | Databricks [Preview]{.provider-badge .preview} | {{< fa check >}} | |
 | DeepSeek | {{< fa check >}} | |
-| GitHub Copilot [Preview]{.provider-badge .preview} | {{< fa check >}} | {{< fa check >}} |
+| GitHub Copilot [Preview]{.provider-badge .preview} | | {{< fa check >}} |
 | Google Gemini | {{< fa check >}} | |
 | Google Vertex AI (Gemini Enterprise Agent Platform) [Preview]{.provider-badge .preview} | {{< fa check >}} | |
 | LiteLLM [Preview]{.provider-badge .preview} | {{< fa check >}} | |
@@ -27,6 +27,8 @@ For what each provider needs and how to sign in, see [Providers](https://assista
 | OpenRouter | {{< fa check >}} | |
 | Portkey [Preview]{.provider-badge .preview} | {{< fa check >}} | |
 | Snowflake Cortex | {{< fa check >}} | |
+
+To chat with GitHub Copilot models, connect the **GitHub Copilot Agent** engine under **Agent engines** on the same screen. See [Agent engines](https://assistant.posit.co/docs/getting-started/agent-engines/) in the Posit Assistant documentation.
 
 If your provider is not listed, add a [custom provider](https://assistant.posit.co/docs/getting-started/providers/#custom-providers). It can use any of the provider types above, so you can connect a company gateway, a second account on the same provider, or a local model server.
 

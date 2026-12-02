@@ -1,6 +1,6 @@
 ---
 title: "Get started"
-description: "Set up AI assistance in Positron: configure a language model provider such as Posit AI Pass, Anthropic, or GitHub Copilot, then use AI features in Positron, such as Posit Assistant."
+description: "Set up AI assistance in Positron: configure a language model provider such as Posit AI Pass, Anthropic, or OpenAI, then use AI features in Positron, such as Posit Assistant."
 listing:
   - id: ai-features
     type: custom

@@ -99,7 +99,7 @@ The _Positron MCP: Add to Coding Agent_ command can configure these agents:
 
 Configuration in your home directory applies to the agent wherever you run it. Outside a Positron folder, the agent sees the Positron server but can't reach any sessions.
 
-Claude Code and Codex share their configuration between their CLIs and their Positron extensions, so both work. Agents that use Positron's built-in MCP support, such as GitHub Copilot chat, find the server without any setup.
+Claude Code and Codex share their configuration between their CLIs and their Positron extensions, so both work.
 
 ## Connect other agents
 

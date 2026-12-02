@@ -23,7 +23,7 @@ To turn off all Positron AI features at once, set [`ai.enabled`](positron://sett
 - Console Fix & Explain
 - Quarto AI actions (the **Ask Assistant** button)
 - Quarto Fix & Explain
-- GitHub Copilot (Chat, Completions)
+- GitHub Copilot completions
 - Git commit message generation
 
 ### Turn off a specific feature
@@ -43,12 +43,6 @@ To disable a specific feature without affecting others:
 ## Turn a provider on or off
 
 Positron shows every provider by default. To hide one, or to allow only a specific set, edit [`providers.json`](assistant-providers.qmd#provider-configuration-file).
-
-## GitHub Copilot chat {#github-copilot-chat}
-
-Positron hides the GitHub Copilot chat interface by default, since Posit Assistant is the default chat experience in Positron. To show the GitHub Copilot chat UI again, set [`chat.disableAIFeatures`](positron://settings/chat.disableAIFeatures) to `false`.
-
-Regardless of that setting, GitHub Copilot [ghost-text completions and NES](assistant-completions.qmd#github-copilot) are available once you [connect GitHub Copilot as a provider](assistant-providers.qmd).
 
 ## Check your AI configuration
 
