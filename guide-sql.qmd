@@ -90,9 +90,11 @@ The ggsql extension also has a setting for `.sql` files:
 
 ## Current limitations
 
-SQL support is experimental, and it has some limitations today:
+SQL support has some limitations today:
 
-- Support for SQL in [Quarto](quarto.qmd) documents is limited. `{sql}` cells get completions, warnings, and hover, but you cannot run them in Positron. [Follow along on GitHub](https://github.com/posit-dev/positron/issues/17114) for improvements.
+- In a [Quarto](quarto.qmd) document that renders with knitr, `{sql}` cells get completions, warnings, and hover, but they do not run in ggsql. Instead, knitr runs them with R when you preview or render the document.
+- In Quarto documents, Positron does not warn about unknown table names in SQL cells, because it reads each cell alone. A table that an earlier cell creates is not in the schema yet.
+- DuckDB lets only one process open a database file with write access. If a DuckDB connection with write access is open in Data Connections or in another session, ggsql cannot connect to that file. Positron shows how to resolve the conflict. Read-only DuckDB connections, the default, can share the file with ggsql 0.6.0 or later.
 - The Positron SQL parser does not cover the full grammar of every database, so some valid SQL shows a syntax warning. For example, the DuckDB `ASOF JOIN` and `USING SAMPLE` clauses show a warning even though they run.
 - For very large databases, Positron reads only part of the schema. Completions can be missing some tables, and Positron does not warn about unknown table names for that connection.
 
