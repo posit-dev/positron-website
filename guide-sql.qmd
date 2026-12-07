@@ -78,7 +78,7 @@ We know that these options are not a good fit for every workflow. Tell us how yo
 
 ## Settings
 
-- [`sql.enabled`](positron://settings/sql.enabled): Turn on SQL support. Disabled by default.
+- [`sql.enabled`](positron://settings/sql.enabled): Turn on SQL support. Enabled by default.
 - [`sql.dialect`](positron://settings/sql.dialect): The SQL dialect used to parse `.sql` files. **Automatic** (the default) follows each file's data connection. Choose a dialect to use it for every file.
 - [`sql.diagnostics.enabled`](positron://settings/sql.diagnostics.enabled): Show warnings for syntax problems and unknown names in SQL files. Turning this off removes both kinds of warning. Enabled by default.
 - [`sql.diagnostics.unknownNames`](positron://settings/sql.diagnostics.unknownNames): Show a warning for table and column names that are not in the file's data connection. Turning this off keeps the syntax warnings. Enabled by default.
