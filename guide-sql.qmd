@@ -7,10 +7,6 @@ SQL support in Positron builds on [Data Connections](data-connections.qmd). When
 
 You can also run the statement under the cursor with {{< kbd mac=Command-Enter win=Ctrl-Enter linux=Ctrl-Enter >}}, as you do in [Python](guide-python.qmd) and [R](guide-r.qmd). Statements run in a [ggsql](https://ggsql.org) console connected to the file's database.
 
-::: {.callout-important}
-SQL support is an experimental feature. Enable the [`sql.enabled`](positron://settings/sql.enabled) setting to turn it on.
-:::
-
 ## Choose a connection for a file
 
 Each `.sql` file uses one data connection. The connection determines which tables and columns Positron offers and the SQL dialect it uses to parse the file.
@@ -58,6 +54,27 @@ If a statement does not run, Positron shows a notification with the reason, for 
 ### Supported databases
 
 You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections. ggsql reaches PostgreSQL and Redshift through ODBC, so you also need the ODBC driver for that database installed.
+
+### Passwords and other credentials
+
+Data Connections keeps passwords, tokens, and connection strings that you enter in secure storage. It uses them to browse the database, but it does not give them to ggsql. When Positron connects a ggsql console to a file's database, it sends a `-- @connect:` line without these values. If the database needs a password, the connection fails and the **Console** shows the error from the driver.
+
+The ggsql kernel gives the connection details to the database driver as they are. It does not get values from your R or Python session, and it does not replace environment variable names in a connection string with their values. To connect without typing a password in your SQL file, use one of these options:
+
+- **Passwordless authentication**: Single sign-on (SSO), cloud identity, and the managed credentials of a Posit Workbench session do not need a password in the connection. Ask your database administrator which methods your database supports.
+- **Credentials in a data source name (DSN)**: Add the user and password to the data source definition in your `odbc.ini` file. Make the file readable only by you, for example with `chmod 600 ~/.odbc.ini` on macOS and Linux. Then, name only the DSN in the connection:
+
+  ```sql
+  -- @connect: odbc://DSN=StateDW
+  ```
+
+- **Driver credential files**: Some drivers read credentials from their own configuration. For example, the PostgreSQL ODBC driver can read a password from a `.pgpass` file or the `PGPASSWORD` environment variable. Refer to the documentation for your driver.
+
+If you write a password in a `-- @connect:` line, it is in plain text in your file. Do not commit that file to version control or share it.
+
+::: {.callout-note}
+We know that these options are not a good fit for every workflow. Tell us how you connect to your databases and what you need from Positron in [this GitHub issue](https://github.com/posit-dev/positron/issues/17498).
+:::
 
 ## Settings
 
