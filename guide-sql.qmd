@@ -40,6 +40,12 @@ Positron does not bundle ggsql. To execute SQL code, [install the ggsql extensio
 
 To run SQL, place the cursor in a statement and press {{< kbd mac=Command-Enter win=Ctrl-Enter linux=Ctrl-Enter >}}. Positron runs that statement only, even if it spans several lines, and then moves the cursor to the next statement. To run part of a statement, or several statements at once, select the text first. You can also run _SQL: Run SQL Statement_ from the Command Palette.
 
+You can also run SQL with these shortcuts:
+
+- {{< kbd mac=Option-Enter win=Alt-Enter linux=Alt-Enter >}}: Run the statement under the cursor, and keep the cursor where it is.
+- {{< kbd mac=Command-Alt-Home win=Ctrl-Alt-Home linux=Ctrl-Alt-Home >}}: Run all statements from the start of the file to the current line.
+- {{< kbd mac=Command-Alt-End win=Ctrl-Alt-End linux=Ctrl-Alt-End >}}: Run all statements from the current line to the end of the file.
+
 Statements run in a ggsql console connected to the file's database:
 
 - If a ggsql console is already connected to that database, the statement runs there.
@@ -76,6 +82,25 @@ If you write a password in a `-- @connect:` line, it is in plain text in your fi
 We know that these options are not a good fit for every workflow. Tell us how you connect to your databases and what you need from Positron in [this GitHub issue](https://github.com/posit-dev/positron/issues/17498).
 :::
 
+## SQL in Quarto documents
+
+In [Quarto](quarto.qmd) documents, `{sql}` and `{ggsql}` cells get the same completions, hover, and warnings as `.sql` files. These cells run in a ggsql console, as `.sql` files do.
+
+To choose the database for a cell, start the cell with a `-- @connect:` line. A cell without a `-- @connect:` line uses the database of the nearest cell above it that has one, and skips cells with `eval: false`. A cell above all `-- @connect:` lines uses an in-memory DuckDB database.
+
+````markdown
+```{sql}
+-- @connect: duckdb://sales.duckdb
+SELECT region, SUM(amount) AS total
+FROM orders
+GROUP BY region
+```
+````
+
+A relative path to a DuckDB or SQLite file starts from the folder of the document. To get the `-- @connect:` line for a data connection, right-click the connection in the **Data Connections** view and choose **Connect With**, then **ggsql**.
+
+In a document that renders with knitr, such as a document with `{r}` cells, `{sql}` cells do not run in ggsql. Instead, knitr runs them with R when you preview or render the document. Positron still gives completions, hover, and warnings for these cells, from the open data connection.
+
 ## Settings
 
 - [`sql.enabled`](positron://settings/sql.enabled): Turn on SQL support. Enabled by default.
@@ -92,7 +117,6 @@ The ggsql extension also has a setting for `.sql` files:
 
 SQL support has some limitations today:
 
-- In a [Quarto](quarto.qmd) document that renders with knitr, `{sql}` cells get completions, warnings, and hover, but they do not run in ggsql. Instead, knitr runs them with R when you preview or render the document.
 - In Quarto documents, Positron does not warn about unknown table names in SQL cells, because it reads each cell alone. A table that an earlier cell creates is not in the schema yet.
 - DuckDB lets only one process open a database file with write access. If a DuckDB connection with write access is open in Data Connections or in another session, ggsql cannot connect to that file. Positron shows how to resolve the conflict. Read-only DuckDB connections, the default, can share the file with ggsql 0.6.0 or later.
 - The Positron SQL parser does not cover the full grammar of every database, so some valid SQL shows a syntax warning. For example, the DuckDB `ASOF JOIN` and `USING SAMPLE` clauses show a warning even though they run.
