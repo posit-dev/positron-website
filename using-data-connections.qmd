@@ -36,7 +36,7 @@ Collapsing a connection disconnects it, unless you have Data Explorer tabs open 
 
 When your R or Python code opens a database connection, the connection shows in the **Data Connections** view as a connected row. The row shows the name of the connection and the session that owns it, for example "SQLiteConnection · R 4.6.0 · RSQLite". Expand the row to browse its schemas, tables, and columns, and double-click a table to preview it in the Data Explorer. For a Python connection, you can also select the database icon in the [Variables pane](variables-pane.qmd) to show its row.
 
-The connection belongs to your R or Python session, so collapsing the row, a refresh, or a window reload does not close it. To close the connection, choose **Disconnect** from the row's actions menu. Positron then closes the connection in your session.
+The connection belongs to your R or Python session, so collapsing the row, a refresh, or a window reload does not close it. To close the connection, choose **Disconnect** from the **Actions** menu of the row. Positron then closes the connection in your session.
 
 If you change the database from code, the row might not update. For example, `DBI::dbWriteTable()` in R does not tell Positron about the new table. Select **Refresh** to read the database again.
 
@@ -67,7 +67,7 @@ Right-click a connection, or select its {{< fa ellipsis >}} **Actions** menu, to
 - **Hide**: Hide a detected connection that you do not wish to use. Hiding closes the connection and any Data Explorer tabs open on it, and Positron asks for confirmation first if tabs are open. A hidden connection stays hidden after a reload.
 - **Disconnect**: Close a live connection. For a connection that your R or Python code opened, Positron closes the connection in your session.
 
-While some connections are hidden, the top of the view shows a button with the number of hidden connections. Select it, or run _Data Connections: Show Hidden Connections_ from the Command Palette, to show hidden connections again.
+While you have hidden connections, the top of the view shows a button with the number of hidden connections. Select it, or run _Data Connections: Show Hidden Connections_ from the Command Palette, to show hidden connections again.
 
 Select the {{< fa arrows-rotate >}} **Refresh All** button at the top of the view to reload every expanded connection at once.
 
