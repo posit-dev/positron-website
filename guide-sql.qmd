@@ -89,7 +89,7 @@ In [Quarto](quarto.qmd) documents, `{sql}` and `{ggsql}` cells get the same comp
 To choose the database for a cell, start the cell with a `-- @connect:` line. A cell without a `-- @connect:` line uses the database of the nearest cell above it that has one, and skips cells with `eval: false`. A cell above all `-- @connect:` lines uses an in-memory DuckDB database.
 
 ````markdown
-```{sql}
+```{{sql}}
 -- @connect: duckdb://sales.duckdb
 SELECT region, SUM(amount) AS total
 FROM orders
