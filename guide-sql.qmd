@@ -53,7 +53,7 @@ If a statement does not run, Positron shows a notification with the reason, for 
 
 ### Supported databases
 
-You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections. ggsql reaches PostgreSQL and Redshift through ODBC, so you also need the ODBC driver for that database installed.
+You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections. On Posit Workbench, you can also run SQL against Snowflake and Databricks connections that use Workbench managed credentials. Databricks needs ggsql 0.6.0 or later. ggsql reaches PostgreSQL, Redshift, Snowflake, and Databricks through ODBC, so you also need the ODBC driver for that database installed.
 
 ### Passwords and other credentials
 
@@ -61,7 +61,7 @@ Data Connections keeps passwords, tokens, and connection strings that you enter 
 
 The ggsql kernel gives the connection details to the database driver as they are. It does not get values from your R or Python session, and it does not replace environment variable names in a connection string with their values. To connect without typing a password in your SQL file, use one of these options:
 
-- **Passwordless authentication**: Single sign-on (SSO), cloud identity, and the managed credentials of a Posit Workbench session do not need a password in the connection. Ask your database administrator which methods your database supports.
+- **Passwordless authentication**: Single sign-on (SSO), cloud identity, and the managed credentials of a Workbench session do not need a password in the connection. Ask your database administrator which methods your database supports.
 - **Credentials in a data source name (DSN)**: Add the user and password to the data source definition in your `odbc.ini` file. Make the file readable only by you, for example with `chmod 600 ~/.odbc.ini` on macOS and Linux. Then, name only the DSN in the connection:
 
   ```sql
