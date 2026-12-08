@@ -7,6 +7,10 @@ Once you have [set up a language model provider](assistant-getting-started.qmd),
 
 ::: {.callout-note}
 [`ai.enabled`](positron://settings/ai.enabled) is `true` by default, but AI functionality is only active once you have authenticated with a language model provider.
+
+::: {.content-visible when-profile="workbench"}
+In Posit Workbench, your administrator can preset these settings for Positron Pro sessions. For example, your administrator can turn off Posit Assistant. If a setting does not have the value that you expect, speak to your Workbench administrator. For more information, see [Posit Assistant](https://docs.posit.co/ide/server-pro/user/positron/guide/posit-assistant.html) in the Posit Workbench User Guide.
+:::
 :::
 
 ## Turn features on or off

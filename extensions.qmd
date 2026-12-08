@@ -5,6 +5,20 @@ description: "Customize Positron with extensions. Learn about included extension
 
 Since Positron is built on [Code OSS](https://github.com/microsoft/vscode) (the open-source core of VS Code), you can use VS Code extensions in Positron. Extensions installed for Positron are _separate_ from the extensions you have installed for VS Code, and they won't interfere with each other.
 
+::: {.content-visible when-profile="workbench"}
+
+::: {.callout-note}
+In Posit Workbench, your administrator controls part of how extensions work, so some of this page may not match what you see:
+
+- Your administrator can change where Positron gets extensions from, or turn off the extension gallery.
+- If your administrator installs extensions globally on the server, you cannot install extensions yourself, from the gallery or from a `.vsix` file.
+- The Extensions view shows the extensions that are installed on the Workbench server in the **`SERVER_ADDRESS` - INSTALLED** section. Workbench sessions do not use the **BROWSER - INSTALLED** and **RECOMMENDED** sections.
+
+For more information, see [Extensions](https://docs.posit.co/ide/server-pro/user/positron/guide/extensions.html) in the Posit Workbench User Guide. If you cannot find or install an extension that you need, speak to your Workbench administrator.
+:::
+
+:::
+
 ## Extension gallery
 
 Positron has an Extensions view, just like VS Code. The primary difference is that when you browse extensions in Positron, the extensions don't come from VS Code's Marketplace. This is necessary for licensing reasons; Microsoft doesn't permit access to the Marketplace outside of their Visual Studio Code (VS Code) builds.

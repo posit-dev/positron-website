@@ -41,7 +41,7 @@ The workbench profile is the documentation that Posit Workbench bundles in the p
 Use the smallest tool that fits:
 
 - **Leave a whole page out** of the Workbench build with a `"!page.qmd"` entry in the `render` list in `_quarto-workbench.yml`, and remove the page from that file's sidebar. Use this for desktop-only topics such as downloads, updates, and Remote SSH.
-- **Show or hide part of a page** with `::: {.content-visible when-profile="workbench"}` or `::: {.content-visible unless-profile="workbench"}`. For a Workbench difference, add a short `when-profile="workbench"` callout that states the difference in a sentence or two and links to the matching page in the Workbench User Guide, rather than copying that page. See `extensions.qmd` and `troubleshooting.qmd` for examples.
+- **Show or hide part of a page** with `::: {.content-visible when-profile="workbench"}` or `::: {.content-visible unless-profile="workbench"}`. For a Workbench difference, add a short `when-profile="workbench"` callout that states the difference in a sentence or two and links to the matching page in the Workbench User Guide, rather than copying that page. See `extensions.qmd` and `troubleshooting.qmd` for examples. Do not put a Workbench callout directly after another callout. Instead, add the Workbench text as a `when-profile="workbench"` paragraph inside the existing callout (see `ai-configuration.qmd`).
 - **Hide a card in a listing** with `hide-profiles: [workbench]` on the listing item (see `welcome.qmd` and `features.qmd`).
 
 A link from a Workbench page to a page that the Workbench build leaves out is a broken link in the product. Put such links inside an `unless-profile="workbench"` block.
