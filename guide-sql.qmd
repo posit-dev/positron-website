@@ -81,7 +81,7 @@ The ggsql kernel gives the connection details to the database driver as they are
 If you write a password in a `-- @connect:` line, it is in plain text in your file. Do not commit that file to version control or share it.
 
 ::: {.callout-note}
-We know that these options are not a good fit for every workflow. Tell us how you connect to your databases and what you need from Positron in [this GitHub issue](https://github.com/posit-dev/positron/issues/17498).
+We know that these options are not a good fit for every workflow. Tell us how you connect to your databases and what you need from Positron in [this GitHub issue](https://github.com/posit-dev/positron/issues/15258).
 :::
 
 ## SQL in Quarto documents
