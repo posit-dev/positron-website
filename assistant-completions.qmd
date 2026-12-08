@@ -76,6 +76,8 @@ If you are already signed in to GitHub in Positron, completions use that account
 
 If your GitHub account does not have access to GitHub Copilot, the status bar item tells you so.
 
+If you [turned off the GitHub Copilot provider](#disable-copilot), turn it back on by removing the `copilot` entry from `providers.json` or setting its `enabled` to `true`. On Posit Workbench, your administrator may have turned off providers by default. Ask them to allow GitHub Copilot.
+
 #### Let the language server sign in
 
 By default, Copilot completions use the GitHub account from the Positron **Accounts** menu. To have the Copilot Language Server sign in to GitHub on its own instead, set [`copilotCompletions.signInMethod`](positron://settings/copilotCompletions.signInMethod) to `languageServer`. When you sign in, Positron copies a one-time code to your clipboard and asks you to continue in your browser.
@@ -129,6 +131,6 @@ If you are not receiving suggestions:
 
 - Check that [`ai.enabled`](positron://settings/ai.enabled) is not set to `false`. When it is, Positron disables all AI features including code completions, regardless of other settings.
 - For Posit AI NES, confirm you are signed in to Posit AI Pass in the [language model provider configuration](assistant-getting-started.qmd#configure-a-language-model-provider), and check that [`nextEditSuggestions.enabled`](positron://settings/nextEditSuggestions.enabled) does not turn off the current language.
-- For GitHub Copilot, check the [status bar item](#status-bar-item). If it shows a warning icon, hold the pointer over it to see what is wrong, or select **Show Log** from its menu.
+- For GitHub Copilot, check the [status bar item](#status-bar-item). If it shows a warning icon, hold the pointer over it to see what is wrong, or select **Show Log** from its menu. If there is no status bar item, check that the `copilot` provider is not turned off in [`providers.json`](assistant-providers.qmd#provider-configuration-file). On Posit Workbench, your administrator may have turned it off.
 - Check that [`positron.assistant.aiExcludes`](positron://settings/positron.assistant.aiExcludes) does not match the current file.
 - Run the _AI: Create Diagnostic Report_ command to see your providers, feature settings, and recent Posit AI NES logs in one report. The report does not include GitHub Copilot logs, so use **Show Log** for those. See [AI diagnostics](troubleshooting.qmd#ai-diagnostics).
