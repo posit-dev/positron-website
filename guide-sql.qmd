@@ -65,12 +65,12 @@ On Posit Workbench, you can also run SQL against Snowflake and Databricks connec
 
 ### Passwords and other credentials
 
-Data Connections keeps passwords, tokens, and connection strings that you enter in secure storage. It uses them to browse the database, but it does not give them to ggsql. When Positron connects a ggsql console to a file's database, it sends a `-- @connect:` line without these values. If the database needs a password, the connection fails and the **Console** shows the error from the driver.
+When you enter a password, token, or connection string, Data Connections keeps it in secure storage. It uses these values to browse the database, but it does not give them to ggsql. When Positron connects a ggsql console to a file's database, it sends a `-- @connect:` line without these values. If the database needs a password, the connection fails and the **Console** shows the error from the driver.
 
 The ggsql kernel gives the connection details to the database driver as they are. It does not get values from your R or Python session, and it does not replace environment variable names in a connection string with their values. To connect without typing a password in your SQL file, use one of these options:
 
 - **Passwordless authentication**: Single sign-on (SSO), cloud identity, and the Workbench managed credentials for Snowflake and Databricks do not need a password in the connection. Ask your database administrator which methods your database supports.
-- **Credentials in a data source name (DSN)**: Add the user and password to the data source definition in your `odbc.ini` file. Make the file readable only by you, for example with `chmod 600 ~/.odbc.ini` on macOS and Linux. Then, name only the DSN in the connection:
+- **Credentials in a data source name (DSN)**: Add the user and password to the data source definition in your `odbc.ini` file. Make the file readable only by you, for example, with `chmod 600 ~/.odbc.ini` on macOS and Linux. Then, name only the DSN in the connection:
 
   ```sql
   -- @connect: odbc://DSN=StateDW

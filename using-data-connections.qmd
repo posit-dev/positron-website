@@ -62,7 +62,7 @@ Right-click a connection, or select its {{< fa ellipsis >}} **Actions** menu, to
 
 - **Edit Connection** (saved and detected connections): Change the connection details. Editing a detected connection saves it.
 - **Refresh** (all connections): Reload that part of the tree from the database. A refresh preserves your expansion state and briefly highlights refreshed items. **Refresh** is available at every level of the tree, not just on connections.
-- **Remove** (saved connections): Delete the saved connection, including its saved settings and stored secrets. Positron asks for confirmation before removing, since this cannot be undone. Removing also closes any Data Explorer tabs open on the connection.
+- **Remove** (saved connections): Delete the saved connection, including its saved settings and stored secrets. Positron asks for confirmation before removing, because you cannot undo this. Removing also closes any Data Explorer tabs open on the connection.
 - **Save Connection** (detected connections): Keep a detected connection as a saved connection.
 - **Hide** (detected connections): Hide a detected connection that you do not wish to use. Hiding closes the connection and any Data Explorer tabs open on it, and Positron asks for confirmation first if tabs are open. A hidden connection stays hidden after a reload.
 - **Disconnect** (live connections): Close a live connection. For a connection that your R or Python code opened, Positron closes the connection in your session.
