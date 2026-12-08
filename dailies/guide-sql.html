@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -891,7 +926,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#run-sql" id="toc-run-sql" class="nav-link" data-scroll-target="#run-sql">Run SQL</a>
   <ul class="collapse">
   <li><a href="#supported-databases" id="toc-supported-databases" class="nav-link" data-scroll-target="#supported-databases">Supported databases</a></li>
+  <li><a href="#passwords-and-other-credentials" id="toc-passwords-and-other-credentials" class="nav-link" data-scroll-target="#passwords-and-other-credentials">Passwords and other credentials</a></li>
   </ul></li>
+  <li><a href="#sql-in-quarto-documents" id="toc-sql-in-quarto-documents" class="nav-link" data-scroll-target="#sql-in-quarto-documents">SQL in Quarto documents</a></li>
   <li><a href="#settings" id="toc-settings" class="nav-link" data-scroll-target="#settings">Settings</a></li>
   <li><a href="#current-limitations" id="toc-current-limitations" class="nav-link" data-scroll-target="#current-limitations">Current limitations</a></li>
   </ul>
@@ -926,19 +963,6 @@ ul.task-list li input[type="checkbox"] {
 
 <p>SQL support in Positron builds on <a href="./data-connections.html">Data Connections</a>. When a <code>.sql</code> file has a data connection, the file gets table and column completions from that database, hover information, warnings for names the database does not have, and <kbd title="linux: Ctrl-Click, mac: Command-Click, windows: Ctrl-Click" aria-hidden="true" data-linux="Ctrl-Click" data-mac="Command-Click" data-windows="Ctrl-Click"></kbd><span class="visually-hidden"></span> navigation to the <strong>Data Connections</strong> view.</p>
 <p>You can also run the statement under the cursor with <kbd title="linux: Ctrl-Enter, mac: Command-Enter, windows: Ctrl-Enter" aria-hidden="true" data-linux="Ctrl-Enter" data-mac="Command-Enter" data-windows="Ctrl-Enter"></kbd><span class="visually-hidden"></span>, as you do in <a href="./guide-python.html">Python</a> and <a href="./guide-r.html">R</a>. Statements run in a <a href="https://ggsql.org">ggsql</a> console connected to the file’s database.</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>SQL support is an experimental feature. Enable the <a href="positron://settings/sql.enabled"><code>sql.enabled</code></a> setting to turn it on.</p>
-</div>
-</div>
 <section id="choose-a-connection-for-a-file" class="level2">
 <h2 class="anchored" data-anchor-id="choose-a-connection-for-a-file">Choose a connection for a file</h2>
 <p>Each <code>.sql</code> file uses one data connection. The connection determines which tables and columns Positron offers and the SQL dialect it uses to parse the file.</p>
@@ -977,6 +1001,12 @@ Important
 </div>
 </div>
 <p>To run SQL, place the cursor in a statement and press <kbd title="linux: Ctrl-Enter, mac: Command-Enter, windows: Ctrl-Enter" aria-hidden="true" data-linux="Ctrl-Enter" data-mac="Command-Enter" data-windows="Ctrl-Enter"></kbd><span class="visually-hidden"></span>. Positron runs that statement only, even if it spans several lines, and then moves the cursor to the next statement. To run part of a statement, or several statements at once, select the text first. You can also run <em>SQL: Run SQL Statement</em> from the Command Palette.</p>
+<p>You can also run SQL with these shortcuts:</p>
+<ul>
+<li><kbd title="linux: Alt-Enter, mac: Option-Enter, windows: Alt-Enter" aria-hidden="true" data-linux="Alt-Enter" data-mac="Option-Enter" data-windows="Alt-Enter"></kbd><span class="visually-hidden"></span>: Run the statement under the cursor, and keep the cursor where it is.</li>
+<li><kbd title="linux: Ctrl-Alt-Home, mac: Command-Alt-Home, windows: Ctrl-Alt-Home" aria-hidden="true" data-linux="Ctrl-Alt-Home" data-mac="Command-Alt-Home" data-windows="Ctrl-Alt-Home"></kbd><span class="visually-hidden"></span>: Run all statements from the start of the file to the current line.</li>
+<li><kbd title="linux: Ctrl-Alt-End, mac: Command-Alt-End, windows: Ctrl-Alt-End" aria-hidden="true" data-linux="Ctrl-Alt-End" data-mac="Command-Alt-End" data-windows="Ctrl-Alt-End"></kbd><span class="visually-hidden"></span>: Run all statements from the current line to the end of the file.</li>
+</ul>
 <p>Statements run in a ggsql console connected to the file’s database:</p>
 <ul>
 <li>If a ggsql console is already connected to that database, the statement runs there.</li>
@@ -987,13 +1017,52 @@ Important
 <p>If a statement does not run, Positron shows a notification with the reason, for example, when the file has no connection or ggsql cannot connect to the database. When ggsql reports a connection error, the details appear in the <strong>Console</strong>.</p>
 <section id="supported-databases" class="level3">
 <h3 class="anchored" data-anchor-id="supported-databases">Supported databases</h3>
-<p>You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections. ggsql reaches PostgreSQL and Redshift through ODBC, so you also need the ODBC driver for that database installed.</p>
+<p>You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections.</p>
+<p>On Posit Workbench, you can also run SQL against Snowflake and Databricks connections that use Workbench managed credentials. Databricks needs ggsql 0.6.0 or later. ggsql reaches PostgreSQL, Redshift, Snowflake, and Databricks through ODBC, so you also need the ODBC driver for that database installed.</p>
 </section>
+<section id="passwords-and-other-credentials" class="level3">
+<h3 class="anchored" data-anchor-id="passwords-and-other-credentials">Passwords and other credentials</h3>
+<p>When you enter a password, token, or connection string, Data Connections keeps it in secure storage. It uses these values to browse the database, but it does not give them to ggsql. When Positron connects a ggsql console to a file’s database, it sends a <code>-- @connect:</code> line without these values. If the database needs a password, the connection fails and the <strong>Console</strong> shows the error from the driver.</p>
+<p>The ggsql kernel gives the connection details to the database driver as they are. It does not get values from your R or Python session, and it does not replace environment variable names in a connection string with their values. To connect without typing a password in your SQL file, use one of these options:</p>
+<ul>
+<li><p><strong>Passwordless authentication</strong>: Single sign-on (SSO), cloud identity, and the Workbench managed credentials for Snowflake and Databricks do not need a password in the connection. Ask your database administrator which methods your database supports.</p></li>
+<li><p><strong>Credentials in a data source name (DSN)</strong>: Add the user and password to the data source definition in your <code>odbc.ini</code> file. Make the file readable only by you, for example, with <code>chmod 600 ~/.odbc.ini</code> on macOS and Linux. Then, name only the DSN in the connection:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- @connect: odbc://DSN=StateDW</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>Driver credential files</strong>: Some drivers read credentials from their own configuration. For example, the PostgreSQL ODBC driver can read a password from a <code>.pgpass</code> file or the <code>PGPASSWORD</code> environment variable. Refer to the documentation for your driver.</p></li>
+</ul>
+<p>If you write a password in a <code>-- @connect:</code> line, it is in plain text in your file. Do not commit that file to version control or share it.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We know that these options are not a good fit for every workflow. Tell us how you connect to your databases and what you need from Positron in <a href="https://github.com/posit-dev/positron/issues/15258">this GitHub issue</a>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sql-in-quarto-documents" class="level2">
+<h2 class="anchored" data-anchor-id="sql-in-quarto-documents">SQL in Quarto documents</h2>
+<p>In <a href="./quarto.html">Quarto</a> documents, <code>{sql}</code> and <code>{ggsql}</code> cells get the same completions, hover, and warnings as <code>.sql</code> files. These cells run in a ggsql console, as <code>.sql</code> files do.</p>
+<p>To choose the database for a cell, start the cell with a <code>-- @connect:</code> line. A cell without a <code>-- @connect:</code> line uses the database of the nearest cell above it that has one, and skips cells with <code>eval: false</code>. A cell above all <code>-- @connect:</code> lines uses an in-memory DuckDB database.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{sql}</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">-- @connect: duckdb://sales.duckdb</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> region, <span class="fu">SUM</span>(amount) <span class="kw">AS</span> total</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> orders</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> region</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A relative path to a DuckDB or SQLite file starts from the folder of the document. To get the <code>-- @connect:</code> line for a data connection, right-click the connection in the <strong>Data Connections</strong> view and choose <strong>Connect With</strong>, then <strong>ggsql</strong>.</p>
+<p>In a document that renders with knitr, such as a document with <code>{r}</code> cells, <code>{sql}</code> cells do not run in ggsql. Instead, knitr runs them with R when you preview or render the document. Positron still gives completions, hover, and warnings for these cells, from the open data connection.</p>
 </section>
 <section id="settings" class="level2">
 <h2 class="anchored" data-anchor-id="settings">Settings</h2>
 <ul>
-<li><a href="positron://settings/sql.enabled"><code>sql.enabled</code></a>: Turn on SQL support. Disabled by default.</li>
+<li><a href="positron://settings/sql.enabled"><code>sql.enabled</code></a>: Turn on SQL support. Enabled by default.</li>
 <li><a href="positron://settings/sql.dialect"><code>sql.dialect</code></a>: The SQL dialect used to parse <code>.sql</code> files. <strong>Automatic</strong> (the default) follows each file’s data connection. Choose a dialect to use it for every file.</li>
 <li><a href="positron://settings/sql.diagnostics.enabled"><code>sql.diagnostics.enabled</code></a>: Show warnings for syntax problems and unknown names in SQL files. Turning this off removes both kinds of warning. Enabled by default.</li>
 <li><a href="positron://settings/sql.diagnostics.unknownNames"><code>sql.diagnostics.unknownNames</code></a>: Show a warning for table and column names that are not in the file’s data connection. Turning this off keeps the syntax warnings. Enabled by default.</li>
@@ -1006,9 +1075,11 @@ Important
 </section>
 <section id="current-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="current-limitations">Current limitations</h2>
-<p>SQL support is experimental, and it has some limitations today:</p>
+<p>SQL support has some limitations today:</p>
 <ul>
-<li>Support for SQL in <a href="./quarto.html">Quarto</a> documents is limited. <code>{sql}</code> cells get completions, warnings, and hover, but you cannot run them in Positron. <a href="https://github.com/posit-dev/positron/issues/17114">Follow along on GitHub</a> for improvements.</li>
+<li>In Quarto documents, Positron does not warn about unknown table names in SQL cells, because it reads each cell alone. A table that an earlier cell creates is not in the schema yet.</li>
+<li>DuckDB lets only one process open a database file with write access. If a DuckDB connection with write access is open in Data Connections or in another session, ggsql cannot connect to that file. Positron shows how to resolve the conflict. Read-only DuckDB connections, the default, can share the file with ggsql 0.6.0 or later.</li>
+<li>ggsql connects to PostgreSQL through ODBC, so PostgreSQL connections that use <strong>Local Server (No Password)</strong>, <strong>Client Certificate (SSL)</strong>, or <strong>Entra ID (Workbench Managed Credentials)</strong> cannot run SQL. You can still browse these connections and preview their tables. To run SQL, use a <strong>User &amp; Password</strong> connection.</li>
 <li>The Positron SQL parser does not cover the full grammar of every database, so some valid SQL shows a syntax warning. For example, the DuckDB <code>ASOF JOIN</code> and <code>USING SAMPLE</code> clauses show a warning even though they run.</li>
 <li>For very large databases, Positron reads only part of the schema. Completions can be missing some tables, and Positron does not warn about unknown table names for that connection.</li>
 </ul>

@@ -925,7 +925,7 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Data Connections view with a DuckDB connection expanded, and a view open in the Data Explorer</figcaption>
 </figure>
 </div>
-<p>Data Connections supersedes the Catalog Explorer extension, which is no longer included, and the classic <a href="./connections-pane.html">Connections pane</a>, which shows connections opened by code in a Python or R session. To use the older Connections pane instead, set <a href="positron://settings/dataConnections.enabled"><code>dataConnections.enabled</code></a> to <code>false</code> and reload Positron.</p>
+<p>The <strong>Data Connections</strong> view also shows the database connections that your R and Python code opens. Data Connections supersedes the Catalog Explorer extension, which is no longer included, and the classic <a href="./connections-pane.html">Connections pane</a>. To use the older Connections pane instead, set <a href="positron://settings/dataConnections.enabled"><code>dataConnections.enabled</code></a> to <code>false</code> and reload Positron.</p>
 <section id="supported-databases" class="level2">
 <h2 class="anchored" data-anchor-id="supported-databases">Supported databases</h2>
 <p>Data Connections includes drivers for the following data sources:</p>
@@ -943,7 +943,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Databricks</td>
-<td>Personal access token, OAuth user-to-machine (U2M), or OAuth machine-to-machine (M2M) authentication. On Posit Workbench, connections can use the managed credentials of the session. Browse Unity Catalog catalogs, schemas, tables, views, and volumes.</td>
+<td>Personal access token, OAuth user-to-machine (U2M), or OAuth machine-to-machine (M2M) authentication. On Posit Workbench, connections can use the managed credentials of the session. Browse Unity Catalog catalogs, schemas, tables, views, metric views, and volumes.</td>
 </tr>
 <tr class="even">
 <td>DuckDB</td>
@@ -963,7 +963,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>PostgreSQL</td>
-<td>User and password, local server (no password), client certificate (SSL), or connection string.</td>
+<td>User and password, local server (no password), client certificate (SSL), or connection string. On Workbench, connect to Azure Database for PostgreSQL with the Microsoft Entra ID credentials of the session.</td>
 </tr>
 <tr class="odd">
 <td>Redshift</td>
@@ -971,7 +971,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>Snowflake</td>
-<td>External browser single sign-on (SSO), key pair, OAuth client credentials, programmatic access token, or a named connection from <code>connections.toml</code>. On Workbench, connections can use the managed credentials of the session. Browse tables, views, and stages.</td>
+<td>External browser single sign-on (SSO), key pair, OAuth client credentials, programmatic access token, or a named connection from <code>connections.toml</code>. On Workbench, connections can use the managed credentials of the session. Browse tables, views, semantic views, and stages.</td>
 </tr>
 <tr class="odd">
 <td>SQLite</td>
@@ -979,7 +979,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>When you install a recognized ODBC driver, dedicated entries for databases such as MySQL, MariaDB, SQL Server, Oracle, Db2, Hive, Impala, Teradata, and BigQuery also appear when creating a connection. Positron automatically detects data sources already configured on your machine (for example, in <code>odbc.ini</code> or the Snowflake <code>connections.toml</code> file) and shows them in the tree with a <strong>Detected</strong> badge. When you edit <code>connections.toml</code>, the list of detected connections updates and open connections stay open.</p>
+<p>When you install a recognized ODBC driver, dedicated entries for databases such as MySQL, MariaDB, SQL Server, Oracle, Db2, Hive, Impala, Teradata, and BigQuery also appear when creating a connection. Positron automatically detects data sources already configured on your machine (for example, in <code>odbc.ini</code> or the Snowflake <code>connections.toml</code> file) and shows them in the tree with a <strong>Detected</strong> badge. When you edit <code>connections.toml</code>, the list of detected connections updates and open connections stay open. You can <a href="./using-data-connections.html#manage-connections">hide a detected connection</a> that you do not use.</p>
 <p>Let us know which additional databases and warehouses you need in the <a href="https://github.com/posit-dev/positron/discussions">Positron GitHub discussions</a>.</p>
 <p>To create connections and work with them, see <a href="./using-data-connections.html">Using Data Connections</a>. To write and run SQL against a connection in a <code>.sql</code> file, see <a href="./guide-sql.html">SQL in Positron</a>.</p>
 </section>
@@ -987,6 +987,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="settings">Settings</h2>
 <ul>
 <li><a href="positron://settings/dataConnections.enabled"><code>dataConnections.enabled</code></a>: Choose the connections experience. When <code>true</code> (the default), Positron shows the <strong>Data Connections</strong> view, whose drivers connect to databases directly, without a Python or R session. When <code>false</code>, Positron shows the older <a href="./connections-pane.html">Connections pane</a>, which shows connections opened by code in a Python or R session. Requires a reload to take effect.</li>
+<li><a href="positron://settings/dataConnections.tree.indent"><code>dataConnections.tree.indent</code></a>: The indentation of the tree in the <strong>Data Connections</strong> view, in pixels. When the value is <code>0</code> (the default), the view uses the value of <a href="positron://settings/workbench.tree.indent"><code>workbench.tree.indent</code></a>.</li>
 <li><a href="positron://settings/dataConnections.tree.showSingleSchema"><code>dataConnections.tree.showSingleSchema</code></a>: Show a connection’s schema even when it is the only one, folded together with its group on a single row (for example “Schemas · public”). When disabled (the default), a lone schema is hidden and its tables and views are shown directly under the connection.</li>
 </ul>
 
