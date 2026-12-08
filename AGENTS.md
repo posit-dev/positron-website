@@ -34,6 +34,18 @@ New pages will likely need to be added to both the positron and workbench profil
 
 **Videos are excluded from the workbench profile.** The `cdn-video` shortcode drops video elements when `show-videos: false`, so videos appear in the public site but not in the workbench bundle. See "Videos" below.
 
+### Workbench-specific content
+
+The workbench profile is the documentation that Posit Workbench bundles in the product for Positron Pro sessions. In Workbench, an administrator can configure things that a desktop user controls alone: the extension gallery and global extensions, interpreter settings, preset user settings, and AI features and providers. When a page describes one of these, check whether it is still correct for a Workbench user. The [Posit Workbench User Guide for Positron](https://docs.posit.co/ide/server-pro/user/positron/getting-started/) is the reference for that behavior.
+
+Use the smallest tool that fits:
+
+- **Leave a whole page out** of the Workbench build with a `"!page.qmd"` entry in the `render` list in `_quarto-workbench.yml`, and remove the page from that file's sidebar. Use this for desktop-only topics such as downloads, updates, and Remote SSH.
+- **Show or hide part of a page** with `::: {.content-visible when-profile="workbench"}` or `::: {.content-visible unless-profile="workbench"}`. For a Workbench difference, add a short `when-profile="workbench"` callout that states the difference in a sentence or two and links to the matching page in the Workbench User Guide, rather than copying that page. See `extensions.qmd` and `troubleshooting.qmd` for examples.
+- **Hide a card in a listing** with `hide-profiles: [workbench]` on the listing item (see `welcome.qmd` and `features.qmd`).
+
+A link from a Workbench page to a page that the Workbench build leaves out is a broken link in the product. Put such links inside an `unless-profile="workbench"` block.
+
 ## Code Execution and Freeze
 
 Some pages contain executable code (e.g., download.qmd). The project uses Quarto's "freeze" feature (`execute: freeze: auto`). When updating pages with computations:
