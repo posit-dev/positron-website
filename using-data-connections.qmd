@@ -60,14 +60,14 @@ By default, generated code references your stored credentials rather than embedd
 
 Right-click a connection, or select its {{< fa ellipsis >}} **Actions** menu, to take the following actions:
 
-- **Edit Connection**: Change the saved connection details.
-- **Refresh**: Reload that part of the tree from the database. A refresh preserves your expansion state and briefly highlights refreshed items. **Refresh** is available at every level of the tree, not just on connections.
-- **Remove**: Delete the saved connection, including its saved settings and stored secrets. Positron asks for confirmation before removing, since this cannot be undone. Removing also closes any Data Explorer tabs open on the connection.
-- **Save Connection**: Save a detected connection, so that you can edit it like a connection that you created.
-- **Hide**: Hide a detected connection that you do not wish to use. Hiding closes the connection and any Data Explorer tabs open on it, and Positron asks for confirmation first if tabs are open. A hidden connection stays hidden after a reload.
-- **Disconnect**: Close a live connection. For a connection that your R or Python code opened, Positron closes the connection in your session.
+- **Edit Connection** (saved and detected connections): Change the connection details. Editing a detected connection saves it.
+- **Refresh** (all connections): Reload that part of the tree from the database. A refresh preserves your expansion state and briefly highlights refreshed items. **Refresh** is available at every level of the tree, not just on connections.
+- **Remove** (saved connections): Delete the saved connection, including its saved settings and stored secrets. Positron asks for confirmation before removing, since this cannot be undone. Removing also closes any Data Explorer tabs open on the connection.
+- **Save Connection** (detected connections): Keep a detected connection as a saved connection.
+- **Hide** (detected connections): Hide a detected connection that you do not wish to use. Hiding closes the connection and any Data Explorer tabs open on it, and Positron asks for confirmation first if tabs are open. A hidden connection stays hidden after a reload.
+- **Disconnect** (live connections): Close a live connection. For a connection that your R or Python code opened, Positron closes the connection in your session.
 
-While you have hidden connections, the top of the view shows a button with the number of hidden connections. Select it, or run _Data Connections: Show Hidden Connections_ from the Command Palette, to show hidden connections again.
+While you have hidden connections, the top of the view shows **Show Hidden Connections** {{< fa eye >}}. Its tooltip shows how many connections are hidden. Select it, or run _Data Connections: Show Hidden Connections_ from the Command Palette, to show hidden connections again.
 
 Select the {{< fa arrows-rotate >}} **Refresh All** button at the top of the view to reload every expanded connection at once.
 

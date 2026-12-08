@@ -9,7 +9,7 @@ Data Connections is the default experience for working with databases and data w
 
 ![Data Connections view with a DuckDB connection expanded, and a view open in the Data Explorer](images/data-connections.png){.drop-shadow width=700 fig-alt="The Data Connections view in the sidebar shows an order_tracking DuckDB connection expanded to its tables and views, with the v_product_sales view selected and expanded to its columns and their types. The v_product_sales view is open in the Data Explorer, sorted by gross revenue, with the units_sold column profile expanded in the summary panel to show a histogram and summary statistics."}
 
-The **Data Connections** view also shows the database connections that your R and Python code opens. Data Connections supersedes the Catalog Explorer extension, which is no longer included, and the classic [Connections pane](connections-pane.qmd), which shows connections opened by code in a Python or R session. To use the older Connections pane instead, set [`dataConnections.enabled`](positron://settings/dataConnections.enabled) to `false` and reload Positron.
+The **Data Connections** view also shows the database connections that your R and Python code opens. Data Connections supersedes the Catalog Explorer extension, which is no longer included, and the classic [Connections pane](connections-pane.qmd). To use the older Connections pane instead, set [`dataConnections.enabled`](positron://settings/dataConnections.enabled) to `false` and reload Positron.
 
 ## Supported databases
 

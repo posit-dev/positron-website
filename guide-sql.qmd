@@ -59,7 +59,9 @@ If a statement does not run, Positron shows a notification with the reason, for 
 
 ### Supported databases
 
-You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections. On Posit Workbench, you can also run SQL against Snowflake and Databricks connections that use Workbench managed credentials. Databricks needs ggsql 0.6.0 or later. ggsql reaches PostgreSQL, Redshift, Snowflake, and Databricks through ODBC, so you also need the ODBC driver for that database installed.
+You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections.
+
+On Posit Workbench, you can also run SQL against Snowflake and Databricks connections that use Workbench managed credentials. Databricks needs ggsql 0.6.0 or later. ggsql reaches PostgreSQL, Redshift, Snowflake, and Databricks through ODBC, so you also need the ODBC driver for that database installed.
 
 ### Passwords and other credentials
 
@@ -67,7 +69,7 @@ Data Connections keeps passwords, tokens, and connection strings that you enter 
 
 The ggsql kernel gives the connection details to the database driver as they are. It does not get values from your R or Python session, and it does not replace environment variable names in a connection string with their values. To connect without typing a password in your SQL file, use one of these options:
 
-- **Passwordless authentication**: Single sign-on (SSO), cloud identity, and the managed credentials of a Workbench session do not need a password in the connection. Ask your database administrator which methods your database supports.
+- **Passwordless authentication**: Single sign-on (SSO), cloud identity, and the Workbench managed credentials for Snowflake and Databricks do not need a password in the connection. Ask your database administrator which methods your database supports.
 - **Credentials in a data source name (DSN)**: Add the user and password to the data source definition in your `odbc.ini` file. Make the file readable only by you, for example with `chmod 600 ~/.odbc.ini` on macOS and Linux. Then, name only the DSN in the connection:
 
   ```sql
@@ -119,6 +121,7 @@ SQL support has some limitations today:
 
 - In Quarto documents, Positron does not warn about unknown table names in SQL cells, because it reads each cell alone. A table that an earlier cell creates is not in the schema yet.
 - DuckDB lets only one process open a database file with write access. If a DuckDB connection with write access is open in Data Connections or in another session, ggsql cannot connect to that file. Positron shows how to resolve the conflict. Read-only DuckDB connections, the default, can share the file with ggsql 0.6.0 or later.
+- ggsql connects to PostgreSQL through ODBC, so PostgreSQL connections that use **Local Server (No Password)**, **Client Certificate (SSL)**, or **Entra ID (Workbench Managed Credentials)** cannot run SQL. You can still browse these connections and preview their tables. To run SQL, use a **User & Password** connection.
 - The Positron SQL parser does not cover the full grammar of every database, so some valid SQL shows a syntax warning. For example, the DuckDB `ASOF JOIN` and `USING SAMPLE` clauses show a warning even though they run.
 - For very large databases, Positron reads only part of the schema. Completions can be missing some tables, and Positron does not warn about unknown table names for that connection.
 
