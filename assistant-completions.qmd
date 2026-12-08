@@ -6,7 +6,7 @@ description: "Boost your productivity with AI code suggestions via Posit AI Next
 Code completions are text suggestions that appear inline as you type in an editor. These suggestions can be lines or blocks of code based on the context of what you're writing. Other names for code completions include inline suggestions, ghost text, or inline completions.
 
 ::: {.callout-important}
-Completions come from Posit AI Pass or GitHub Copilot. For Posit AI NES, [connect the Posit AI Pass provider](assistant-providers.qmd). For GitHub Copilot, [sign in to GitHub in Positron](#enable-copilot).
+Completions come from Posit AI Pass or GitHub Copilot. For Posit AI Next Edit Suggestions (NES), [connect the Posit AI Pass provider](assistant-providers.qmd). For GitHub Copilot, [sign in to GitHub in Positron](#enable-copilot).
 :::
 
 ## Using code completions
@@ -70,13 +70,13 @@ Copilot can suggest ghost text at the cursor or propose an edit elsewhere in the
 GitHub Copilot completions are on by default. To start getting suggestions, sign in to GitHub in Positron with an account that has access to GitHub Copilot:
 
 - Select the **GitHub Copilot Completions** item in the status bar, then select **Sign In**.
-- Or, open the Accounts menu and select **Sign in with GitHub to use GitHub Copilot Completions**.
+- Or, open the **Accounts** menu and select **Sign in with GitHub to use GitHub Copilot Completions**.
 
 If you are already signed in to GitHub in Positron, completions use that account and you do not need to do anything else. You do not need to set anything up in Posit Assistant.
 
 If your GitHub account does not have access to GitHub Copilot, the status bar item tells you so.
 
-If you [turned off the GitHub Copilot provider](#disable-copilot), turn it back on by removing the `copilot` entry from `providers.json` or setting its `enabled` to `true`. On Posit Workbench, your administrator may have turned off providers by default. Ask them to allow GitHub Copilot.
+If you [turned off the GitHub Copilot provider](#disable-copilot), turn it back on by removing the `copilot` entry from `providers.json` or setting its `enabled` to `true`. On Posit Workbench, your administrator might have turned off providers by default. Ask them to allow GitHub Copilot.
 
 #### Let the language server sign in
 
@@ -102,7 +102,7 @@ To turn off GitHub Copilot completions, do any of the following:
 
   This turns off completions without signing out of GitHub, and the status bar item goes away. It does not affect GitHub Copilot Agent in Posit Assistant, which `agentEngines.copilot` controls.
 
-- Sign out of GitHub in Positron via the Accounts menu or the _Accounts: Manage Accounts_ command. This also affects other features and extensions that rely on the GitHub account. If you set [`copilotCompletions.signInMethod`](positron://settings/copilotCompletions.signInMethod) to `languageServer`, select **Sign Out** from the status bar item's menu instead.
+- Sign out of GitHub in Positron via the **Accounts** menu or the _Accounts: Manage Accounts_ command. This also affects other features and extensions that rely on the GitHub account. If you set [`copilotCompletions.signInMethod`](positron://settings/copilotCompletions.signInMethod) to `languageServer`, select **Sign Out** from the status bar item's menu instead.
 
 There is no setting to turn off Copilot completions for specific languages. To keep Positron from sending specific files to GitHub Copilot, use the shared [`aiExcludes`](#shared-settings) setting.
 
@@ -131,6 +131,6 @@ If you are not receiving suggestions:
 
 - Check that [`ai.enabled`](positron://settings/ai.enabled) is not set to `false`. When it is, Positron disables all AI features including code completions, regardless of other settings.
 - For Posit AI NES, confirm you are signed in to Posit AI Pass in the [language model provider configuration](assistant-getting-started.qmd#configure-a-language-model-provider), and check that [`nextEditSuggestions.enabled`](positron://settings/nextEditSuggestions.enabled) does not turn off the current language.
-- For GitHub Copilot, check the [status bar item](#status-bar-item). If it shows a warning icon, hold the pointer over it to see what is wrong, or select **Show Log** from its menu. If there is no status bar item, check that the `copilot` provider is not turned off in [`providers.json`](assistant-providers.qmd#provider-configuration-file). On Posit Workbench, your administrator may have turned it off.
+- For GitHub Copilot, check the [status bar item](#status-bar-item). If it shows a warning icon, hold the pointer over it to see what is wrong, or select **Show Log** from its menu. If there is no status bar item, check that the `copilot` provider is not turned off in [`providers.json`](assistant-providers.qmd#provider-configuration-file). On Posit Workbench, your administrator might have turned it off.
 - Check that [`positron.assistant.aiExcludes`](positron://settings/positron.assistant.aiExcludes) does not match the current file.
 - Run the _AI: Create Diagnostic Report_ command to see your providers, feature settings, and recent Posit AI NES logs in one report. The report does not include GitHub Copilot logs, so use **Show Log** for those. See [AI diagnostics](troubleshooting.qmd#ai-diagnostics).

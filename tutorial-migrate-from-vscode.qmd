@@ -171,7 +171,7 @@ If you use GitHub Copilot in VS Code, you do not have to leave it behind. Positr
 We recommend adopting Posit Assistant and pointing it at the Copilot subscription you already pay for.
 
 ::: {.callout-tip title="Try it now"}
-Run _Posit Assistant: Configure AI Providers_ from the Command Palette. Under **Agent engines**, select **Connect** next to **GitHub Copilot Agent** and sign in to GitHub. Then pick **GitHub Copilot Agent** in the chat's model picker.
+Run _Posit Assistant: Configure AI Providers_ from the Command Palette. Under **Agent engines**, select **Connect** next to **GitHub Copilot Agent** and sign in to GitHub. Then select **GitHub Copilot Agent** in the chat model picker.
 
 **You will know it worked when** you can send a message and get a reply from a Copilot model.
 :::

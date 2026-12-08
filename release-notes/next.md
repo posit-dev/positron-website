@@ -20,8 +20,8 @@ With this change, Positron no longer includes the GitHub Copilot Chat extension.
 #### New features
 
 - Added new ✨
-- [[#17337](https://github.com/posit-dev/positron/pull/17337)] Assistant: chat with GitHub Copilot models in Posit Assistant through the **GitHub Copilot Agent** engine, which replaces the GitHub Copilot provider. Positron no longer includes the GitHub Copilot Chat extension, along with its chat view, inline chat, and chat participants.
-- [[#17747](https://github.com/posit-dev/positron/pull/17747)] Assistant: GitHub Copilot completions and next edit suggestions now come from the built-in GitHub Copilot Completions extension, which uses the GitHub Copilot Language Server. Sign in to GitHub from the **Accounts** menu to use them.
+- [[#17337](https://github.com/posit-dev/positron/pull/17337)] Assistant: chat with GitHub Copilot models through the **GitHub Copilot Agent** engine. Positron no longer includes the GitHub Copilot Chat extension, its chat view, or inline chat.
+- [[#17747](https://github.com/posit-dev/positron/pull/17747)] Assistant: GitHub Copilot completions and next edit suggestions come from the built-in GitHub Copilot Completions extension. Sign in to GitHub from the **Accounts** menu to use them.
 
 #### Bug fixes
 
