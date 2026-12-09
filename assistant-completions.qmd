@@ -80,7 +80,7 @@ If you [turned off the GitHub Copilot provider](#disable-copilot), turn it back 
 By default, Copilot completions use the GitHub account from the Positron **Accounts** menu. To have the Copilot Language Server sign in to GitHub on its own instead, set [`copilotCompletions.signInMethod`](positron://settings/copilotCompletions.signInMethod) to `languageServer`. When you sign in, Positron copies a one-time code to your clipboard and asks you to continue in your browser.
 
 ::: {.callout-warning}
-With `languageServer`, the language server saves your GitHub token as plain text in `~/.config/github-copilot`, a folder that GitHub Copilot plugins in other editors also use. To keep it somewhere else, set [`copilotCompletions.configDirectory`](positron://settings/copilotCompletions.configDirectory) to an absolute path, and the language server uses a `github-copilot` folder inside it.
+With `languageServer`, the language server saves your GitHub token as plain text in `~/.config/github-copilot`, a folder that GitHub Copilot plugins in other editors also use. To keep it somewhere else, set [`copilotCompletions.configDirectory`](positron://settings/copilotCompletions.configDirectory) to an absolute path, and the language server uses a `github-copilot` folder inside it. If you use Positron in a browser or connect to a remote machine, set it in your **Remote** settings, since the folder is on the machine where the language server runs.
 :::
 
 ### Disable {#disable-copilot}
