@@ -70,7 +70,7 @@ The report includes the following:
 - Which AI features are on or off, starting with the [`ai.enabled`](positron://settings/ai.enabled) main switch
 - The providers you are signed in to, the providers you have turned off, and the models each one offers
 - The AI settings whose values differ from their defaults
-- Recent logs from Authentication, Posit Assistant, Posit AI Next Edit Suggestions (NES), and GitHub Copilot
+- Recent logs from Authentication, Posit Assistant, and Posit AI Next Edit Suggestions (NES)
 
 The logs in the report include trace and debug detail even when your [log level](#log-level) is set higher, so you do not need to reproduce the problem first. The command also works when AI features are off, which helps you find out why a feature is unavailable.
 
