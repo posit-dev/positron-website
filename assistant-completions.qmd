@@ -87,7 +87,7 @@ With `languageServer`, the language server saves your GitHub token as plain text
 
 To turn off GitHub Copilot completions, do any of the following:
 
-- Disable the GitHub Copilot Completions extension. In the Extensions view, search for `@builtin GitHub Copilot Completions` and select **Disable**.
+- Disable the GitHub Copilot Completions extension. In the Extensions view, search for `@builtin copilot`. Select the gear icon {{< fa gear >}} next to **GitHub Copilot Completions**, then select **Disable**.
 
 - Add a `copilot` entry under `providers` in [`providers.json`](assistant-providers.qmd#provider-configuration-file). To open the file, run _Open AI Provider Settings (JSON)_.
 
