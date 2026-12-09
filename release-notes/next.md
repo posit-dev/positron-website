@@ -12,7 +12,7 @@ Welcome to the 2026.12.0 release of Positron!
 
 #### GitHub Copilot and Posit Assistant
 
-Positron no longer includes the GitHub Copilot Chat extension, or the Copilot chat view, inline chat, and Copilot inline suggestions that came with it. To use GitHub Copilot models with [Posit Assistant](https://assistant.posit.co/?utm_source=positron&utm_medium=referral&utm_campaign=positron-2026-12-release-highlights&utm_content=assistant-section), sign in to the GitHub Copilot [Agent Engine](https://assistant.posit.co/docs/getting-started/agent-engines/?utm_source=positron&utm_medium=referral&utm_campaign=positron-2026-12-release-highlights&utm_content=copilot-agent-engines) provider. 
+Positron no longer includes the GitHub Copilot Chat extension, or its chat view and inline chat. To use GitHub Copilot models with [Posit Assistant](https://assistant.posit.co/?utm_source=positron&utm_medium=referral&utm_campaign=positron-2026-12-release-highlights&utm_content=assistant-section), sign in to the GitHub Copilot [Agent Engine](https://assistant.posit.co/docs/getting-started/agent-engines/?utm_source=positron&utm_medium=referral&utm_campaign=positron-2026-12-release-highlights&utm_content=copilot-agent-engines) provider. Code completions now come from the built-in GitHub Copilot Completions extension, which uses the same GitHub sign-in. See [GitHub Copilot completions](https://positron.posit.co/assistant-completions?utm_source=positron&utm_medium=referral&utm_campaign=positron-2026-12-release-highlights&utm_content=copilot-section#github-copilot) to learn more.
 
 <p align="center"><img src="https://cdn.posit.co/positron/releases/release-notes/assets/2026-12-copilot-agent-engine.gif" alt="Clicking Switch to GitHub Copilot Agent in Posit Assistant, after which the model picker shows Copilot Agent with the default model"></p>
 
@@ -48,7 +48,8 @@ The [Data Explorer](https://positron.posit.co/data-explorer?utm_source=positron&
 
 #### New features
 
-- [[#17337](https://github.com/posit-dev/positron/pull/17337)] Assistant: Positron no longer bundles the GitHub Copilot Chat extension, or the Copilot chat view, inline chat, and Copilot inline suggestions that came with it. To use GitHub Copilot models with Posit Assistant, sign in to the GitHub Copilot Agent Engine provider. To use GitHub Copilot models with the Copilot CLI, set up the Positron MCP server.
+- [[#17337](https://github.com/posit-dev/positron/pull/17337)] Assistant: Positron no longer bundles the GitHub Copilot Chat extension, or its chat view and inline chat. To use GitHub Copilot models with Posit Assistant, sign in to the GitHub Copilot Agent Engine provider. To use GitHub Copilot models with the Copilot CLI, set up the Positron MCP server.
+- [[#17747](https://github.com/posit-dev/positron/pull/17747)] Assistant: GitHub Copilot completions come from the built-in GitHub Copilot Completions extension, which uses your GitHub sign-in in Positron.
 - [[#15607](https://github.com/posit-dev/positron/issues/15607)] Assistant: you can review the file edits of Posit Assistant in the editor, and keep or undo each change.
 - [[#17353](https://github.com/posit-dev/positron/pull/17353)] Assistant: **Open in New Window** and **Move into New Window** open Posit Assistant in a dedicated window with its own conversation tabs.
 - [[#15637](https://github.com/posit-dev/positron/issues/15637)] Assistant: plots that an AI agent such as Posit Assistant makes show the name of the agent in the Plots pane. Click the name to see where the agent ran the code.
