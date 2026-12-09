@@ -33,6 +33,14 @@ Positron supports importing settings from VS Code. It will prompt you to do so w
 
 If you skip this step, you can import settings at any time by running the _Preferences: Import Settings..._ command from the Command Palette.
 
+::: {.content-visible when-profile="workbench"}
+
+::: {.callout-note}
+In Posit Workbench, your administrator can preset user settings for Positron Pro sessions. If so, Positron merges your imported VS Code settings with these preset settings. If a setting has a conflict, Positron shows it in a merge editor so that you can choose the value to keep. For more information, see [Settings import](https://docs.posit.co/ide/server-pro/user/positron/guide/settings.html#settings-import) in the Posit Workbench User Guide.
+:::
+
+:::
+
 ### Installing extensions
 
 Positron supports many extensions that you use in VS Code. These extensions can be installed using the Extensions pane, found in the Positron sidebar.

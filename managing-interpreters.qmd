@@ -16,6 +16,19 @@ The Interpreter picker lists every running interpreter session so you can manage
 
 At any given time, one interpreter session is designated as the _active_ interpreter session. This is the language environment currently in use for interactive and language-specific features within the IDE.
 
+::: {.content-visible when-profile="workbench"}
+
+::: {.callout-note}
+In Posit Workbench, your administrator can preset the interpreter settings for Positron Pro sessions. These include which interpreters are available, which interpreters are the defaults, and how interpreters start.
+
+- To see or change these settings, open the Settings editor and search for `@tag:interpreterSettings`.
+- To see which interpreters Positron found and which settings it uses, run _R: Print interpreter settings information to Output_ or _Python: Print interpreter debug information to Output_ from the Command Palette.
+
+If an interpreter that you need is not available, speak to your Workbench administrator. For more information, see [Interpreter Selection](https://docs.posit.co/ide/server-pro/user/positron/guide/interpreter.html) in the Posit Workbench User Guide.
+:::
+
+:::
+
 ## Interpreter sessions
 
 This section covers behaviors that apply to all interpreter sessions, regardless of type. For workflows specific to a session type, see [Console sessions](#console-sessions) or [Notebook sessions](#notebook-sessions).
