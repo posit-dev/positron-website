@@ -956,72 +956,82 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: center;"></td>
 </tr>
 <tr class="even">
-<td>GitHub Copilot <span class="provider-badge preview">Preview</span></td>
-<td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
-<td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
-</tr>
-<tr class="odd">
 <td>Google Gemini</td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Google Vertex AI (Gemini Enterprise Agent Platform) <span class="provider-badge preview">Preview</span></td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>LiteLLM <span class="provider-badge preview">Preview</span></td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>LM Studio (local)</td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Microsoft Foundry</td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Ollama (local)</td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>OpenAI</td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>OpenAI Compatible (legacy)</td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>OpenCode <span class="provider-badge preview">Preview</span></td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>OpenRouter</td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Portkey <span class="provider-badge preview">Preview</span></td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Snowflake Cortex</td>
 <td style="text-align: center;"><p><i class="fa-solid fa-check" aria-label="check"></i></p></td>
 <td style="text-align: center;"></td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Looking for GitHub Copilot?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The GitHub Copilot provider is no longer available, since Positron no longer includes the GitHub Copilot Chat extension. To chat with GitHub Copilot models, run <em>Posit Assistant: Configure AI Providers</em> from the Command Palette and connect <strong>GitHub Copilot Agent</strong> under <strong>Agent engines</strong>.</p>
+<p>A conversation that used a GitHub Copilot model shows <strong>Switch to GitHub Copilot Agent</strong> above the chat input. See <a href="https://assistant.posit.co/docs/getting-started/agent-engines/#moving-from-the-github-copilot-provider">Moving from the GitHub Copilot provider</a> in the Posit Assistant documentation.</p>
+<p>GitHub Copilot code completions only need a GitHub sign-in in Positron, so connecting GitHub Copilot Agent also turns them on. See <a href="./assistant-completions.html#github-copilot">GitHub Copilot completions</a>.</p>
+</div>
+</div>
 <p>If your provider is not listed, add a <a href="https://assistant.posit.co/docs/getting-started/providers/#custom-providers">custom provider</a>. It can use any of the provider types above, so you can connect a company gateway, a second account on the same provider, or a local model server.</p>
 <section id="provider-configuration-file" class="level2">
 <h2 class="anchored" data-anchor-id="provider-configuration-file"><code>providers.json</code></h2>

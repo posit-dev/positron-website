@@ -13,7 +13,6 @@ For what each provider needs and how to sign in, see [Providers](https://assista
 | Anthropic |  |  |
 | Databricks Preview |  |  |
 | DeepSeek |  |  |
-| GitHub Copilot Preview |  |  |
 | Google Gemini |  |  |
 | Google Vertex AI (Gemini Enterprise Agent Platform) Preview |  |  |
 | LiteLLM Preview |  |  |
@@ -26,6 +25,14 @@ For what each provider needs and how to sign in, see [Providers](https://assista
 | OpenRouter |  |  |
 | Portkey Preview |  |  |
 | Snowflake Cortex |  |  |
+
+> **NOTE:**
+>
+> The GitHub Copilot provider is no longer available, since Positron no longer includes the GitHub Copilot Chat extension. To chat with GitHub Copilot models, run *Posit Assistant: Configure AI Providers* from the Command Palette and connect **GitHub Copilot Agent** under **Agent engines**.
+>
+> A conversation that used a GitHub Copilot model shows **Switch to GitHub Copilot Agent** above the chat input. See [Moving from the GitHub Copilot provider](https://assistant.posit.co/docs/getting-started/agent-engines/#moving-from-the-github-copilot-provider) in the Posit Assistant documentation.
+>
+> GitHub Copilot code completions only need a GitHub sign-in in Positron, so connecting GitHub Copilot Agent also turns them on. See [GitHub Copilot completions](assistant-completions.llms.md#github-copilot).
 
 If your provider is not listed, add a [custom provider](https://assistant.posit.co/docs/getting-started/providers/#custom-providers). It can use any of the provider types above, so you can connect a company gateway, a second account on the same provider, or a local model server.
 

@@ -1,6 +1,6 @@
 # Get started
 
-Set up AI assistance in Positron: configure a language model provider such as Posit AI Pass, Anthropic, or GitHub Copilot, then use AI features in Positron, such as Posit Assistant.
+Set up AI assistance in Positron: configure a language model provider such as Posit AI Pass, Anthropic, or OpenAI, then use AI features in Positron, such as Posit Assistant.
 
 To use AI in Positron, first configure a language model provider, then start using AI features such as Posit Assistant. Follow the steps below to get set up.
 

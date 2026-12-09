@@ -620,7 +620,7 @@ Note
 </section>
 <section id="set-up-ai-with-your-copilot-account" class="level1">
 <h1>Set up AI with your Copilot account</h1>
-<p>If you use GitHub Copilot in VS Code, you do not have to leave it behind. Positron includes Posit Assistant, an AI assistant designed for data science, and it can use your existing GitHub Copilot account as its model provider.</p>
+<p>If you use GitHub Copilot in VS Code, you do not have to leave it behind. Positron does not include the GitHub Copilot Chat extension. Instead, it includes Posit Assistant, an AI assistant designed for data science, which can chat with Copilot models through your existing GitHub Copilot account.</p>
 <p>We recommend adopting Posit Assistant and pointing it at the Copilot subscription you already pay for.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Try it now">
 <div class="callout-header d-flex align-content-center">
@@ -632,8 +632,8 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run <em>Posit Assistant: Configure AI Providers</em> from the Command Palette, select <strong>Connect</strong> next to <strong>GitHub Copilot</strong>, and sign in through your browser.</p>
-<p><strong>You will know it worked when</strong> Posit Assistant is connected and you can start a chat.</p>
+<p>Run <em>Posit Assistant: Configure AI Providers</em> from the Command Palette. Under <strong>Agent engines</strong>, select <strong>Connect</strong> next to <strong>GitHub Copilot Agent</strong> and sign in to GitHub. Then select <strong>GitHub Copilot Agent</strong> in the chat model picker.</p>
+<p><strong>You will know it worked when</strong> you can send a message and get a reply from a Copilot model.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -646,9 +646,11 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>GitHub Copilot is a preview provider. For account requirements and other providers, see <a href="https://assistant.posit.co/docs/getting-started/providers/">Providers</a> in the Posit Assistant documentation.</p>
+<p>GitHub Copilot Agent is in preview. For account requirements, see <a href="https://assistant.posit.co/docs/getting-started/agent-engines/#github-copilot-agent">GitHub Copilot Agent</a> in the Posit Assistant documentation.</p>
 </div>
 </div>
+<p>Copilot code completions use the same GitHub sign-in, so they work once you connect GitHub Copilot Agent. Positron includes its own GitHub Copilot Completions extension, so you do not need to install anything. See <a href="./assistant-completions.html#github-copilot">GitHub Copilot completions</a>.</p>
+<p>Positron also does not have inline chat, so <kbd title="linux: Ctrl-I, mac: Command-I, windows: Ctrl-I" aria-hidden="true" data-linux="Ctrl-I" data-mac="Command-I" data-windows="Ctrl-I"></kbd><span class="visually-hidden"></span> does not open a chat in the editor, a notebook, or the terminal. Ask Posit Assistant in the chat pane instead.</p>
 </section>
 <section id="let-positron-manage-your-python-environments" class="level1">
 <h1>Let Positron manage your Python environments</h1>

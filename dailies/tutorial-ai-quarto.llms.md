@@ -120,7 +120,7 @@ Because providers differ in what account and credentials they need, the steps be
 
 > **NOTE:**
 >
-> Later in this tutorial, you will also use code completions, which require Posit AI Pass or GitHub Copilot. Connecting one of those providers now lets you try that step when you reach it.
+> Later in this tutorial, you will also use code completions, which require Posit AI Pass or GitHub Copilot. To try that step when you reach it, connect Posit AI Pass now, or [sign in to GitHub](assistant-completions.llms.md#enable-copilot) with an account that has GitHub Copilot.
 
 ## Ask Posit Assistant to write the analysis
 
@@ -241,7 +241,7 @@ Posit Assistant explaining a cell error in a Quarto document
 
 ## Complete a line of code as you type
 
-Code completions suggest the next line as you type, drawn from the context of the surrounding code. The suggestion appears in faded ghost text that you accept with a keypress, so you fill in familiar code without typing every character. Posit AI Pass or GitHub Copilot powers completions, so connect one of those providers if you have not already.
+Code completions suggest the next line as you type, drawn from the context of the surrounding code. The suggestion appears in faded ghost text that you accept with a keypress, so you fill in familiar code without typing every character. Posit AI Pass or GitHub Copilot powers completions, so connect Posit AI Pass or [sign in to GitHub](assistant-completions.llms.md#enable-copilot) if you have not already.
 
 > **TIP:**
 >

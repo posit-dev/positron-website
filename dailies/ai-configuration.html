@@ -887,7 +887,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#turn-off-a-specific-feature" id="toc-turn-off-a-specific-feature" class="nav-link" data-scroll-target="#turn-off-a-specific-feature">Turn off a specific feature</a></li>
   </ul></li>
   <li><a href="#turn-a-provider-on-or-off" id="toc-turn-a-provider-on-or-off" class="nav-link" data-scroll-target="#turn-a-provider-on-or-off">Turn a provider on or off</a></li>
-  <li><a href="#github-copilot-chat" id="toc-github-copilot-chat" class="nav-link" data-scroll-target="#github-copilot-chat">GitHub Copilot chat</a></li>
   <li><a href="#check-your-ai-configuration" id="toc-check-your-ai-configuration" class="nav-link" data-scroll-target="#check-your-ai-configuration">Check your AI configuration</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/ai-configuration.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/ai-configuration.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -946,7 +945,7 @@ Note
 <li>Console Fix &amp; Explain</li>
 <li>Quarto AI actions (the <strong>Ask Assistant</strong> button)</li>
 <li>Quarto Fix &amp; Explain</li>
-<li>GitHub Copilot (Chat, Completions)</li>
+<li>GitHub Copilot completions</li>
 <li>Git commit message generation</li>
 </ul>
 </section>
@@ -970,14 +969,6 @@ Note
 <td><a href="./assistant-completions.html#posit-ai-nes">Posit AI NES</a> (set to <code>{ "*": false }</code> to disable)</td>
 </tr>
 <tr class="odd">
-<td><a href="positron://settings/github.copilot.enable"><code>github.copilot.enable</code></a></td>
-<td><a href="./assistant-completions.html#github-copilot">GitHub Copilot ghost-text completions and Next Edit Suggestions</a> (set to <code>{ "*": false }</code> to disable both)</td>
-</tr>
-<tr class="even">
-<td><a href="positron://settings/github.copilot.nextEditSuggestions.enabled"><code>github.copilot.nextEditSuggestions.enabled</code></a></td>
-<td><a href="./assistant-completions.html#github-copilot">GitHub Copilot Next Edit Suggestions</a> (set to <code>false</code> to disable)</td>
-</tr>
-<tr class="odd">
 <td><a href="positron://settings/notebook.ai.enabled"><code>notebook.ai.enabled</code></a></td>
 <td><a href="./positron-notebook-editor.html#ai-integration">Notebook AI features</a> (set to <code>false</code> to disable)</td>
 </tr>
@@ -991,16 +982,12 @@ Note
 </tr>
 </tbody>
 </table>
+<p>To turn off GitHub Copilot completions without affecting other AI features, disable the GitHub Copilot Completions extension. See <a href="./assistant-completions.html#disable-copilot">Disable GitHub Copilot completions</a>.</p>
 </section>
 </section>
 <section id="turn-a-provider-on-or-off" class="level2">
 <h2 class="anchored" data-anchor-id="turn-a-provider-on-or-off">Turn a provider on or off</h2>
 <p>Positron shows every provider by default. To hide one, or to allow only a specific set, edit <a href="./assistant-providers.html#provider-configuration-file"><code>providers.json</code></a>.</p>
-</section>
-<section id="github-copilot-chat" class="level2">
-<h2 class="anchored" data-anchor-id="github-copilot-chat">GitHub Copilot chat</h2>
-<p>Positron hides the GitHub Copilot chat interface by default, since Posit Assistant is the default chat experience in Positron. To show the GitHub Copilot chat UI again, set <a href="positron://settings/chat.disableAIFeatures"><code>chat.disableAIFeatures</code></a> to <code>false</code>.</p>
-<p>Regardless of that setting, GitHub Copilot <a href="./assistant-completions.html#github-copilot">ghost-text completions and NES</a> are available once you <a href="./assistant-providers.html">connect GitHub Copilot as a provider</a>.</p>
 </section>
 <section id="check-your-ai-configuration" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-ai-configuration">Check your AI configuration</h2>
