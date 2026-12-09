@@ -29,8 +29,9 @@ In Posit Workbench, your administrator controls part of the AI setup:
 
 - Posit Assistant is available by default in Positron Pro sessions, but your administrator can turn it off.
 - To use Amazon Bedrock or Snowflake Cortex, you can sign in with managed credentials in the **Session Credentials** section of the **New Session** dialog when you start a session. Your administrator must first set up these managed credentials and access to the provider.
+- To use Microsoft Foundry, Posit Assistant can use the Azure credentials from your Workbench sign-in, with no extra sign-in step. Your administrator must first set up [delegated Azure credentials](https://docs.posit.co/ide/server-pro/user/posit-workbench/managed-credentials/azure.html) and the Foundry endpoint.
 
-For more information, see [Posit Assistant](https://docs.posit.co/ide/server-pro/user/positron/guide/posit-assistant.html) and [Using Managed Credentials](https://docs.posit.co/ide/server-pro/user/positron/guide/using-managed-credentials.html) in the Posit Workbench User Guide.
+For more information, see [Posit Assistant](https://docs.posit.co/ide/server-pro/user/positron/guide/posit-assistant.html) and [Starting a session with managed credentials](https://docs.posit.co/ide/server-pro/user/positron/guide/posit-assistant.html#starting-a-session-with-managed-credentials) in the Posit Workbench User Guide.
 :::
 
 :::
