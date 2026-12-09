@@ -73,7 +73,7 @@ If you are not signed in to GitHub, run _GitHub Copilot Completions: Sign In_ fr
 
 If your GitHub account does not have access to GitHub Copilot, the status bar item tells you so.
 
-If you [turned off the GitHub Copilot provider](#disable-copilot), turn it back on by removing the `copilot` entry from `providers.json` or setting its `enabled` to `true`. On Posit Workbench, your administrator might have turned off providers by default. Ask them to allow GitHub Copilot.
+If you [turned off Copilot completions in `providers.json`](#disable-copilot), turn them back on by removing the `copilot` entry from `providers.json` or setting its `enabled` to `true`. On Posit Workbench, your administrator might have turned off providers by default. Ask them to allow GitHub Copilot.
 
 #### Let the language server sign in
 
@@ -87,7 +87,9 @@ With `languageServer`, the language server saves your GitHub token as plain text
 
 To turn off GitHub Copilot completions, do any of the following:
 
-- Turn off the GitHub Copilot provider. Run _Open AI Provider Settings (JSON)_ and add a `copilot` entry under `providers` in [`providers.json`](assistant-providers.qmd#provider-configuration-file):
+- Disable the GitHub Copilot Completions extension. In the Extensions view, search for `@builtin GitHub Copilot Completions` and select **Disable**.
+
+- Add a `copilot` entry under `providers` in [`providers.json`](assistant-providers.qmd#provider-configuration-file). To open the file, run _Open AI Provider Settings (JSON)_.
 
   ```{.json filename="providers.json"}
   {
@@ -97,11 +99,13 @@ To turn off GitHub Copilot completions, do any of the following:
   }
   ```
 
-  This turns off completions without signing out of GitHub, and the status bar item goes away. It does not affect GitHub Copilot Agent in Posit Assistant, which `agentEngines.copilot` controls.
+  This only turns off completions. You stay signed in to GitHub, and GitHub Copilot Agent in Posit Assistant keeps working.
 
-- Sign out of GitHub in Positron via the **Accounts** menu or the _Accounts: Manage Accounts_ command. This also affects other features and extensions that rely on the GitHub account. If you set [`copilotCompletions.signInMethod`](positron://settings/copilotCompletions.signInMethod) to `languageServer`, select **Sign Out** from the status bar item's menu instead.
+- Set [`ai.enabled`](positron://settings/ai.enabled) to `false`. This turns off every AI feature in Positron.
 
-There is no setting to turn off Copilot completions for specific languages. To keep Positron from sending specific files to GitHub Copilot, use the shared [`aiExcludes`](#shared-settings) setting.
+- Sign out of GitHub from the **Accounts** menu. This also signs you out of GitHub for Git and other features. If you set [`copilotCompletions.signInMethod`](positron://settings/copilotCompletions.signInMethod) to `languageServer`, select **Sign Out** from the status bar item's menu instead.
+
+To keep Positron from sending specific files to GitHub Copilot, add patterns to the shared [`aiExcludes`](#shared-settings) setting. For example, `*.qmd` and `*.md` keep Copilot out of Quarto and Markdown files. These files are also kept out of Posit AI NES and Posit Assistant chat context.
 
 ### Status bar item
 

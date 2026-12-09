@@ -38,7 +38,7 @@ To disable a specific feature without affecting others:
 | [`console.assistantActions.enabled`](positron://settings/console.assistantActions.enabled) | [Console Fix & Explain](managing-interpreters.qmd#console-fix-and-explain) (set to `false` to disable) |
 | [`git.suggestions.enabled`](positron://settings/git.suggestions.enabled) | [Git commit messages](git.qmd#generate-commit-messages) (set to `false` to disable) |
 
-GitHub Copilot completions do not have a setting of their own. To turn them off, turn off the GitHub Copilot provider in `providers.json`. See [Disable GitHub Copilot completions](assistant-completions.qmd#disable-copilot).
+To turn off GitHub Copilot completions without affecting other AI features, disable the GitHub Copilot Completions extension. See [Disable GitHub Copilot completions](assistant-completions.qmd#disable-copilot).
 
 ## Turn a provider on or off
 
