@@ -16,7 +16,7 @@ Positron no longer includes the GitHub Copilot Chat extension, or the Copilot ch
 
 <p align="center"><img src="https://cdn.posit.co/positron/releases/release-notes/assets/2026-12-copilot-agent-engine.gif" alt="Clicking Switch to GitHub Copilot Agent in Posit Assistant, after which the model picker shows Copilot Agent with the default model"></p>
 
-To use GitHub Copilot models with the Copilot CLI, set up the [Positron MCP server](https://opensource.posit.co/blog/2026-11-04_positron-mcp/?utm_source=positron&utm_medium=referral&utm_campaign=positron-2026-12-release-highlights&utm_content=copilot-mcp-server). We do not support the Copilot Chat extension if you install it yourself.
+To use GitHub Copilot models with the Copilot CLI, set up the [Positron MCP server](https://opensource.posit.co/blog/2026-11-04_positron-mcp/?utm_source=positron&utm_medium=referral&utm_campaign=positron-2026-12-release-highlights&utm_content=copilot-mcp-server). The Copilot Chat extension will no longer work if you install it yourself, and it is not supported.
 
 You can now review the file edits of Posit Assistant in the editor, and keep or undo each change. Posit Assistant can open in its own window, with its own conversation tabs. Plots that an agent makes show the name of the agent in the Plots pane, and you can click the name to see where the agent ran the code.
 
