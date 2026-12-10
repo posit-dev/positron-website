@@ -53,6 +53,8 @@ The Data Explorer can also open these file types:
 | OpenDocument spreadsheet | `.ods` |
 | Geospatial | `.shp`, `.gpkg`, `.fgb`, `.geojson`, `.kml` |
 
+: {tbl-colwidths="[30,70]"}
+
 A [DuckDB extension](https://duckdb.org/docs/stable/extensions/overview) reads each of these formats. Positron downloads the extension the first time that you open a file of that type, so the first open needs a network connection. Note that `.geojson` and `.kml` files open in the text editor by default. To open one of these file types in the Data Explorer, right-click the file in the File Explorer and select **Open With...**. To add a reader or turn off a default reader, use the [`dataExplorer.fileReaders`](positron://settings/dataExplorer.fileReaders) setting.
 
 ::: {.content-visible when-profile="workbench"}
