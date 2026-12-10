@@ -70,6 +70,7 @@ The [Data Explorer](https://positron.posit.co/data-explorer?utm_source=positron&
 - [[#6720](https://github.com/posit-dev/positron/issues/6720)] R: `rstudioapi::jobRunScript()` runs the script in a new R console in the background, so your current console stays free. This means that `targets::tar_make(as_job = TRUE)` works.
 - [[#10071](https://github.com/posit-dev/positron/issues/10071)] Python: Altair charts in the Console show in the Plots pane as interactive HTML plots. You can open them in a web browser with **Open Plot in New Window**.
 - [[#11457](https://github.com/posit-dev/positron/issues/11457)] Python: the Console suggests `%gui tk` when you import tkinter, so tkinter windows respond and close correctly.
+- [[#3460](https://github.com/posit-dev/positron/issues/3460)] Python: <kbd>Cmd/Ctrl+Enter</kbd> on a doctest example in a docstring runs the example in the Console, without the `>>>` and `...` prompts.
 - [[#16709](https://github.com/posit-dev/positron/issues/16709)] Data Connections: database connections that R and Python code opens show as connected rows in the Data Connections pane.
 - [[#17195](https://github.com/posit-dev/positron/issues/17195)] Data Connections: you can hide a detected connection from its actions menu, and show hidden connections again with _Data Connections: Show Hidden Connections_.
 - [[#11667](https://github.com/posit-dev/positron/issues/11667)] Data Connections: the Data Connections pane shows Databricks Unity Catalog metric views, with their dimensions, measures, and joins. **Open in Data Explorer** runs an aggregate query on them.
@@ -84,6 +85,7 @@ The [Data Explorer](https://positron.posit.co/data-explorer?utm_source=positron&
 - [[#17024](https://github.com/posit-dev/positron/issues/17024)] Interpreter: unsupported Python versions have their own group in the session picker.
 - [[#16078](https://github.com/posit-dev/positron/issues/16078)] Quarto: when no kernel runs yet, for example in a preview tab, notebook and Quarto kernel badges show a gray "not started" icon. The session picker names the interpreter that will start.
 - [[#17563](https://github.com/posit-dev/positron/pull/17563)] Quarto: `{Rcpp}` cells run with inline output in documents that use knitr. Positron compiles them with `Rcpp::sourceCpp()`, as knitr does.
+- [[#4338](https://github.com/posit-dev/positron/issues/4338)] Quarto: with inline output on, Positron loads the `params` from the front matter of a knitr document into the R session. When you save the document with changed `params`, they load again.
 - [[#16472](https://github.com/posit-dev/positron/issues/16472)] Data Explorer: open SAS (`.sas7bdat`, `.xpt`), SPSS, Stata, ORC, OpenDocument spreadsheet, and geospatial files. Positron downloads the DuckDB extension for each format on first use. To configure the readers, use the [`dataExplorer.fileReaders`](positron://settings/dataExplorer.fileReaders) setting.
 - [[#16472](https://github.com/posit-dev/positron/issues/16472)] Data Explorer: Import Data can generate haven (R) and pyreadstat (Python) code for `.sas7bdat` and `.xpt` files.
 - [[#3302](https://github.com/posit-dev/positron/issues/3302)] Data Explorer: you can search for text and numbers across all columns.
@@ -105,6 +107,7 @@ The [Data Explorer](https://positron.posit.co/data-explorer?utm_source=positron&
 - [[#17586](https://github.com/posit-dev/positron/issues/17586)] Help: the **Help** menu and the Help pane home page link to Positron courses on Posit Academy.
 - [[#16066](https://github.com/posit-dev/positron/issues/16066)] Explorer: the context menu in the Explorer has **Open with Default Application**.
 - [[#17184](https://github.com/posit-dev/positron/issues/17184)] Object Explorer: the Name and Type columns size to fit their contents and the width of the editor.
+- [[#14220](https://github.com/posit-dev/positron/issues/14220)] New Folder: the New Folder Flow has a **Generate with AI** field. Describe your project, and Posit Assistant starts a chat with that request when the new folder opens.
 
 #### Bug fixes
 
@@ -154,6 +157,7 @@ The [Data Explorer](https://positron.posit.co/data-explorer?utm_source=positron&
 - [[#16014](https://github.com/posit-dev/positron/issues/16014)] Quarto: chunks that run with inline output send a correct code location to R, so the R kernel log no longer shows code location errors.
 - [[#17509](https://github.com/posit-dev/positron/issues/17509)] Quarto: the inline output setting explains that each document runs in its own session, like a Jupyter notebook.
 - [[#17401](https://github.com/posit-dev/positron/pull/17401)] Quarto: a cell with incomplete code no longer hangs in the Console, and a cell that cannot run, such as a diagram, no longer shows an error.
+- [[#17761](https://github.com/posit-dev/positron/issues/17761)] Quarto: an R cell with a `fig-width` or `fig-height` that is not a number, such as `6in`, runs in inline output at the default size. Before, the cell did not run.
 - [[#17389](https://github.com/posit-dev/positron/issues/17389)] Notebooks: when you select the kernel group of an extension, such as marimo, in the notebook kernel picker, you can select a kernel from that extension.
 - [[#17268](https://github.com/posit-dev/positron/issues/17268)] Data Explorer: the Data Explorer can open `.xlsx` files on Windows ARM64.
 - [[#11063](https://github.com/posit-dev/positron/issues/11063)] Data Explorer: on Windows and Linux, <kbd>Shift</kbd>+mouse wheel scrolls horizontally in the Data Explorer and over notebook and Quarto outputs.
@@ -166,6 +170,7 @@ The [Data Explorer](https://positron.posit.co/data-explorer?utm_source=positron&
 - [[#17137](https://github.com/posit-dev/positron/issues/17137)] Console: the input prompt for `readline()` and `Y/n` confirmations no longer disappears after a few minutes.
 - [[#17463](https://github.com/posit-dev/positron/pull/17463)] Console: when you use Positron in a browser, the Console and Variables panes scroll natively with the mouse wheel and touchpad, including <kbd>Shift</kbd>+wheel horizontal scrolls.
 - [[#17657](https://github.com/posit-dev/positron/issues/17657)] Console: when you press <kbd>Shift</kbd> or another modifier key alone, the Console no longer scrolls to the bottom.
+- [[#17730](https://github.com/posit-dev/positron/issues/17730)] Console: when a Shiny console is active, **+** starts a console with the name of the runtime, such as "R 4.6.1", not a second "Shiny" console.
 - [[#17204](https://github.com/posit-dev/positron/issues/17204)] SQL: when you run a selection of several SQL statements, each statement runs on its own. It no longer fails with SQLite connections or shows only the last result with DuckDB.
 - [[#17108](https://github.com/posit-dev/positron/issues/17108)] SQL: read-only DuckDB connections open read-only in ggsql, so a `.sql` file can run against a database that is open in the Data Connections pane. This needs a ggsql release newer than 0.5.2. For a DuckDB file lock conflict, the error tells you how to resolve it.
 - [[#13915](https://github.com/posit-dev/positron/issues/13915)] Packages: package operations no longer cover the Console with a progress notification, unless they take more than 10 seconds.
@@ -182,6 +187,7 @@ The [Data Explorer](https://positron.posit.co/data-explorer?utm_source=positron&
 - [[#17611](https://github.com/posit-dev/positron/issues/17611)] WSL: the `positron` command in WSL downloads the server from the correct path for release builds.
 - [[#3932](https://github.com/posit-dev/positron/issues/3932)] Windows: the Windows zip in portable mode keeps its logs in the portable folder, not the user profile. Its update check works and offers the new zip as a download.
 - [[#17269](https://github.com/posit-dev/positron/pull/17269)] Editor: in a split editor, **Move into New Window** in the editor action bar moves the tab from the group that you clicked, not the active group.
+- [[#17786](https://github.com/posit-dev/positron/pull/17786)] Settings: the Settings editor no longer shows the Chat category, because its settings have no effect in Positron. The MCP settings are under **Features > MCP**.
 - [[#17100](https://github.com/posit-dev/positron/issues/17100)] Extensions: bundled extensions, such as Shiny and Air, no longer replace a newer installed version on the first launch of a new release.
 - [[#17559](https://github.com/posit-dev/positron/pull/17559)] Security: updated the bundled JavaScript debugger and the workspace trust rules for settings to fix CVE-2026-70094.
 
