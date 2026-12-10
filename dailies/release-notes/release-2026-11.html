@@ -1,18 +1,888 @@
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-  <title>Redirect</title>
-  <script type="text/javascript">
-    var redirects = {"":"../release-notes.html"};
-    var hash = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : window.location.hash;
-    var redirect = redirects[hash] || redirects[""] || "/";
-    window.document.title = 'Redirect to  ' +  redirect;
-    if (!redirects[hash]) {
-      redirect = redirect + window.location.hash;
-    }
-    redirect = redirect + window.location.search;
-    window.location.replace(redirect);
-  </script>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-05">
+
+<title>2026.11.0-308 Release Notes – Positron</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ea75d63aa43f8f8469d06b2d8e4581c1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-101e478b59793fbf64c2b057529f81b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": true,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "/"
+  ],
+  "show-item-context": true,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="25dee41d-4924-4490-9c7f-65853d503cd8" data-project-name="Positron" data-modal-title="Positron Docs AI ✨" data-modal-disclaimer="This is a custom LLM for answering questions about using Positron IDE. Answers are based on the contents of our documentation." data-modal-ask-ai-input-placeholder="How do I..." data-modal-example-questions="How do I install Positron?,How do I switch between Python and R interpreters?,How do I use AI in Positron?" data-user-analytics-cookie-enabled="false" data-bot-protection-mechanism="hcaptcha" data-modal-example-questions-col-span="12" data-project-color="#ffffff" data-project-logo="/images/posit-icon-fullcolor.svg" data-font-family="Open Sans, sans-serif" data-hyperlink-color="#447099" data-button-hide="true" data-button-position-bottom="80px" data-button-position-right="25px" data-button-border="solid 1px #ffffff" data-button-text-color="#447099" data-submit-query-button-bg-color="#447099" data-deep-thinking-button-active-bg-color="#eaeaee" data-deep-thinking-button-active-hover-text-color="#447099" data-deep-thinking-button-active-hover-bg-color="#eaeaee" data-deep-thinking-button-active-text-color="#000000" data-modal-override-open-id="custom-ask-ai-button" data-modal-x-offset="0" data-modal-y-offset="0" data-modal-z-index="1031" data-modal-with-overlay="false" data-modal-inner-flex-direction="column" data-modal-inner-justify-content="end" data-modal-inner-max-width="500px" data-modal-inner-position-left="auto" data-modal-inner-position-right="0" data-modal-inner-position-bottom="0" data-modal-inner-position-top="0" data-modal-size="100vh" data-modal-lock-scroll="false"></script>
+<script defer="" data-domain="positron.posit.co" src="https://plausible.io/js/script.js"></script>
+<meta name="robots" content="noindex">
+
+
+<meta property="og:title" content="2026.11.0-308 Release Notes – Positron">
+<meta property="og:description" content="https://github.com/posit-dev/positron/releases/tag/2026.11.0-308">
+<meta property="og:image" content="https://positron.posit.co/dailies/release-notes/images/positron-social.png">
+<meta property="og:site_name" content="Positron">
+<meta name="twitter:title" content="2026.11.0-308 Release Notes – Positron">
+<meta name="twitter:description" content="https://github.com/posit-dev/positron/releases/tag/2026.11.0-308">
+<meta name="twitter:image" content="https://positron.posit.co/dailies/release-notes/images/positron-social.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-</body>
-</html>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/images/positron-logo_fullcolor-TM.png" alt="Positron Documentation" class="navbar-logo light-content">
+    <img src="../assets/images/positron-logo_fullcolor-TM.png" alt="Positron Documentation" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../features.html"> 
+<span class="menu-text">Features</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../welcome.html"> 
+<span class="menu-text">Guides</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../release-notes.html"> 
+<span class="menu-text">Release Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../tutorials.html"> 
+<span class="menu-text">Tutorials</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../troubleshooting.html"> 
+<span class="menu-text">Help</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="https://opensource.posit.co/blog/q/positron/" target="_blank"><i class="bi bi-journal-text" role="img">
+</i> 
+ <span class="dropdown-text">Blog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://posit.co/positron-updates-signup/" target="_blank"><i class="bi bi-envelope" role="img">
+</i> 
+ <span class="dropdown-text">Sign up for updates</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://www.linkedin.com/showcase/positron-ide/" target="_blank"><i class="bi bi-linkedin" role="img">
+</i> 
+ <span class="dropdown-text">LinkedIn</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://posit.co/events/?search=positron&amp;poststatus=all" target="_blank"><i class="bi bi-calendar-event" role="img">
+</i> 
+ <span class="dropdown-text">Events</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://posit.co/products/" target="_blank"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="dropdown-text">More Posit products</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../download.html"> 
+<span class="menu-text"><span id="top-bar-download-btn" class="btn btn-primary">Download</span></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/posit-dev/positron"> <i class="bi bi-github" role="img" aria-label="Link to Positron Github Repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="javascript:void(0);"> 
+<span class="menu-text"><span id="custom-ask-ai-button">Ask AI ✨</span></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <div id="quarto-announcement" data-announcement-id="687d7ef531e974cef1bf7d0f11614fac" class="alert alert-danger hidden"><i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>You are viewing the development version of Positron documentation for the dailies (2027.01.0). Some features described here are not yet available in the latest regular release. <a href="https://positron.posit.co/">Go to the released documentation</a>.</p>
+</div></div>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#patch-notes" id="toc-patch-notes" class="nav-link active" data-scroll-target="#patch-notes">Patch notes</a></li>
+  <li><a href="#release-highlights" id="toc-release-highlights" class="nav-link" data-scroll-target="#release-highlights">Release highlights</a></li>
+  <li><a href="#changelog" id="toc-changelog" class="nav-link" data-scroll-target="#changelog">Changelog</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/release-notes/release-2026-11.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/release-notes/release-2026-11.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">2026.11.0-308 Release Notes</h1>
+<p class="subtitle lead"><a href="https://github.com/posit-dev/positron/releases/tag/2026.11.0-308" class="uri">https://github.com/posit-dev/positron/releases/tag/2026.11.0-308</a></p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 5, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="patch-notes" class="level3">
+<h3 class="anchored" data-anchor-id="patch-notes">Patch notes</h3>
+<p>The <a href="https://github.com/posit-dev/positron/releases/tag/2026.11.1-4">2026.11.1 patch release</a> (2026-11-09) fixes problems with Positron Server and Posit Workbench. File icons, color themes, and syntax highlighting <a href="https://github.com/posit-dev/positron/issues/17170">load correctly again</a>. On Workbench, Python sessions now start after you trust a folder that was untrusted. Posit Assistant on Workbench also shows your Microsoft Foundry models even when it starts before the Workbench extension.</p>
+</section>
+<section id="release-highlights" class="level3">
+<h3 class="anchored" data-anchor-id="release-highlights">Release highlights</h3>
+<p>Welcome to the 2026.11.0 release of Positron!</p>
+<ul>
+<li><a href="#object-explorer">Object Explorer</a></li>
+<li><a href="#interpreter-selection">Interpreter selection</a></li>
+<li><a href="#more-for-posit-assistant-and-other-agents">More for Posit Assistant and other agents</a></li>
+<li><a href="#data-connections">Data Connections</a></li>
+<li><a href="#a-smaller-faster-positron">A smaller, faster Positron</a></li>
+</ul>
+<div id="checkbox">
+
+</div>
+<section id="object-explorer" class="level4">
+<h4 class="anchored" data-anchor-id="object-explorer">Object Explorer</h4>
+<p>Our new Object Explorer is like the <a href="https://positron.posit.co/data-explorer?utm_source=positron&amp;utm_medium=referral&amp;utm_campaign=positron-2026-11-release-highlights&amp;utm_content=object-explorer-section">Data Explorer</a>, but for data that is not rectangular, such as R lists, model fits, Python dicts, and JSON files. This was <a href="https://github.com/posit-dev/positron/issues/3028">the most upvoted issue</a> that we completed this release.</p>
+<p align="center">
+<img src="https://cdn.posit.co/positron/releases/release-notes/assets/2026-11-object-explorer.gif" alt="Opening a nested Python dictionary of model results in the Object Explorer from a Quarto document, expanding test metrics by segment, and opening a nested data frame in the Data Explorer">
+</p>
+<p>The Object Explorer shows your object as a tree with name, type, and value columns, and it opens large or deeply nested objects quickly. You can search across names and values, open a nested data frame in the Data Explorer, and copy the code that gets to any item, such as <code>fit$coefficients[["wt"]]</code>. When the variable changes, the Object Explorer updates.</p>
+<p>To open the Object Explorer, run <code>%view</code> in Python or <code>View()</code> in R, or click the view button in the Variables pane. In the editor, you can also use the <strong>Open in Object Explorer</strong> code action on a variable. In Positron notebooks and Quarto documents, nested output shows as a small inline explorer. You can also open a JSON file in the Object Explorer, and generate code to import it into R or Python.</p>
+</section>
+<section id="interpreter-selection" class="level4">
+<h4 class="anchored" data-anchor-id="interpreter-selection">Interpreter selection</h4>
+<p>For Python, Positron now uses one ranked list to choose the interpreter to start for a project. The list starts with the environment that is active in the shell that launched Positron. Next come <a href="positron://settings/python.defaultInterpreterPath"><code>python.defaultInterpreterPath</code></a>, the project environment such as <code>.venv</code>, the version in <code>.python-version</code>, and then other environments. A project environment starts before interpreter discovery finishes, so your console is ready sooner.</p>
+<p>Positron also finds environments one level below the workspace root, such as at <code>app/.venv</code>. Base and externally managed installs, such as Homebrew Python, now only start when you select them.</p>
+<p>The interpreter picker groups Python interpreters into project, global, base, and externally managed interpreters, with short labels such as “Python 3.12.4”. It also tells you why it suggests an interpreter, for example because it was identified as the project environment. In a folder with no environment, the picker suggests <strong>Create Python Environment</strong> or <strong>Install Python</strong>. This release adds support for Python 3.15 and removes support for Python 3.9.</p>
+<p>For R, the interpreter picker shows all R versions in one group, with your current R first. When you have more than one R version, Positron uses your current R by default, and R no longer starts automatically in a folder with no R files. Positron also finds Pixi R installations when you open a Pixi project.</p>
+</section>
+<section id="more-for-posit-assistant-and-other-agents" class="level4">
+<h4 class="anchored" data-anchor-id="more-for-posit-assistant-and-other-agents">More for Posit Assistant and other agents</h4>
+<p><a href="https://assistant.posit.co/?utm_source=positron&amp;utm_medium=referral&amp;utm_campaign=positron-2026-11-release-highlights&amp;utm_content=assistant-section">Posit Assistant</a> and other coding agents that use the Positron MCP server can now do more with Positron. Agents can read help pages and vignettes from your installed R and Python packages, so they can answer questions about packages that they do not know from their training data. They can also read the output of data apps that Positron runs, read Viewer output such as Plotly charts, and trace Snowflake data lineage. To learn more, read our recent blog post on how <a href="https://opensource.posit.co/blog/2026-10-21_assistant-drives-positron/?utm_source=positron&amp;utm_medium=referral&amp;utm_campaign=positron-2026-11-release-highlights&amp;utm_content=assistant-section">Posit Assistant can drive Positron</a>.</p>
+<p>Posit Assistant knows about the active Data Explorer, including its filters, sorting, and selection, and can run chunks and read inline output in Quarto documents. When Assistant runs code, it no longer moves your focus or replaces the tab that you have open. AI provider sign-in, including <a href="https://posit.ai?utm_source=positron&amp;utm_medium=referral&amp;utm_campaign=positron-2026-11-release-highlights&amp;utm_content=assistant-ai-pass">Posit AI Pass</a>, now also lives in Posit Assistant.</p>
+<p>For other coding agents, the Positron MCP server now starts through a launcher at a stable path, so your agent configuration keeps working after Positron upgrades. <em>Positron MCP: Add to Coding Agent</em> can now also set up OpenCode, Copilot CLI, and Kiro CLI. <strong>Fix</strong> and <strong>Explain</strong> on errors can send the error to a coding agent such as Claude Code, with the <a href="positron://settings/ai.errorActions.agent"><code>ai.errorActions.agent</code></a> setting.</p>
+<p>To try these features with Posit Assistant, enable the <a href="positron://settings/assistant.previewFeatures"><code>assistant.previewFeatures</code></a> setting. For other coding agents, enable the experimental <a href="positron://settings/ai.mcp.enabled"><code>ai.mcp.enabled</code></a> setting.</p>
+</section>
+<section id="data-connections" class="level4">
+<h4 class="anchored" data-anchor-id="data-connections">Data Connections</h4>
+<p><a href="https://positron.posit.co/data-connections?utm_source=positron&amp;utm_medium=referral&amp;utm_campaign=positron-2026-11-release-highlights&amp;utm_content=data-connections-section">Data Connections</a> now supports MotherDuck. Positron reads your access token from the <code>motherduck_token</code> environment variable, so you can browse your databases, preview tables in the Data Explorer, and generate connection code.</p>
+<p>To keep the connections for one project out of your other workspaces, select <strong>This Workspace Only</strong> when you configure a connection. Group rows such as <strong>Tables</strong> and <strong>Views</strong> now show how many items they hold. Tables that you open from the Data Connections pane have a <strong>Refresh</strong> action in the Data Explorer toolbar. It shows changes made outside Positron and keeps your sort and filters. Scrolling and copying rows from PostgreSQL, Redshift, Snowflake, Databricks, and ODBC connections no longer repeats or skips rows. Snowflake <code>NUMBER</code> and DuckDB <code>DECIMAL</code> values are no longer rounded.</p>
+<p>SQL files can now use a data connection for language features. Positron offers table and column completions from the connected database, warns about names that are not in its schema, and follows the SQL dialect of the driver. A status bar item shows the connection for the file. To try these new features, enable the <a href="positron://settings/sql.enabled"><code>sql.enabled</code></a> setting.</p>
+</section>
+<section id="a-smaller-faster-positron" class="level4">
+<h4 class="anchored" data-anchor-id="a-smaller-faster-positron">A smaller, faster Positron</h4>
+<p>Positron is about 224 MB smaller on each platform, because its extensions now share one copy of the DuckDB library. The bundled Python kernel has about 1,900 fewer files, and Positron Server and <a href="https://posit.co/products/enterprise/workbench?utm_source=positron&amp;utm_medium=referral&amp;utm_campaign=positron-2026-11-release-highlights&amp;utm_content=faster-workbench">Posit Workbench</a> installs are smaller too. Fewer files help most when you install Positron on a network file system, where startup, upgrades, and antivirus scans can slow down with each file.</p>
+<p>Positron also does less work in the background now. Interpreter discovery no longer runs again on every launch after a long break, and a project environment starts before discovery finishes. On Workbench, Positron stops trying to reconnect after your session exits, and checks your login less often.</p>
+</section>
+</section>
+<section id="changelog" class="level3">
+<h3 class="anchored" data-anchor-id="changelog">Changelog</h3>
+<section id="new-features" class="level4">
+<h4 class="anchored" data-anchor-id="new-features">New features</h4>
+<ul>
+<li>[<a href="https://github.com/posit-dev/positron/issues/8709">#8709</a>] Assistant: Posit Assistant knows about the active Data Explorer, including its data source, filters, sorting, cursor, and selection.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/14733">#14733</a>] Assistant: Posit Assistant can run chunks and read inline output in Quarto documents that use inline output.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15724">#15724</a>] Assistant: Posit Assistant can read help pages and vignettes from installed R and Python packages.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16377">#16377</a>] Assistant: Posit Assistant can read and use output in the Viewer from a console session or a Quarto chunk, such as Plotly charts. On Desktop, this includes Quarto output that opens in the Viewer.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15848">#15848</a>] Assistant: Posit Assistant can read the output of data apps that Positron runs. This helps it troubleshoot an app that fails to start or gives an error on a request.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15160">#15160</a>] Assistant: Posit Assistant can trace Snowflake data lineage, upstream and downstream, for tables, views, and columns in your data connections.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15778">#15778</a>] Assistant: Posit Assistant runs Positron commands that only read data or change what shows on screen without asking first, for example to list settings, packages, or sessions. It shows a readable name for each command it runs, such as “Get Configured Settings”.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16963">#16963</a>] Assistant: when you enable it, Posit Assistant can start and run code in any console or notebook session without a change to the active console or to focus.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/13394">#13394</a>] Assistant: when Posit Assistant runs code, the Console and Plots tabs no longer replace a different tab that you have open in the same area. The output is ready when you switch back.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/12838">#12838</a>] Assistant: the Quarto editor has AI actions, with <strong>Ask Assistant</strong>, suggested prompts for Quarto, and support to follow the edits of the assistant.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16092">#16092</a>] Assistant: AI provider sign-in now lives in Posit Assistant. Your existing API keys and Posit AI Pass sign-in carry over.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16611">#16611</a>] Assistant: Git commit messages and notebook AI use the provider code from the installed Posit Assistant when it is newer than the copy in Positron. New providers arrive with Posit Assistant updates.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16365">#16365</a>] Assistant: AI settings have their own <strong>AI</strong> group under <strong>Features</strong> in the Settings editor.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/13603">#13603</a>] Assistant: <strong>Fix</strong> and <strong>Explain</strong> on console, notebook, and Quarto errors can send the error to a supported third-party coding agent, such as Claude Code. Choose the agent with the <a href="positron://settings/ai.errorActions.agent"><code>ai.errorActions.agent</code></a> setting.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16901">#16901</a>] Assistant: <em>AI: Create Diagnostic Report</em> includes the Posit Assistant settings report.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16344">#16344</a>] Python: Positron supports Python 3.15.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15825">#15825</a>] Python: Positron picks the Python interpreter to start from one ranked list: the environment of the launch shell, <a href="positron://settings/python.defaultInterpreterPath"><code>python.defaultInterpreterPath</code></a>, the project environment, <code>.python-version</code>, and then other environments.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16168">#16168</a>] Python: Positron discovers Python environments one level below the workspace root, such as <code>app/.venv</code>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/14343">#14343</a>] Python: Positron can update the <code>requirements.txt</code> of a workspace when you install or uninstall Python packages. Accept the prompt the first time, or turn on the <a href="positron://settings/packages.python.autoUpdateRequirements"><code>packages.python.autoUpdateRequirements</code></a> setting.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16536">#16536</a>] R: R sessions tell the cli package that Positron supports 24-bit color. Packages that use hex colors show the exact colors in the Console, notebooks, and Quarto inline output.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/11358">#11358</a>] R: the Variables pane shows the properties of S7 objects, and you can expand them.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16694">#16694</a>] R: <code>View()</code> works on character and other atomic vectors.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15353">#15353</a>] Connections: you can limit a data connection to one workspace. Connections stay global by default.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15353">#15353</a>] Connections: Positron checks the database file path of SQLite and DuckDB connections when you save, and saves it as an absolute path. Before, a relative path pointed at a different file in each project.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15100">#15100</a>] Connections: added MotherDuck as a data connection provider. Connect with the <code>motherduck_token</code> environment variable, browse your databases, preview tables in the Data Explorer, and generate connection code for Python, R, and ggsql.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16100">#16100</a>] Connections: the SQL Server connection form has an <strong>Authentication</strong> option, so you can set Microsoft Entra sign-in modes such as <code>ActiveDirectoryIntegrated</code> without a hand-written connection string.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/14630">#14630</a>] Connections: group rows in the Data Connections pane, such as <strong>Tables</strong> and <strong>Views</strong>, show how many items they hold, for example “Tables (14)”. For most drivers, the count shows before you expand the group.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15871">#15871</a>] Connections: the Data Connections pane shows the <strong>Views</strong> group only for databases and schemas that contain views.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16717">#16717</a>] Data Explorer: you can refresh a table that you open from the Data Connections pane to see changes made outside Positron. Sort and filters stay. A filter on a column that no longer exists stays in the filter bar, marked as not valid.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16910">#16910</a>] Data Explorer: for a large database table or view with no enforced key, the Data Explorer shows the first 10,000 rows. The status bar says so, for example “First N of M rows”. You can still scroll all rows of a table with an enforced key.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15929">#15929</a>] Interpreter: the interpreter picker sorts Python interpreters into Project, Global, Base, and Externally managed groups, with short labels such as “Python 3.12.4”. It also tells you why it suggests an interpreter, such as “project environment”.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15929">#15929</a>] Interpreter: the interpreter picker shows all R versions in one group, with your current R first. When you have more than one R version, Positron uses your current R by default.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15999">#15999</a>] Interpreter: the new <a href="positron://settings/interpreters.languageOrder"><code>interpreters.languageOrder</code></a> setting sets the order of languages in interpreter pickers and on the Welcome page.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16585">#16585</a>] Interpreter: interpreter definitions can list environment modules to load with the new <code>modules</code> field.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/14744">#14744</a>] Interpreter: R and Python sessions run <code>module purge</code> before they load environment modules. To keep the modules from shell startup scripts, set <code>"purge": false</code> on an environment.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15587">#15587</a>] Interpreter: <a href="positron://settings/positron.r.interpreters.default"><code>positron.r.interpreters.default</code></a> can name an environment module or module environment. R starts with that module loaded.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16252">#16252</a>] New Folder: <em>New Folder from Template</em> and <em>New Folder from Git</em> use the <a href="positron://settings/files.dialog.defaultPath"><code>files.dialog.defaultPath</code></a> setting for the first location, if you set it. <em>New Folder from Git</em> uses <a href="positron://settings/git.defaultCloneDirectory"><code>git.defaultCloneDirectory</code></a> first. An enforced <code>files.dialog.defaultPath</code> can start with <code>~</code> to use the home folder of each user.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/8485">#8485</a>] New Folder: a new R project from <em>New Folder from Template</em> has an empty <code>.here</code> file when you do not choose Git or renv. With it, packages such as here and usethis see the folder as a project.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16789">#16789</a>] Dev Containers: the Ports view is available when you connect to a dev container.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16847">#16847</a>] Notebooks: the <a href="positron://settings/notebook.showCellStatusBar"><code>notebook.showCellStatusBar</code></a> setting hides the cell execution status and time in Positron notebooks and in Quarto inline output.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16727">#16727</a>] MCP: coding agents start the Positron MCP server through a launcher at a stable path, so agent configurations keep working after Positron upgrades. This includes agents that Positron does not configure.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16727">#16727</a>] MCP: added OpenCode, Copilot CLI, and Kiro CLI to <em>Positron MCP: Add to Coding Agent</em>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15072">#15072</a>] SQL: SQL files offer table and column completions from the connected database, and flag names that are not in its schema. To try SQL language features, enable the <a href="positron://settings/sql.enabled"><code>sql.enabled</code></a> setting.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15071">#15071</a>] SQL: SQL completions and parsing follow the dialect of the driver for the connection.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16545">#16545</a>] SQL: <kbd>Cmd/Ctrl+Enter</kbd> in a SQL file runs the statement at the cursor in a ggsql console on the data connection of the file. If no such console exists, Positron starts and connects one.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/13598">#13598</a>] Settings: Positron reads the <code>POSITRON_EXTENSIONS</code>, <code>POSITRON_PORTABLE</code>, and <code>POSITRON_APPDATA</code> environment variables. With these, you can set the extensions folder and data folders of Positron with no effect on VS Code. The deprecated <code>VSCODE_*</code> names still work, but Positron 2027.01 will ignore them.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/3028">#3028</a>] Object Explorer: the new Object Explorer lets you browse, search, and copy accessors for nested data such as R lists, model fits, Python dicts, and JSON files. Open it with <code>View()</code> in R, from the Variables pane, or with <strong>Open in Object Explorer</strong> on a JSON file. You can also import a JSON file as R or Python code from the Object Explorer.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/422">#422</a>] Help: the Help pane has a search box. It suggests help topics as you type, and it can search all of the help for the active R or Python interpreter.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16484">#16484</a>] Folders: you can pin recent folders to the top of the folder menu.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16131">#16131</a>] Terminal: the new <a href="positron://settings/terminal.integrated.allowProgramsToCopyToClipboard"><code>terminal.integrated.allowProgramsToCopyToClipboard</code></a> setting lets programs in the terminal, such as tmux, Vim, or Claude Code, copy text to the system clipboard in the browser.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/10753">#10753</a>] Extensions: extensions that use <code>positron.window.createPreviewPanel</code> can show a stop button in the Viewer with <code>PreviewPanel.stoppable</code> and <code>onDidRequestStop</code>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16475">#16475</a>] Updates: automatic updates wait when you are on a metered connection.</li>
+</ul>
+</section>
+<section id="bug-fixes" class="level4">
+<h4 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h4>
+<ul>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16743">#16743</a>] Assistant: the Viewer <code>press</code> command of Posit Assistant submits a form on Enter, steps number boxes, and toggles checkboxes. It no longer reports success for keys that the browser does not act on.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15914">#15914</a>] Assistant: Posit Assistant can open files on Workbench and over Remote SSH.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15778">#15778</a>] Assistant: Posit Assistant sees a new interpreter as soon as it asks Positron to discover interpreters again.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16553">#16553</a>] Assistant: fixed keybinding conflicts in Posit Assistant views.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16611">#16611</a>] Assistant: Git commit messages and notebook AI use a configured Posit AI Pass gateway, and the configured protocol and endpoints of a custom provider. They work with LiteLLM and OpenAI-compatible providers that have no API key.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16611">#16611</a>] Assistant: Git commit messages and notebook AI show the error of the provider when a request fails, instead of an empty or cut-off result. Providers with model discovery off no longer get a <code>/models</code> request, and the AI provider list loads after a failed first attempt.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16825">#16825</a>] Assistant: completions in <code>settings.json</code> and language model queries no longer stop responding when Copilot Chat has no GitHub session.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16069">#16069</a>] Assistant: GitHub Copilot sign-in from the status bar no longer fails with “Failed to sign in to GitHub”.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16569">#16569</a>] Python: <code>?polars</code> shows the polars documentation in the Help pane instead of an error.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16192">#16192</a>] Python: when you create a venv with uv and uv is missing, Positron offers to install uv.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/4556">#4556</a>] Python: when you recreate a workspace <code>.venv</code> with a different Python version, the console and session picker show the new version. When you delete a workspace <code>.venv</code>, Positron shuts down its session and removes it from the session picker.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/12281">#12281</a>] Python: the Python extension no longer writes files into the Positron install folder, so the macOS code signature stays valid after launch.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16464">#16464</a>] Python: the prompt to create a virtual environment for a project with <code>requirements.txt</code> or <code>pyproject.toml</code> no longer depends on timing at startup.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16584">#16584</a>] Python: Positron no longer offers to start a second Python console after it creates a Python environment, including from the New Folder flow.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16928">#16928</a>] Python: the unsupported Python version notification no longer shows in projects that have no Python console session. When you have not chosen a Python interpreter for a folder, Python language features use the suggested interpreter.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15825">#15825</a>] Python: <code>python.interpreters.exclude</code> and <code>python.interpreters.override</code> also apply to the saved interpreter of the workspace and to <code>interpreters.definitions</code>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/10698">#10698</a>] Python: Positron no longer supports Python 3.9.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16936">#16936</a>] Python: removed a test-only Python lockfile from the packaged Python extension. This file caused false-positive findings in vulnerability scans.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16405">#16405</a>] R: <code>rstudioapi::getSourceEditorContext()</code> and <code>rstudioapi::documentPath()</code> no longer return the console when the console has focus.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15992">#15992</a>] R: new windows start the default R after you change the default, and also after interpreter discovery runs.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16608">#16608</a>] R: in R notebook cells and Quarto chunks, diagnostics no longer warn about functions from a package that an earlier cell attaches with <code>library()</code>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16633">#16633</a>] R: <code>file.choose()</code> opens a file dialog. Before, it asked for a file name in the console.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16523">#16523</a>] R: Go to Definition works for packages in renv projects, whose libraries use symlinks.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16376">#16376</a>] R: R no longer starts automatically in a folder with no R files.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16551">#16551</a>] R: Positron finds Pixi R installations when you open a Pixi project, without <em>Discover All Interpreters</em> (thanks to <span class="citation" data-cites="roaldarbol">@roaldarbol</span>).</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/12098">#12098</a>] R: completions show one item for an object that the document defines and that is also in the global environment. The item has the same icon and position each time.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/12303">#12303</a>] R: on Windows, R sessions start when the path to R contains non-ASCII characters.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16657">#16657</a>] Connections: a slow or stuck metadata query no longer keeps a level of the Data Connections tree in the loading state. After 5 seconds the level shows, and a row that was still waiting uses the query that is already running.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16104">#16104</a>] Connections: when you edit an ODBC configuration file while Positron is open, the affected ODBC connections close cleanly. Before, the pane showed them as connected when they were not.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15700">#15700</a>] Connections: Databricks, ODBC, PostgreSQL, Redshift, and Snowflake connections release a table view when you close its Data Explorer tab. Before, they kept it until the connection closed.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16409">#16409</a>] Connections: Databricks connections on Workbench can sign in with OAuth User-to-Machine. Positron opens your browser, and when the redirect cannot reach Positron, you can paste the redirect address back.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/13632">#13632</a>] Connections: the Authentication output channel no longer shows repeated “No SNOWFLAKE_HOME configured” warnings on Desktop.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15361">#15361</a>] Data Explorer: fixed rows that repeated or went missing when you scrolled or copied from PostgreSQL, Redshift, Snowflake, Databricks, and ODBC connections. Copied cells now match the rows that show.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16639">#16639</a>] Data Explorer: when you close and open a table from the Data Connections pane again, Positron opens a new Data Explorer. Before, it showed the closed one, with its old sort order and scroll position.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16721">#16721</a>] Data Explorer: when the data source rejects a filter change, the filter bar shows the filters in effect and an error that tells you why. Before, it showed filters that were not applied.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16527">#16527</a>] Data Explorer: the summary panel shows exact integer Min and Max values for polars and CSV columns.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15885">#15885</a>] Data Explorer: DuckDB <code>DECIMAL</code> columns display, copy, and export their exact values. Before, Positron rounded them through a double.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15887">#15887</a>] Data Explorer: Snowflake <code>NUMBER</code> columns display, copy, and export their exact values. Summaries no longer fail on wide <code>NUMBER</code> columns, and <code>FLOAT</code> infinity shows as <code>INF</code> instead of <code>NaN</code>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16529">#16529</a>] Data Explorer: Empty and Unique counts load for polars Binary and Categorical columns. The Empty and Not Empty filters work for polars Categorical columns.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16942">#16942</a>] Data Explorer: the Data Explorer, Object Explorer, Plots editor, Plots gallery, and Preview editor open when <a href="positron://settings/workbench.editorAssociations"><code>workbench.editorAssociations</code></a> contains a catch-all pattern such as <code>"*": "default"</code>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16443">#16443</a>] Interpreter: interpreter discovery no longer runs on every launch after you do not open Positron for longer than <a href="positron://settings/interpreters.discoveryCache.maxAgeDays"><code>interpreters.discoveryCache.maxAgeDays</code></a>. The interpreter cache no longer drops interpreters that discovery finds.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/13487">#13487</a>] Interpreter: R and Python interpreter settings no longer show in the folder settings of a multi-root workspace. Positron always ignored them there.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15587">#15587</a>] Interpreter: an R that an environment module provides shows in the interpreter picker, even when Positron also finds the same R without the module.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16959">#16959</a>] Interpreter: on Windows, an entry in <code>interpreters.definitions</code> matches its interpreter when the path uses forward slashes or a lowercase drive letter. When discovery uses only <code>interpreters.definitions</code>, an entry that is not valid no longer changes which R starts.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16917">#16917</a>] Interpreter: the interpreter picker suggests a Python environment that you create in the open folder while Positron runs, with no window reload.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/17070">#17070</a>] Help: the Positron logo on the Help welcome page shows in high contrast themes. Before, it was a broken image.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16575">#16575</a>] Workbench: help pages after the first one no longer fail to load on Workbench.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16276">#16276</a>] Workbench: the extension host no longer stops when the connection drops on Workbench with session SSL.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/17023">#17023</a>] Workbench: Positron stops trying to reconnect after Workbench reports that the session exited, and tries less often while you are logged out.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16412">#16412</a>] Workbench: reconnection no longer fails behind proxies that remove the WebSocket query string, such as SageMaker Studio.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/10893">#10893</a>] Workbench: <code>browseURL()</code> on a local file opens the file in a new browser tab.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16199">#16199</a>] Workbench: the extension marketplace stays disabled in Workbench sessions for users who cannot write to the global extensions folder.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/17029">#17029</a>] Workbench: the shell startup files of a user no longer override the settings that an administrator enforces in the extension host.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/9494">#9494</a>] New Folder: the SSH key passphrase prompt shows when you clone a repository with <em>New Folder from Git</em> after you select a folder with <strong>Browse</strong>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16290">#16290</a>] New Folder: the first <strong>Browse</strong> click in the New Folder flow opens the folder picker.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16252">#16252</a>] New Folder: <em>New Folder from Template</em> and <em>New Folder from Git</em> show an error and stop when you cannot create a folder in the location.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/8621">#8621</a>] New Folder: when the default folder name already exists, the New Folder flow suggests a unique name, such as <code>my-python-project-2</code>, instead of an error.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/12749">#12749</a>] Dev Containers: Positron substitutes variables in <code>devcontainer.json</code>, such as <code>${localEnv:HOME}</code> (thanks to <span class="citation" data-cites="fleverest">@fleverest</span>).</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/14943">#14943</a>] Dev Containers: fixed a build failure on Ubuntu (thanks to <span class="citation" data-cites="fleverest">@fleverest</span>).</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/12172">#12172</a>] Dev Containers: the server download works in containers that have <code>curl</code> but not <code>wget</code> (thanks to <span class="citation" data-cites="fleverest">@fleverest</span>).</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16789">#16789</a>] Dev Containers: fixed connections in containers without IPv6, and server startup when environment values contain quotes or <code>$</code>. <code>${containerEnv:...}</code> works in <code>remoteEnv</code> and lifecycle commands.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16151">#16151</a>] Notebooks: language features such as completions and diagnostics continue to work after you save an untitled notebook or rename a notebook. An untitled Quarto document keeps its kernel and variables when you save it to a file.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16311">#16311</a>] Notebooks: the missing packages badge no longer shows two times in the Positron notebook toolbar when a script with a missing package is also open.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16933">#16933</a>] Notebooks: notebooks no longer sometimes reconnect to the wrong kernel after the extension host reconnects.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16630">#16630</a>] MCP: Viewer screenshots that you take through the MCP server come back as images. Before, they failed the size limit.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/8738">#8738</a>] Console: the mouse wheel scrolls the Console when the pointer is over a multi-line input.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/11627">#11627</a>] Console: console output no longer repeats text when the same URL shows more than once in a line.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16121">#16121</a>] Console: the function signature dialog in the Console closes when you submit code. Before, it stayed open until the R code finished.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/13598">#13598</a>] Settings: a portable Positron no longer gives its portable folder to a VS Code that you start from the Positron terminal.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/14265">#14265</a>] Installer: Positron is about 224 MB smaller on each platform, because its extensions now share one copy of the DuckDB library.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16567">#16567</a>] Installer: the bundled Python kernel has about 1,900 fewer files.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16015">#16015</a>] Quarto: Quarto no longer logs a false “did not respond” warning for R and Python cells when <a href="positron://settings/quarto.embeddedLanguageFeatures.native"><code>quarto.embeddedLanguageFeatures.native</code></a> is off.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/17019">#17019</a>] Quarto: <kbd>Cmd/Ctrl+Click</kbd>, <strong>View Variable at Cursor</strong>, and <strong>Open in Data Explorer</strong> work in Quarto and R Markdown documents with inline output.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/12414">#12414</a>] Variables: the Variables pane no longer shows extra spaces in NumPy array values, such as <code>[ 3,10]</code>.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/11301">#11301</a>] Variables: Ibis joins and other <code>Table</code> subclasses show as data in the Variables pane and open in the Data Explorer.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15909">#15909</a>] Data Apps: Positron shows a warning when it cannot find the URL of an app that runs in the terminal. If the URL shows later, Positron previews the app.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16468">#16468</a>] Data Apps: the <strong>Show Console</strong> action on <strong>Run App</strong> notifications opens the Console view if it is hidden.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16869">#16869</a>] Server: Positron Server and Workbench installs are smaller.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16136">#16136</a>] Welcome page: the <strong>Environment Setup</strong> card updates after you trust a workspace. Before, it said that the Python extension was not available.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16155">#16155</a>] Sessions: when an R or Python language server stops, for example after a Quarto session shuts down, Positron no longer asks it for statement ranges, input boundaries, or help. The console session answers instead.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/15714">#15714</a>] Packages: when you filter the Packages pane after you scroll down, the pane shows the matching packages. Before, it was empty.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/11713">#11713</a>] WSL: Positron blocks the third-party Open Remote WSL extension, because it conflicts with the built-in WSL support and breaks first-time WSL connections.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16619">#16619</a>] Windows: per-filename entries in <code>nextEditSuggestions.enabled</code> apply on Windows. When you open a DuckDB database that another session has locked, Positron explains the conflict on Windows too.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16607">#16607</a>] Snippets: <em>Snippets: Configure Snippets</em> again adds the R and Python example content when it creates a language snippets file.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/8494">#8494</a>] Themes: in Positron Dark, the cursor is easy to see next to a matched bracket.</li>
+<li>[<a href="https://github.com/posit-dev/positron/issues/16534">#16534</a>] UI: Data Connections and Packages show in a more logical place in the activity bar.</li>
+<li>[<a href="https://github.com/posit-dev/positron/pull/16556">#16556</a>] Accessibility: keyboard focus no longer goes missing after you delete or restart a console session. Screen readers no longer announce the name of each plot thumbnail two times.</li>
+</ul>
+</section>
+<section id="dependencies" class="level4">
+<h4 class="anchored" data-anchor-id="dependencies">Dependencies</h4>
+<ul>
+<li>Updated <code>code-oss</code> upstream to v1.138.0.</li>
+<li>Updated bundled Quarto to 1.11.9.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/positron\.posit\.co\/dailies");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://posit.co/">
+<p><img class="posit-footer-logo" alt="Posit" src="../images/posit-logo-black-TM.svg">Copyright © 2022-2026 Posit Software, PBC. All Rights Reserved.</p>
+</a>
+  </li>  
+</ul>
+    </div>   
+    <div class="nav-footer-center">
+<p>Positron 2027.01.0 (development version)</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/release-notes/release-2026-11.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/release-notes/release-2026-11.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://support.posit.co/">
+<p>Support</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../licensing.html">
+<p>License</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://posit.co/about/privacy-policy/">
+<p>Privacy Policy</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

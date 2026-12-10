@@ -1,8 +1,8 @@
 # Language Guides
 
-Positron ships with first-class support for Python and R, experimental support for SQL, and is extensible to other languages. Learn about settings, keyboard shortcuts, debugging, and interactive features for each language.
+Positron ships with first-class support for Python and R, built-in support for SQL, and is extensible to other languages. Learn about settings, keyboard shortcuts, debugging, and interactive features for each language.
 
-Positron ships with first-class support for Python and R, making it an ideal environment for data science workflows in either language. Experimental support for SQL lets you write and run queries against your data connections. Each language has dedicated features, settings, and tools to enhance your development experience.
+Positron ships with first-class support for Python and R, making it an ideal environment for data science workflows in either language. Built-in SQL support lets you write and run queries against your data connections. Each language has dedicated features, settings, and tools to enhance your development experience.
 
 ### Python in Positron
 

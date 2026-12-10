@@ -241,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </nav>
   <div id="quarto-announcement" data-announcement-id="687d7ef531e974cef1bf7d0f11614fac" class="alert alert-danger hidden"><i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
-<p>You are viewing the development version of Positron documentation for the dailies (2026.12.0). Some features described here are not yet available in the latest regular release. <a href="https://positron.posit.co/">Go to the released documentation</a>.</p>
+<p>You are viewing the development version of Positron documentation for the dailies (2027.01.0). Some features described here are not yet available in the latest regular release. <a href="https://positron.posit.co/">Go to the released documentation</a>.</p>
 </div></div>
 </header>
 <!-- content -->
@@ -970,11 +970,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="open-the-import-data-dialog">Open the Import Data dialog</h2>
 <p>You can open the Import Data dialog from several places:</p>
 <ul>
-<li>Select <strong>Import Data</strong> in the action bar of a Data Explorer that shows a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, or <code>.parquet</code> file</li>
+<li>Select <strong>Import Data</strong> in the action bar of a Data Explorer that shows a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>.sas7bdat</code>, or <code>.xpt</code> file</li>
 <li>Select <strong>Import Data</strong> in the action bar of a <code>.json</code> file, either in the text editor or the <a href="./object-explorer.html">Object Explorer</a></li>
 <li>Select <strong>File &gt; Import Data</strong> from the main menu</li>
 <li>Select the <i class="fa-solid fa-file-import" aria-label="file-import"></i> <strong>Import Data</strong> button in the <strong>Variables</strong> pane toolbar</li>
-<li>Right-click a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.parquet</code>, or <code>.json</code> file in the File Explorer and select <strong>Import Data</strong></li>
+<li>Right-click a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>.sas7bdat</code>, <code>.xpt</code>, or <code>.json</code> file in the File Explorer and select <strong>Import Data</strong></li>
 </ul>
 <p>The main menu and Variables pane entries open a file picker first. If the file isn’t already open, Positron opens it in the Data Explorer, or in the Object Explorer for JSON files, and shows the dialog over it. If the Data Explorer already shows that file, Positron reuses it, so the dialog picks up the header row and worksheet options you already chose.</p>
 </section>
@@ -1014,6 +1014,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>.json</code></td>
 <td>json <code>load</code></td>
 <td>jsonlite <code>read_json</code></td>
+</tr>
+<tr class="odd">
+<td><code>.sas7bdat</code>, <code>.xpt</code></td>
+<td>pyreadstat <code>read_sas7bdat</code> or <code>read_xport</code></td>
+<td>haven <code>read_sas</code> or <code>read_xpt</code></td>
 </tr>
 </tbody>
 </table>
@@ -1488,7 +1493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
     </div>   
     <div class="nav-footer-center">
-<p>Positron 2026.12.0 (development version)</p>
+<p>Positron 2027.01.0 (development version)</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/import-data.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/import-data.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
