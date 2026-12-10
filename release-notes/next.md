@@ -5,7 +5,7 @@ Welcome to the 2026.12.0 release of Positron!
 - [GitHub Copilot and Posit Assistant](#github-copilot-and-posit-assistant)
 - [SQL support and Data Connections](#sql-support-and-data-connections)
 - [Save and copy plots your way](#save-and-copy-plots-your-way)
-- [The Viewer uses the integrated browser](#the-viewer-uses-the-integrated-browser)
+- [Positron's Viewer uses the integrated browser](#positrons-viewer-uses-the-integrated-browser)
 - [Open more file types in the Data Explorer](#open-more-file-types-in-the-data-explorer)
 
 <div id="checkbox"></div>
