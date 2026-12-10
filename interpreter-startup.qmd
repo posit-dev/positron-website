@@ -13,7 +13,7 @@ For which Python starts, see [Which Python starts](python-installations.qmd#whic
 R starts right away in a folder that has R files, such as `.R`, `.Rmd`, `.Rproj`, or `renv.lock`.
 Positron starts your system’s current R version: the R that runs when you type R in a terminal. On Windows, it is the R version recorded in the registry.
 If you have no current R, or Positron cannot use it, Positron starts the highest R version that it can use.
-If you set [`positron.r.interpreters.override`](positron://settings/positron.r.interpreters.override), Positron starts the highest R version in that list.
+If you set [`r.interpreters.override`](positron://settings/r.interpreters.override), Positron starts the highest R version in that list.
 
 See the [Python discovery](python-installations.qmd) and [R discovery](r-installations.qmd) guides for more information on language-specific installations.
 
@@ -31,7 +31,7 @@ In subsequent runs, Positron launches the system's current R version, even if th
 We believe this behaviour is the least surprising for most users.
 If you want to use a different R version in a workspace, select it once, and Positron starts it in future runs.
 
-To choose which interpreter Positron starts in a folder, in place of the one you used last, set [`python.defaultInterpreterPath`](positron://settings/python.defaultInterpreterPath) or [`positron.r.interpreters.default`](positron://settings/positron.r.interpreters.default).
+To choose which interpreter Positron starts in a folder, in place of the one you used last, set [`python.defaultInterpreterPath`](positron://settings/python.defaultInterpreterPath) or [`r.interpreters.default`](positron://settings/r.interpreters.default).
 
 If Positron starts an interpreter you don't need, just delete the session, and that interpreter will no longer start automatically in that workspace.
 
