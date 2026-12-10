@@ -1,22 +1,8 @@
 [
   {
-    "listing": "/welcome.html",
-    "items": []
-  },
-  {
-    "listing": "/tutorials.html",
-    "items": [
-      "/tutorial-get-started-ipynb.html",
-      "/tutorial-migrate-from-vscode.html",
-      "/tutorial-ai-notebooks.html",
-      "/tutorial-get-started-quarto.html",
-      "/tutorial-migrate-from-rstudio.html",
-      "/tutorial-ai-quarto.html"
-    ]
-  },
-  {
     "listing": "/older-releases.html",
     "items": [
+      "/release-notes/release-2026-11.html",
       "/release-notes/release-2026-10.html",
       "/release-notes/release-2026-09.html",
       "/release-notes/release-2026-08.html",
@@ -53,6 +39,21 @@
   },
   {
     "listing": "/features.html",
+    "items": []
+  },
+  {
+    "listing": "/tutorials.html",
+    "items": [
+      "/tutorial-get-started-ipynb.html",
+      "/tutorial-migrate-from-vscode.html",
+      "/tutorial-ai-notebooks.html",
+      "/tutorial-get-started-quarto.html",
+      "/tutorial-migrate-from-rstudio.html",
+      "/tutorial-ai-quarto.html"
+    ]
+  },
+  {
+    "listing": "/welcome.html",
     "items": []
   }
 ]

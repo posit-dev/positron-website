@@ -6,10 +6,6 @@ SQL support in Positron builds on [Data Connections](data-connections.llms.md). 
 
 You can also run the statement under the cursor with , as you do in [Python](guide-python.llms.md) and [R](guide-r.llms.md). Statements run in a [ggsql](https://ggsql.org) console connected to the file’s database.
 
-> **IMPORTANT:**
->
-> SQL support is an experimental feature. Enable the [`sql.enabled`](positron://settings/sql.enabled) setting to turn it on.
-
 ## Choose a connection for a file
 
 Each `.sql` file uses one data connection. The connection determines which tables and columns Positron offers and the SQL dialect it uses to parse the file.
@@ -43,6 +39,12 @@ Positron parses each file in the dialect of its connection’s driver, so quotin
 
 To run SQL, place the cursor in a statement and press . Positron runs that statement only, even if it spans several lines, and then moves the cursor to the next statement. To run part of a statement, or several statements at once, select the text first. You can also run *SQL: Run SQL Statement* from the Command Palette.
 
+You can also run SQL with these shortcuts:
+
+- : Run the statement under the cursor, and keep the cursor where it is.
+- : Run all statements from the start of the file to the current line.
+- : Run all statements from the current line to the end of the file.
+
 Statements run in a ggsql console connected to the file’s database:
 
 - If a ggsql console is already connected to that database, the statement runs there.
@@ -56,11 +58,54 @@ If a statement does not run, Positron shows a notification with the reason, for 
 
 ### Supported databases
 
-You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections. ggsql reaches PostgreSQL and Redshift through ODBC, so you also need the ODBC driver for that database installed.
+You can run SQL against DuckDB, SQLite, MotherDuck, PostgreSQL, Redshift, and ODBC connections.
+
+On Posit Workbench, you can also run SQL against Snowflake and Databricks connections that use Workbench managed credentials. Databricks needs ggsql 0.6.0 or later. ggsql reaches PostgreSQL, Redshift, Snowflake, and Databricks through ODBC, so you also need the ODBC driver for that database installed.
+
+### Passwords and other credentials
+
+When you enter a password, token, or connection string, Data Connections keeps it in secure storage. It uses these values to browse the database, but it does not give them to ggsql. When Positron connects a ggsql console to a file’s database, it sends a `-- @connect:` line without these values. If the database needs a password, the connection fails and the **Console** shows the error from the driver.
+
+The ggsql kernel gives the connection details to the database driver as they are. It does not get values from your R or Python session, and it does not replace environment variable names in a connection string with their values. To connect without typing a password in your SQL file, use one of these options:
+
+- **Passwordless authentication**: Single sign-on (SSO), cloud identity, and the Workbench managed credentials for Snowflake and Databricks do not need a password in the connection. Ask your database administrator which methods your database supports.
+
+- **Credentials in a data source name (DSN)**: Add the user and password to the data source definition in your `odbc.ini` file. Make the file readable only by you, for example, with `chmod 600 ~/.odbc.ini` on macOS and Linux. Then, name only the DSN in the connection:
+
+  ``` sql
+  -- @connect: odbc://DSN=StateDW
+  ```
+
+- **Driver credential files**: Some drivers read credentials from their own configuration. For example, the PostgreSQL ODBC driver can read a password from a `.pgpass` file or the `PGPASSWORD` environment variable. Refer to the documentation for your driver.
+
+If you write a password in a `-- @connect:` line, it is in plain text in your file. Do not commit that file to version control or share it.
+
+> **NOTE:**
+>
+> We know that these options are not a good fit for every workflow. Tell us how you connect to your databases and what you need from Positron in [this GitHub issue](https://github.com/posit-dev/positron/issues/15258).
+
+## SQL in Quarto documents
+
+In [Quarto](quarto.llms.md) documents, `{sql}` and `{ggsql}` cells get the same completions, hover, and warnings as `.sql` files. These cells run in a ggsql console, as `.sql` files do.
+
+To choose the database for a cell, start the cell with a `-- @connect:` line. A cell without a `-- @connect:` line uses the database of the nearest cell above it that has one, and skips cells with `eval: false`. A cell above all `-- @connect:` lines uses an in-memory DuckDB database.
+
+```` markdown
+```{sql}
+-- @connect: duckdb://sales.duckdb
+SELECT region, SUM(amount) AS total
+FROM orders
+GROUP BY region
+```
+````
+
+A relative path to a DuckDB or SQLite file starts from the folder of the document. To get the `-- @connect:` line for a data connection, right-click the connection in the **Data Connections** view and choose **Connect With**, then **ggsql**.
+
+In a document that renders with knitr, such as a document with `{r}` cells, `{sql}` cells do not run in ggsql. Instead, knitr runs them with R when you preview or render the document. Positron still gives completions, hover, and warnings for these cells, from the open data connection.
 
 ## Settings
 
-- [`sql.enabled`](positron://settings/sql.enabled): Turn on SQL support. Disabled by default.
+- [`sql.enabled`](positron://settings/sql.enabled): Turn on SQL support. Enabled by default.
 - [`sql.dialect`](positron://settings/sql.dialect): The SQL dialect used to parse `.sql` files. **Automatic** (the default) follows each file’s data connection. Choose a dialect to use it for every file.
 - [`sql.diagnostics.enabled`](positron://settings/sql.diagnostics.enabled): Show warnings for syntax problems and unknown names in SQL files. Turning this off removes both kinds of warning. Enabled by default.
 - [`sql.diagnostics.unknownNames`](positron://settings/sql.diagnostics.unknownNames): Show a warning for table and column names that are not in the file’s data connection. Turning this off keeps the syntax warnings. Enabled by default.
@@ -72,9 +117,11 @@ The ggsql extension also has a setting for `.sql` files:
 
 ## Current limitations
 
-SQL support is experimental, and it has some limitations today:
+SQL support has some limitations today:
 
-- Support for SQL in [Quarto](quarto.llms.md) documents is limited. `{sql}` cells get completions, warnings, and hover, but you cannot run them in Positron. [Follow along on GitHub](https://github.com/posit-dev/positron/issues/17114) for improvements.
+- In Quarto documents, Positron does not warn about unknown table names in SQL cells, because it reads each cell alone. A table that an earlier cell creates is not in the schema yet.
+- DuckDB lets only one process open a database file with write access. If a DuckDB connection with write access is open in Data Connections or in another session, ggsql cannot connect to that file. Positron shows how to resolve the conflict. Read-only DuckDB connections, the default, can share the file with ggsql 0.6.0 or later.
+- ggsql connects to PostgreSQL through ODBC, so PostgreSQL connections that use **Local Server (No Password)**, **Client Certificate (SSL)**, or **Entra ID (Workbench Managed Credentials)** cannot run SQL. You can still browse these connections and preview their tables. To run SQL, use a **User & Password** connection.
 - The Positron SQL parser does not cover the full grammar of every database, so some valid SQL shows a syntax warning. For example, the DuckDB `ASOF JOIN` and `USING SAMPLE` clauses show a warning even though they run.
 - For very large databases, Positron reads only part of the schema. Completions can be missing some tables, and Positron does not warn about unknown table names for that connection.
 

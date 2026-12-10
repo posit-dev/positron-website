@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea75d63aa43f8f8469d06b2d8e4581c1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d44e769ed130481aae7cd7a793524916.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-101e478b59793fbf64c2b057529f81b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -77,7 +77,7 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <script async="" src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="25dee41d-4924-4490-9c7f-65853d503cd8" data-project-name="Positron" data-modal-title="Positron Docs AI ✨" data-modal-disclaimer="This is a custom LLM for answering questions about using Positron IDE. Answers are based on the contents of our documentation." data-modal-ask-ai-input-placeholder="How do I..." data-modal-example-questions="How do I install Positron?,How do I switch between Python and R interpreters?,How do I use AI in Positron?" data-user-analytics-cookie-enabled="false" data-bot-protection-mechanism="hcaptcha" data-modal-example-questions-col-span="12" data-project-color="#ffffff" data-project-logo="/images/posit-icon-fullcolor.svg" data-font-family="Open Sans, sans-serif" data-hyperlink-color="#447099" data-button-hide="true" data-button-position-bottom="80px" data-button-position-right="25px" data-button-border="solid 1px #ffffff" data-button-text-color="#447099" data-submit-query-button-bg-color="#447099" data-deep-thinking-button-active-bg-color="#eaeaee" data-deep-thinking-button-active-hover-text-color="#447099" data-deep-thinking-button-active-hover-bg-color="#eaeaee" data-deep-thinking-button-active-text-color="#000000" data-modal-override-open-id="custom-ask-ai-button" data-modal-x-offset="0" data-modal-y-offset="0" data-modal-z-index="1031" data-modal-with-overlay="false" data-modal-inner-flex-direction="column" data-modal-inner-justify-content="end" data-modal-inner-max-width="500px" data-modal-inner-position-left="auto" data-modal-inner-position-right="0" data-modal-inner-position-bottom="0" data-modal-inner-position-top="0" data-modal-size="100vh" data-modal-lock-scroll="false"></script>
-<script defer="" file-types="exe,dmg,deb,rpm" data-domain="positron.posit.co" src="https://plausible.io/js/script.file-downloads.js"></script>
+<script defer="" data-domain="positron.posit.co" src="https://plausible.io/js/script.js"></script>
 
 
 <meta property="og:title" content="Using Data Connections – Positron">
@@ -268,6 +268,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Updating Positron</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./windows-portable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Windows Zip and Portable Mode</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -347,6 +353,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./assistant-completions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Completions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mcp-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Positron MCP server</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -541,6 +553,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./object-explorer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Object Explorer</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./variables-pane.html" class="sidebar-item-text sidebar-link">
@@ -864,6 +882,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#create-a-connection" id="toc-create-a-connection" class="nav-link active" data-scroll-target="#create-a-connection">Create a connection</a></li>
   <li><a href="#open-a-database-file" id="toc-open-a-database-file" class="nav-link" data-scroll-target="#open-a-database-file">Open a database file</a></li>
   <li><a href="#explore-a-connection" id="toc-explore-a-connection" class="nav-link" data-scroll-target="#explore-a-connection">Explore a connection</a></li>
+  <li><a href="#connections-from-r-and-python" id="toc-connections-from-r-and-python" class="nav-link" data-scroll-target="#connections-from-r-and-python">Connections from R and Python</a></li>
   <li><a href="#generate-connection-code" id="toc-generate-connection-code" class="nav-link" data-scroll-target="#generate-connection-code">Generate connection code</a></li>
   <li><a href="#manage-connections" id="toc-manage-connections" class="nav-link" data-scroll-target="#manage-connections">Manage connections</a></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
@@ -916,18 +935,26 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="explore-a-connection">Explore a connection</h2>
 <p>Expand a connection in the tree to browse its structure: catalogs, schemas, tables, views, columns, and indexes, depending on what the database supports. A green dot on a connection indicates a live connection.</p>
 <p>Double-click a table or view (or right-click and choose <strong>Open in Data Explorer</strong>) to preview it in the <a href="./data-explorer.html">Data Explorer</a>, where you can sort, filter, and view column profiles.</p>
+<p>For Snowflake and Databricks connections, click an item such as a schema, table, or view to open its details in an editor tab. The details include the owner, comment, columns, and, for a view, its definition. Snowflake semantic views and Databricks metric views also show their dimensions and measures. To preview a metric view, <strong>Open in Data Explorer</strong> runs an aggregate query on it, because a metric view does not accept <code>SELECT *</code>.</p>
+<p>A stopped Databricks SQL warehouse starts when it gets a query, and this can take several minutes. While a query waits for the warehouse to start, Positron shows a notification.</p>
 <p>Right-click an item in the tree and choose <strong>Copy Name</strong> to copy its name. Where the item has a path, <strong>Copy Path</strong> copies a quoted, fully qualified form, such as <code>"DB"."SCHEMA"."TABLE"</code>, that pastes directly into SQL.</p>
-<p>Collapsing a connection disconnects it, unless you have Data Explorer tabs open from that connection. In that case, the connection stays open until you close the last of those tabs.</p>
+<p>Collapsing a connection disconnects it, unless you have Data Explorer tabs open from that connection. In that case, the connection stays open until you close the last of those tabs. Connections from R and Python stay open when you collapse them.</p>
+</section>
+<section id="connections-from-r-and-python" class="level2">
+<h2 class="anchored" data-anchor-id="connections-from-r-and-python">Connections from R and Python</h2>
+<p>When your R or Python code opens a database connection, the connection shows in the <strong>Data Connections</strong> view as a connected row. The row shows the name of the connection and the session that owns it, for example “SQLiteConnection · R 4.6.0 · RSQLite”. Expand the row to browse its schemas, tables, and columns, and double-click a table to preview it in the Data Explorer. For a Python connection, you can also select the database icon in the <a href="./variables-pane.html">Variables pane</a> to show its row.</p>
+<p>The connection belongs to your R or Python session, so collapsing the row, a refresh, or a window reload does not close it. To close the connection, choose <strong>Disconnect</strong> from the <strong>Actions</strong> menu of the row. Positron then closes the connection in your session.</p>
+<p>If you change the database from code, the row might not update. For example, <code>DBI::dbWriteTable()</code> in R does not tell Positron about the new table. Select <strong>Refresh</strong> to read the database again.</p>
 </section>
 <section id="generate-connection-code" class="level2">
 <h2 class="anchored" data-anchor-id="generate-connection-code">Generate connection code</h2>
-<p>Data Connections can generate ready-to-run code so you can use a connection in your own scripts and notebooks. Right-click a connection and choose <strong>Connect With</strong>, then <strong>Python</strong>, <strong>R</strong>, or <strong>ggsql</strong>. The dialog offers the following actions:</p>
+<p>Data Connections can generate ready-to-run code so you can use a connection in your own scripts and notebooks. Right-click a connection and choose <strong>Connect With</strong>, then <strong>Python</strong>, <strong>R</strong>, or <strong>ggsql</strong>. The menu shows only the languages that Positron can generate code for with that connection. The dialog offers the following actions:</p>
 <ul>
 <li>Choose a <strong>Package</strong> variant where offered. For example, PostgreSQL can generate Python code using the psycopg2 or SQLAlchemy packages, or R code using the DBI package. Positron remembers the package you choose for each connection and language.</li>
 <li>Review the generated <strong>Connection Code</strong>.</li>
 <li>Select <strong>Copy</strong> to copy the code to the clipboard, <strong>Create Script</strong> to open it in a new file, or <strong>Connect</strong> to run it in the active console.</li>
 </ul>
-<p>The <a href="https://ggsql.org">ggsql</a> option generates a query for that SQL extension for declarative data visualization. It is available for SQLite, DuckDB, MotherDuck, ODBC, PostgreSQL, and Redshift connections. To write SQL in a <code>.sql</code> file and run it in a ggsql console, see <a href="./guide-sql.html">SQL in Positron</a>.</p>
+<p>The <a href="https://ggsql.org">ggsql</a> option generates a query for that SQL extension for declarative data visualization. It is available for SQLite, DuckDB, MotherDuck, ODBC, PostgreSQL, and Redshift connections. On Posit Workbench, it is also available for Snowflake and Databricks connections that use Workbench managed credentials. Databricks needs ggsql 0.6.0 or later. To write SQL in a <code>.sql</code> file and run it in a ggsql console, see <a href="./guide-sql.html">SQL in Positron</a>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -947,10 +974,14 @@ Note
 <h2 class="anchored" data-anchor-id="manage-connections">Manage connections</h2>
 <p>Right-click a connection, or select its <i class="fa-solid fa-ellipsis" aria-label="ellipsis"></i> <strong>Actions</strong> menu, to take the following actions:</p>
 <ul>
-<li><strong>Edit Connection</strong>: Change the saved connection details.</li>
-<li><strong>Refresh</strong>: Reload that part of the tree from the database. A refresh preserves your expansion state and briefly highlights refreshed items. <strong>Refresh</strong> is available at every level of the tree, not just on connections.</li>
-<li><strong>Remove</strong>: Delete the saved connection, including its saved settings and stored secrets. Positron asks for confirmation before removing, since this cannot be undone. Removing also closes any Data Explorer tabs open on the connection.</li>
+<li><strong>Edit Connection</strong> (saved and detected connections): Change the connection details. Editing a detected connection saves it.</li>
+<li><strong>Refresh</strong> (all connections): Reload that part of the tree from the database. A refresh preserves your expansion state and briefly highlights refreshed items. <strong>Refresh</strong> is available at every level of the tree, not just on connections.</li>
+<li><strong>Remove</strong> (saved connections): Delete the saved connection, including its saved settings and stored secrets. Positron asks for confirmation before removing, because you cannot undo this. Removing also closes any Data Explorer tabs open on the connection.</li>
+<li><strong>Save Connection</strong> (detected connections): Keep a detected connection as a saved connection.</li>
+<li><strong>Hide</strong> (detected connections): Hide a detected connection that you do not wish to use. Hiding closes the connection and any Data Explorer tabs open on it, and Positron asks for confirmation first if tabs are open. A hidden connection stays hidden after a reload.</li>
+<li><strong>Disconnect</strong> (live connections): Close a live connection. For a connection that your R or Python code opened, Positron closes the connection in your session.</li>
 </ul>
+<p>While you have hidden connections, the top of the view shows <strong>Show Hidden Connections</strong> <i class="fa-solid fa-eye" aria-label="eye"></i>. Its tooltip shows how many connections are hidden. Select it, or run <em>Data Connections: Show Hidden Connections</em> from the Command Palette, to show hidden connections again.</p>
 <p>Select the <i class="fa-solid fa-arrows-rotate" aria-label="arrows-rotate"></i> <strong>Refresh All</strong> button at the top of the view to reload every expanded connection at once.</p>
 </section>
 <section id="troubleshooting" class="level2">
@@ -1387,7 +1418,7 @@ Note
 </ul>
     </div>   
     <div class="nav-footer-center">
-<p>Positron 2026.11.1-4</p>
+<p>Positron 2026.12.0-353</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/using-data-connections.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/using-data-connections.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

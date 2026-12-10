@@ -33,9 +33,22 @@ In Python, you can also use the `%view` magic with expressions, for example `%vi
 df |> mutate(doubled_column = column * 2) |> View()
 ```
 
-For data that is not rectangular, such as an R list or a Python dict, these commands open the Object Explorer instead.
+For data that is not rectangular, such as an R list or a Python dict, these commands open the [Object Explorer](object-explorer.llms.md) instead.
 
 You can directly open `.csv`, `.tsv`, `.parquet`, and `.xlsx` files (using DuckDB) by selecting a file in the File Explorer or using the Command Palette.[^1] You can also open compressed CSV, TSV, and Parquet files.
+
+The Data Explorer can also open these file types:
+
+| Format                   | File extensions                             |
+|--------------------------|---------------------------------------------|
+| SAS                      | `.sas7bdat`, `.xpt`                         |
+| SPSS                     | `.sav`, `.zsav`, `.por`                     |
+| Stata                    | `.dta`                                      |
+| Apache ORC               | `.orc`                                      |
+| OpenDocument spreadsheet | `.ods`                                      |
+| Geospatial               | `.shp`, `.gpkg`, `.fgb`, `.geojson`, `.kml` |
+
+A [DuckDB extension](https://duckdb.org/docs/stable/extensions/overview) reads each of these formats. Positron downloads the extension the first time that you open a file of that type, so the first open needs a network connection. Note that `.geojson` and `.kml` files open in the text editor by default. To open one of these file types in the Data Explorer, right-click the file in the File Explorer and select **Open With…**. To add a reader or turn off a default reader, use the [`dataExplorer.fileReaders`](positron://settings/dataExplorer.fileReaders) setting.
 
 When you view a data file, the **Import Data** button in the action bar opens the [Import Data](import-data.llms.md) dialog, which generates the Python or R code to load that file into a session and can run it for you.
 

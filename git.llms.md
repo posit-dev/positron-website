@@ -69,8 +69,6 @@ To disable AI commit message generation, set [`git.suggestions.enabled`](positro
 
 By default, Positron uses a fast, low-cost model to generate commit messages. To pick a different one, run *Git: Select Git Suggestions Model* from the Command Palette, or set [`git.suggestions.model`](positron://settings/git.suggestions.model) to a list of patterns to try in order, e.g., `["haiku", "flash"]`.
 
-If both GitHub Copilot and Positron AI features are enabled, each adds its own button to the commit message box. Use the dropdown to choose which one to use.
-
 ### Syncing with remote repositories
 
 When working with a remote repository like GitHub, you can sync changes between your local and remote repositories:

@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,7 +71,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./ai-configuration.html" rel="next">
+<link href="./mcp-server.html" rel="next">
 <link href="./assistant.html" rel="prev">
 <link href="./images/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -48,12 +83,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea75d63aa43f8f8469d06b2d8e4581c1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d44e769ed130481aae7cd7a793524916.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-101e478b59793fbf64c2b057529f81b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/kbd/kbd.js"></script>
 <link href="site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": true,
@@ -80,22 +114,20 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <script async="" src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="25dee41d-4924-4490-9c7f-65853d503cd8" data-project-name="Positron" data-modal-title="Positron Docs AI ✨" data-modal-disclaimer="This is a custom LLM for answering questions about using Positron IDE. Answers are based on the contents of our documentation." data-modal-ask-ai-input-placeholder="How do I..." data-modal-example-questions="How do I install Positron?,How do I switch between Python and R interpreters?,How do I use AI in Positron?" data-user-analytics-cookie-enabled="false" data-bot-protection-mechanism="hcaptcha" data-modal-example-questions-col-span="12" data-project-color="#ffffff" data-project-logo="/images/posit-icon-fullcolor.svg" data-font-family="Open Sans, sans-serif" data-hyperlink-color="#447099" data-button-hide="true" data-button-position-bottom="80px" data-button-position-right="25px" data-button-border="solid 1px #ffffff" data-button-text-color="#447099" data-submit-query-button-bg-color="#447099" data-deep-thinking-button-active-bg-color="#eaeaee" data-deep-thinking-button-active-hover-text-color="#447099" data-deep-thinking-button-active-hover-bg-color="#eaeaee" data-deep-thinking-button-active-text-color="#000000" data-modal-override-open-id="custom-ask-ai-button" data-modal-x-offset="0" data-modal-y-offset="0" data-modal-z-index="1031" data-modal-with-overlay="false" data-modal-inner-flex-direction="column" data-modal-inner-justify-content="end" data-modal-inner-max-width="500px" data-modal-inner-position-left="auto" data-modal-inner-position-right="0" data-modal-inner-position-bottom="0" data-modal-inner-position-top="0" data-modal-size="100vh" data-modal-lock-scroll="false"></script>
-<script defer="" file-types="exe,dmg,deb,rpm" data-domain="positron.posit.co" src="https://plausible.io/js/script.file-downloads.js"></script>
+<script defer="" data-domain="positron.posit.co" src="https://plausible.io/js/script.js"></script>
 
 
 <meta property="og:title" content="Completions – Positron">
 <meta property="og:description" content="Boost your productivity with AI code suggestions via Posit AI Next Edit Suggestions or GitHub Copilot completions. Inline suggestions support faster coding in Python, R, and more.">
-<meta property="og:image" content="https://positron.posit.co/images/assistant-status-bar-icon.png">
+<meta property="og:image" content="https://positron.posit.co/images/positron-social.png">
 <meta property="og:site_name" content="Positron">
-<meta property="og:image:alt" content="The Assistant status bar icon in the Positron status bar, showing the current state of GitHub Copilot completions.">
-<meta property="og:image:height" content="1196">
-<meta property="og:image:width" content="1974">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:width" content="1920">
 <meta name="twitter:title" content="Completions – Positron">
 <meta name="twitter:description" content="Boost your productivity with AI code suggestions via Posit AI Next Edit Suggestions or GitHub Copilot completions. Inline suggestions support faster coding in Python, R, and more.">
-<meta name="twitter:image" content="https://positron.posit.co/images/assistant-status-bar-icon.png">
-<meta name="twitter:image:alt" content="The Assistant status bar icon in the Positron status bar, showing the current state of GitHub Copilot completions.">
-<meta name="twitter:image-height" content="1196">
-<meta name="twitter:image-width" content="1974">
+<meta name="twitter:image" content="https://positron.posit.co/images/positron-social.png">
+<meta name="twitter:image-height" content="1080">
+<meta name="twitter:image-width" content="1920">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -273,6 +305,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Updating Positron</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./windows-portable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Windows Zip and Portable Mode</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -352,6 +390,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./assistant-completions.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Completions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mcp-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Positron MCP server</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -546,6 +590,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./object-explorer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Object Explorer</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./variables-pane.html" class="sidebar-item-text sidebar-link">
@@ -879,10 +929,9 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#github-copilot" id="toc-github-copilot" class="nav-link" data-scroll-target="#github-copilot">GitHub Copilot</a>
   <ul class="collapse">
-  <li><a href="#enable-1" id="toc-enable-1" class="nav-link" data-scroll-target="#enable-1">Enable</a></li>
-  <li><a href="#restrict-to-specific-languages-1" id="toc-restrict-to-specific-languages-1" class="nav-link" data-scroll-target="#restrict-to-specific-languages-1">Restrict to specific languages</a></li>
-  <li><a href="#disable-1" id="toc-disable-1" class="nav-link" data-scroll-target="#disable-1">Disable</a></li>
-  <li><a href="#status-bar-icon" id="toc-status-bar-icon" class="nav-link" data-scroll-target="#status-bar-icon">Status bar icon</a></li>
+  <li><a href="#enable-copilot" id="toc-enable-copilot" class="nav-link" data-scroll-target="#enable-copilot">Enable</a></li>
+  <li><a href="#disable-copilot" id="toc-disable-copilot" class="nav-link" data-scroll-target="#disable-copilot">Disable</a></li>
+  <li><a href="#status-bar-item" id="toc-status-bar-item" class="nav-link" data-scroll-target="#status-bar-item">Status bar item</a></li>
   </ul></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
   </ul>
@@ -926,7 +975,7 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Completions come from Posit AI Pass or GitHub Copilot. To use them, <a href="./assistant-providers.html">connect one or both as a language model provider</a>.</p>
+<p>Completions come from Posit AI Pass or GitHub Copilot. For Posit AI Next Edit Suggestions (NES), <a href="./assistant-providers.html">connect the Posit AI Pass provider</a>. For GitHub Copilot, <a href="#enable-copilot">sign in to GitHub in Positron</a>.</p>
 </div>
 </div>
 <section id="using-code-completions" class="level2">
@@ -998,40 +1047,71 @@ Important
 </section>
 <section id="github-copilot" class="level2">
 <h2 class="anchored" data-anchor-id="github-copilot">GitHub Copilot</h2>
-<p>When using GitHub Copilot as your completions provider, code completions appear as ghost text at the cursor position as you type. To learn more, visit the GitHub Copilot <a href="https://code.visualstudio.com/docs/copilot/ai-powered-suggestions#_getting-your-first-suggestions">inline suggestions</a> documentation.</p>
-<p>GitHub Copilot also has its own Next Edit Suggestions, separate from the ghost-text completions described here and from <a href="#posit-ai-nes">Posit AI NES</a>. It is available whenever you sign in to GitHub Copilot as a provider.</p>
-<section id="enable-1" class="level3">
-<h3 class="anchored" data-anchor-id="enable-1">Enable</h3>
-<p>Positron turns on GitHub Copilot completions after you <a href="./assistant-providers.html">connect the GitHub Copilot provider</a>. You do not need to change any other settings.</p>
-</section>
-<section id="restrict-to-specific-languages-1" class="level3">
-<h3 class="anchored" data-anchor-id="restrict-to-specific-languages-1">Restrict to specific languages</h3>
-<p>GitHub Copilot completions skip <code>plaintext</code>, <code>markdown</code>, and <code>scminput</code> unless you configure otherwise. Use the <a href="positron://settings/github.copilot.enable"><code>github.copilot.enable</code></a> setting to change which languages Copilot completions apply to.</p>
-</section>
-<section id="disable-1" class="level3">
-<h3 class="anchored" data-anchor-id="disable-1">Disable</h3>
-<p>If you have enabled GitHub Copilot as a model provider, you can disable completions by doing any of the following:</p>
-<ul>
-<li>Set <a href="positron://settings/github.copilot.enable"><code>github.copilot.enable</code></a> to <code>{ "*": false }</code> to disable both ghost-text completions and Next Edit Suggestions, without having to sign out. To disable only some languages, set those entries to <code>false</code> instead of <code>*</code>.</li>
-<li>Set <a href="positron://settings/github.copilot.nextEditSuggestions.enabled"><code>github.copilot.nextEditSuggestions.enabled</code></a> to <code>false</code> to disable Next Edit Suggestions on their own, while keeping ghost-text completions on.</li>
-<li>Sign out of GitHub in Positron via the Accounts menu or the <em>Accounts: Manage Accounts</em> command. This also affects other features and extensions that rely on the GitHub account. Without a signed-in GitHub account, GitHub Copilot Chat cannot be used, and GitHub Copilot cannot provide completions, Next Edit Suggestions, or be used as a provider for Posit Assistant.</li>
-</ul>
-<p>To exclude specific files from Copilot completions regardless of language, use the shared <a href="#shared-settings"><code>aiExcludes</code></a> setting.</p>
-</section>
-<section id="status-bar-icon" class="level3">
-<h3 class="anchored" data-anchor-id="status-bar-icon">Status bar icon</h3>
-<p>The Assistant status bar icon indicates the current state of GitHub Copilot completions.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="images/assistant-status-bar-icon.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Assistant status bar icon"><img src="images/assistant-status-bar-icon.png" class="img-fluid figure-img" alt="The Assistant status bar icon in the Positron status bar, showing the current state of GitHub Copilot completions." width="750"></a></p>
-<figcaption>Assistant status bar icon</figcaption>
-</figure>
+<p>Positron includes the GitHub Copilot Completions extension, which gets suggestions from the GitHub Copilot Language Server. Suggestions appear in the editor and in notebook cells, but not in the Console.</p>
+<p>Copilot can suggest ghost text at the cursor or propose an edit elsewhere in the file. These edits are GitHub Copilot Next Edit Suggestions, separate from <a href="#posit-ai-nes">Posit AI NES</a>. Copilot picks which kind of suggestion to show, and there is no setting to turn off one kind without the other. To learn more, visit the GitHub Copilot <a href="https://code.visualstudio.com/docs/copilot/ai-powered-suggestions#_getting-your-first-suggestions">inline suggestions</a> documentation.</p>
+<section id="enable-copilot" class="level3">
+<h3 class="anchored" data-anchor-id="enable-copilot">Enable</h3>
+<p>GitHub Copilot completions are on by default and use your GitHub account in Positron. If you are already signed in to GitHub in Positron, for example to connect <a href="./assistant-providers.html">GitHub Copilot Agent</a> in Posit Assistant, you do not need to do anything else.</p>
+<p>If you are not signed in to GitHub, run <em>GitHub Copilot Completions: Sign In</em> from the Command Palette and sign in with an account that has access to GitHub Copilot.</p>
+<p>If your GitHub account does not have access to GitHub Copilot, the status bar item tells you so.</p>
+<p>If you <a href="#disable-copilot">turned off Copilot completions in <code>providers.json</code></a>, turn them back on by removing the <code>copilot</code> entry from <code>providers.json</code> or setting its <code>enabled</code> to <code>true</code>. On Posit Workbench, your administrator might have turned off providers by default. Ask them to allow GitHub Copilot.</p>
+<section id="let-the-language-server-sign-in" class="level4">
+<h4 class="anchored" data-anchor-id="let-the-language-server-sign-in">Let the language server sign in</h4>
+<p>By default, Copilot completions use the GitHub account from the Positron <strong>Accounts</strong> menu. To have the Copilot Language Server sign in to GitHub on its own instead, set <a href="positron://settings/copilotCompletions.signInMethod"><code>copilotCompletions.signInMethod</code></a> to <code>languageServer</code>. When you sign in, Positron copies a one-time code to your clipboard and asks you to continue in your browser.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p>To manage Copilot completions using the status bar icon:</p>
-<ol type="1">
-<li>Select the status bar icon to open the menu.</li>
-<li>From the menu, enable or disable completions for the current file type or for all files, or view the remaining time for snoozed completions.</li>
-</ol>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>With <code>languageServer</code>, the language server saves your GitHub token as plain text in <code>~/.config/github-copilot</code>, a folder that GitHub Copilot plugins in other editors also use. To keep it somewhere else, set <a href="positron://settings/copilotCompletions.configDirectory"><code>copilotCompletions.configDirectory</code></a> to an absolute path, and the language server uses a <code>github-copilot</code> folder inside it. If you use Positron in a browser or on a remote machine, set it in your <strong>Remote</strong> settings. The folder is on the machine where the language server runs.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="disable-copilot" class="level3">
+<h3 class="anchored" data-anchor-id="disable-copilot">Disable</h3>
+<p>To turn off GitHub Copilot completions, do any of the following:</p>
+<ul>
+<li><p>Disable the GitHub Copilot Completions extension. In the Extensions view, search for <code>@builtin copilot</code>. Select the gear icon <i class="fa-solid fa-gear" aria-label="gear"></i> next to <strong>GitHub Copilot Completions</strong>, then select <strong>Disable</strong>.</p></li>
+<li><p>Add a <code>copilot</code> entry under <code>providers</code> in <a href="./assistant-providers.html#provider-configuration-file"><code>providers.json</code></a>. To open the file, run <em>Open AI Provider Settings (JSON)</em>.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>providers.json</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="providers.json"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"providers"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"copilot"</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">"enabled"</span><span class="fu">:</span> <span class="kw">false</span> <span class="fu">}</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This only turns off completions. You stay signed in to GitHub, and GitHub Copilot Agent in Posit Assistant keeps working.</p></li>
+<li><p>Set <a href="positron://settings/ai.enabled"><code>ai.enabled</code></a> to <code>false</code>. This turns off every AI feature in Positron.</p></li>
+<li><p>Sign out of GitHub from the <strong>Accounts</strong> menu. This also signs you out of GitHub for Git and other features. If you set <a href="positron://settings/copilotCompletions.signInMethod"><code>copilotCompletions.signInMethod</code></a> to <code>languageServer</code>, select <strong>Sign Out</strong> from the status bar item’s menu instead.</p></li>
+</ul>
+<p>To keep Positron from sending specific files to GitHub Copilot, add patterns to the shared <a href="#shared-settings"><code>aiExcludes</code></a> setting. For example, <code>*.qmd</code> and <code>*.md</code> keep Copilot out of Quarto and Markdown files. These files are also kept out of Posit AI NES and Posit Assistant chat context.</p>
+</section>
+<section id="status-bar-item" class="level3">
+<h3 class="anchored" data-anchor-id="status-bar-item">Status bar item</h3>
+<p>Once you sign in, the <strong>GitHub Copilot Completions</strong> item appears on the right side of the status bar. It shows the current state of Copilot completions:</p>
+<ul>
+<li>The Copilot icon means you are signed in and completions are working.</li>
+<li>The Copilot warning icon means something went wrong, such as your account not having access to GitHub Copilot.</li>
+<li>A spinning icon means Copilot is busy.</li>
+</ul>
+<p>Hold the pointer over the item to see your GitHub Copilot usage for the current period and when it resets.</p>
+<p>Select the item to open a menu with these options:</p>
+<ul>
+<li><strong>Sign In</strong>: Appears when you need to sign in again. If there is a problem, such as using up your quota, the menu shows an action for it instead, such as <strong>Learn More</strong>.</li>
+<li><strong>Manage GitHub Account</strong>: Opens the Accounts list, where you can sign out of GitHub. If you set <code>copilotCompletions.signInMethod</code> to <code>languageServer</code>, this is <strong>Sign Out</strong> instead.</li>
+<li><strong>Restart Language Server</strong>: Restarts the language server.</li>
+<li><strong>Show Log</strong>: Opens the <strong>GitHub Copilot Completions</strong> log in the Output panel.</li>
+</ul>
+<p>You can also run these actions from the Command Palette. Their commands start with <em>GitHub Copilot Completions</em>.</p>
 </section>
 </section>
 <section id="troubleshooting" class="level2">
@@ -1039,10 +1119,10 @@ Important
 <p>If you are not receiving suggestions:</p>
 <ul>
 <li>Check that <a href="positron://settings/ai.enabled"><code>ai.enabled</code></a> is not set to <code>false</code>. When it is, Positron disables all AI features including code completions, regardless of other settings.</li>
-<li>Confirm you are signed in to your completions provider in the <a href="./assistant-getting-started.html#configure-a-language-model-provider">language model provider configuration</a>.</li>
-<li>Check that your completions provider’s per-language settings do not disable the current language (see <a href="#posit-ai-nes">Posit AI Next Edit Suggestions</a> or <a href="#github-copilot">GitHub Copilot</a>).</li>
+<li>For Posit AI NES, confirm you are signed in to Posit AI Pass in the <a href="./assistant-getting-started.html#configure-a-language-model-provider">language model provider configuration</a>, and check that <a href="positron://settings/nextEditSuggestions.enabled"><code>nextEditSuggestions.enabled</code></a> does not turn off the current language.</li>
+<li>For GitHub Copilot, check the <a href="#status-bar-item">status bar item</a>. If it shows a warning icon, hold the pointer over it to see what is wrong, or select <strong>Show Log</strong> from its menu. If there is no status bar item, check that you are signed in to GitHub in Positron, and that the <code>copilot</code> provider is not turned off in <a href="./assistant-providers.html#provider-configuration-file"><code>providers.json</code></a>. On Workbench, your administrator might have turned it off.</li>
 <li>Check that <a href="positron://settings/positron.assistant.aiExcludes"><code>positron.assistant.aiExcludes</code></a> does not match the current file.</li>
-<li>Run the <em>AI: Create Diagnostic Report</em> command to see your providers, feature settings, and recent completions logs in one report. See <a href="./troubleshooting.html#ai-diagnostics">AI diagnostics</a>.</li>
+<li>Run the <em>AI: Create Diagnostic Report</em> command to see your providers, feature settings, and recent Posit AI NES logs in one report. The report does not include GitHub Copilot logs, so use <strong>Show Log</strong> for those. See <a href="./troubleshooting.html#ai-diagnostics">AI diagnostics</a>.</li>
 </ul>
 
 
@@ -1456,8 +1536,8 @@ Important
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./ai-configuration.html" class="pagination-link" aria-label="Configure AI features">
-        <span class="nav-page-text">Configure AI features</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./mcp-server.html" class="pagination-link" aria-label="Positron MCP server">
+        <span class="nav-page-text">Positron MCP server</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1474,7 +1554,7 @@ Important
 </ul>
     </div>   
     <div class="nav-footer-center">
-<p>Positron 2026.11.1-4</p>
+<p>Positron 2026.12.0-353</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/assistant-completions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/assistant-completions.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
@@ -1497,38 +1577,6 @@ Important
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

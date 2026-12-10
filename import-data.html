@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Generate Python or R code to load data files into your session with the Import Data dialog. Import CSV, TSV, Excel, and Parquet files with pandas, readr, readxl, or nanoparquet.">
+<meta name="description" content="Generate Python or R code to load data files into your session with the Import Data dialog. Import CSV, TSV, Excel, Parquet, and JSON files with pandas, json, readr, readxl, nanoparquet, or jsonlite.">
 
 <title>Import Data – Positron</title>
 <style>
@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./variables-pane.html" rel="next">
+<link href="./object-explorer.html" rel="next">
 <link href="./data-explorer-summary-panel.html" rel="prev">
 <link href="./images/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea75d63aa43f8f8469d06b2d8e4581c1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d44e769ed130481aae7cd7a793524916.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-101e478b59793fbf64c2b057529f81b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
@@ -115,18 +115,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <script async="" src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="25dee41d-4924-4490-9c7f-65853d503cd8" data-project-name="Positron" data-modal-title="Positron Docs AI ✨" data-modal-disclaimer="This is a custom LLM for answering questions about using Positron IDE. Answers are based on the contents of our documentation." data-modal-ask-ai-input-placeholder="How do I..." data-modal-example-questions="How do I install Positron?,How do I switch between Python and R interpreters?,How do I use AI in Positron?" data-user-analytics-cookie-enabled="false" data-bot-protection-mechanism="hcaptcha" data-modal-example-questions-col-span="12" data-project-color="#ffffff" data-project-logo="/images/posit-icon-fullcolor.svg" data-font-family="Open Sans, sans-serif" data-hyperlink-color="#447099" data-button-hide="true" data-button-position-bottom="80px" data-button-position-right="25px" data-button-border="solid 1px #ffffff" data-button-text-color="#447099" data-submit-query-button-bg-color="#447099" data-deep-thinking-button-active-bg-color="#eaeaee" data-deep-thinking-button-active-hover-text-color="#447099" data-deep-thinking-button-active-hover-bg-color="#eaeaee" data-deep-thinking-button-active-text-color="#000000" data-modal-override-open-id="custom-ask-ai-button" data-modal-x-offset="0" data-modal-y-offset="0" data-modal-z-index="1031" data-modal-with-overlay="false" data-modal-inner-flex-direction="column" data-modal-inner-justify-content="end" data-modal-inner-max-width="500px" data-modal-inner-position-left="auto" data-modal-inner-position-right="0" data-modal-inner-position-bottom="0" data-modal-inner-position-top="0" data-modal-size="100vh" data-modal-lock-scroll="false"></script>
-<script defer="" file-types="exe,dmg,deb,rpm" data-domain="positron.posit.co" src="https://plausible.io/js/script.file-downloads.js"></script>
+<script defer="" data-domain="positron.posit.co" src="https://plausible.io/js/script.js"></script>
 
 
 <meta property="og:title" content="Import Data – Positron">
-<meta property="og:description" content="Generate Python or R code to load data files into your session with the Import Data dialog. Import CSV, TSV, Excel, and Parquet files with pandas, readr, readxl, or nanoparquet.">
+<meta property="og:description" content="Generate Python or R code to load data files into your session with the Import Data dialog. Import CSV, TSV, Excel, Parquet, and JSON files with pandas, json, readr, readxl, nanoparquet, or jsonlite.">
 <meta property="og:image" content="https://positron.posit.co/images/import-data.png">
 <meta property="og:site_name" content="Positron">
 <meta property="og:image:alt" content="Import Data dialog for an Excel workbook with Python (pandas) selected and a code preview showing pd.read_excel.">
 <meta property="og:image:height" content="976">
 <meta property="og:image:width" content="1592">
 <meta name="twitter:title" content="Import Data – Positron">
-<meta name="twitter:description" content="Generate Python or R code to load data files into your session with the Import Data dialog. Import CSV, TSV, Excel, and Parquet files with pandas, readr, readxl, or nanoparquet.">
+<meta name="twitter:description" content="Generate Python or R code to load data files into your session with the Import Data dialog. Import CSV, TSV, Excel, Parquet, and JSON files with pandas, json, readr, readxl, nanoparquet, or jsonlite.">
 <meta name="twitter:image" content="https://positron.posit.co/images/import-data.png">
 <meta name="twitter:image:alt" content="Import Data dialog for an Excel workbook with Python (pandas) selected and a code preview showing pd.read_excel.">
 <meta name="twitter:image-height" content="976">
@@ -308,6 +308,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Updating Positron</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./windows-portable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Windows Zip and Portable Mode</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -387,6 +393,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./assistant-completions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Completions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mcp-server.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Positron MCP server</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -581,6 +593,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./object-explorer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Object Explorer</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./variables-pane.html" class="sidebar-item-text sidebar-link">
@@ -920,7 +938,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Generate Python or R code to load data files into your session with the Import Data dialog. Import CSV, TSV, Excel, and Parquet files with pandas, readr, readxl, or nanoparquet.
+    Generate Python or R code to load data files into your session with the Import Data dialog. Import CSV, TSV, Excel, Parquet, and JSON files with pandas, json, readr, readxl, nanoparquet, or jsonlite.
   </div>
 </div>
 
@@ -948,12 +966,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="open-the-import-data-dialog">Open the Import Data dialog</h2>
 <p>You can open the Import Data dialog from several places:</p>
 <ul>
-<li>Select <strong>Import Data</strong> in the action bar of a Data Explorer that shows a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, or <code>.parquet</code> file</li>
+<li>Select <strong>Import Data</strong> in the action bar of a Data Explorer that shows a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>.sas7bdat</code>, or <code>.xpt</code> file</li>
+<li>Select <strong>Import Data</strong> in the action bar of a <code>.json</code> file, either in the text editor or the <a href="./object-explorer.html">Object Explorer</a></li>
 <li>Select <strong>File &gt; Import Data</strong> from the main menu</li>
 <li>Select the <i class="fa-solid fa-file-import" aria-label="file-import"></i> <strong>Import Data</strong> button in the <strong>Variables</strong> pane toolbar</li>
-<li>Right-click a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, or <code>.parquet</code> file in the File Explorer and select <strong>Import Data</strong></li>
+<li>Right-click a <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.parquet</code>, <code>.sas7bdat</code>, <code>.xpt</code>, or <code>.json</code> file in the File Explorer and select <strong>Import Data</strong></li>
 </ul>
-<p>The main menu and Variables pane entries open a file picker first. From every entry point, Positron opens the file in the Data Explorer and shows the dialog over it. If the Data Explorer already shows that file, Positron reuses it, so the dialog picks up the header row and worksheet options you already chose.</p>
+<p>The main menu and Variables pane entries open a file picker first. If the file isn’t already open, Positron opens it in the Data Explorer, or in the Object Explorer for JSON files, and shows the dialog over it. If the Data Explorer already shows that file, Positron reuses it, so the dialog picks up the header row and worksheet options you already chose.</p>
 </section>
 <section id="choose-a-package" class="level2">
 <h2 class="anchored" data-anchor-id="choose-a-package">Choose a package</h2>
@@ -987,6 +1006,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>pandas <code>read_parquet</code></td>
 <td>nanoparquet <code>read_parquet</code></td>
 </tr>
+<tr class="even">
+<td><code>.json</code></td>
+<td>json <code>load</code></td>
+<td>jsonlite <code>read_json</code></td>
+</tr>
+<tr class="odd">
+<td><code>.sas7bdat</code>, <code>.xpt</code></td>
+<td>pyreadstat <code>read_sas7bdat</code> or <code>read_xport</code></td>
+<td>haven <code>read_sas</code> or <code>read_xpt</code></td>
+</tr>
 </tbody>
 </table>
 <p>Reading Parquet files with pandas requires the pyarrow or fastparquet package.</p>
@@ -1009,7 +1038,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="include-filters-and-sorts" class="level2">
 <h2 class="anchored" data-anchor-id="include-filters-and-sorts">Include filters and sorts</h2>
-<p>If the Data Explorer has filters or sorts applied, the dialog offers an <strong>Include current filters and sorts (experimental)</strong> checkbox. When you check it, the generated code reproduces the filtered and sorted view you see:</p>
+<p>If the Data Explorer has filters or sorts applied, the dialog offers an <strong>Include current filters and sorts</strong> checkbox. When you check it, the generated code reproduces the filtered and sorted view you see:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Load flights data</span></span>
@@ -1025,7 +1054,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 <p>In R, the generated code adds dplyr and pipes the data into <code>filter()</code> and <code>arrange()</code> verbs.</p>
-<p>When the dialog cannot express part of your view in code, it shows a warning under the preview describing what it left out. Because this translation is experimental, review the generated code before relying on it.</p>
+<p>When the dialog cannot express part of your view in code, it shows a warning under the preview describing what it left out. Review the generated code before relying on it.</p>
 </section>
 <section id="import-data-and-convert-to-code" class="level2">
 <h2 class="anchored" data-anchor-id="import-data-and-convert-to-code">Import Data and Convert to Code</h2>
@@ -1442,8 +1471,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./variables-pane.html" class="pagination-link" aria-label="Variables Pane">
-        <span class="nav-page-text">Variables Pane</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./object-explorer.html" class="pagination-link" aria-label="Object Explorer">
+        <span class="nav-page-text">Object Explorer</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1460,7 +1489,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
     </div>   
     <div class="nav-footer-center">
-<p>Positron 2026.11.1-4</p>
+<p>Positron 2026.12.0-353</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/import-data.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/import-data.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
