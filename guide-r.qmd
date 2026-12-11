@@ -46,7 +46,7 @@ If you'd prefer to use keybindings as similar as possible to RStudio, learn [how
 
 You can create [custom keyboard shortcuts](keyboard-shortcuts.qmd#custom-shortcuts) as well.
 
-[^1]: You can choose which pipe operator to insert via the [`positron.r.pipe`](positron://settings/positron.r.pipe) setting.
+[^1]: You can choose which pipe operator to insert via the [`r.pipe`](positron://settings/r.pipe) setting.
 
 ## Debugging
 
