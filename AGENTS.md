@@ -111,7 +111,9 @@ Netlify now serves PR previews only. It no longer builds or serves production.
 
 The Quarto version is pinned in `.quarto-version`, and both rendering workflows read it. That is the only pin, so there is nothing to keep in sync.
 
-GitHub Pages does not read `_redirects`, but it stays the single source of truth for redirects. `scripts/generate-redirect-stubs.sh` runs as a post-render hook in the positron profile and writes meta-refresh HTML stubs into the rendered site.
+GitHub Pages does not read `_redirects`, but it stays the single source of truth for redirects to other sites. `scripts/generate-redirect-stubs.sh` runs as a post-render hook in the positron profile and writes meta-refresh HTML stubs into the rendered site.
+
+When a page on this site moves or is removed and its old URL should land on another page of this site, use Quarto `aliases` in the destination page's front matter (for example, `aliases: [old-page.html]`), not `_redirects`. The stub script accepts only absolute URLs, and an absolute `https://positron.posit.co/...` destination would send readers on `/dailies` and Netlify previews to the released site. Aliases are relative, so they work in every build, including the Workbench bundle, which does not run the stub script. Add the alias in the same PR that removes the old page, since both use the same path.
 
 ## Videos
 
