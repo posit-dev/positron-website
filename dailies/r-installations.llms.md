@@ -14,7 +14,7 @@ Positron consults various sources to build the list of available R interpreters:
   - Windows: `%ProgramW6432%/R` (typically resolves to `C:/Program Files/R`) and `%LOCALAPPDATA%/Programs/R` (typically resolves to `C:/Users/username/AppData/Local/Programs/R`)
 
   These locations are treated as so-called root folders, meaning we expect them to contain one or more versions of R, not to actually be an R installation.
-- The R on your `PATH`, which is the R that `which R` finds. By default, Positron does not look here on Windows. To change this, set [`positron.r.interpreters.pathDiscoveryMode`](positron://settings/positron.r.interpreters.pathDiscoveryMode).
+- The R on your `PATH`, which is the R that `which R` finds. By default, Positron does not look here on Windows. To change this, set [`r.interpreters.pathDiscoveryMode`](positron://settings/r.interpreters.pathDiscoveryMode).
 - Well-known paths to an R executable or to a symlink that resolves to an R executable, e.g.:
   - `/usr/bin/R`
   - `/usr/local/bin/R`
@@ -29,11 +29,11 @@ Positron consults various sources to build the list of available R interpreters:
 
 Settings let you change where Positron looks for R, which R installations it shows, and which one it starts. You can navigate to these settings by running the *Preferences: Open Settings* command from the Command Palette. Then select **Extensions \> R \> Advanced**.
 
-You typically need to use absolute paths in these settings and not rely on shell features, such as parameter expansion (e.g., `${HOME}`). However, these settings do support the `${workspaceFolder}` variable. The settings [`positron.r.customRootFolders`](positron://settings/positron.r.customRootFolders), [`positron.r.customBinaries`](positron://settings/positron.r.customBinaries), and the [`positron.r.interpreters.exclude`](positron://settings/positron.r.interpreters.exclude), [`positron.r.interpreters.override`](positron://settings/positron.r.interpreters.override), and [`positron.r.interpreters.default`](positron://settings/positron.r.interpreters.default) support this variable and you can use it to point Positron to an R installation inside your project:
+You typically need to use absolute paths in these settings and not rely on shell features, such as parameter expansion (e.g., `${HOME}`). However, these settings do support the `${workspaceFolder}` variable. The settings [`r.customRootFolders`](positron://settings/r.customRootFolders), [`r.customBinaries`](positron://settings/r.customBinaries), and the [`r.interpreters.exclude`](positron://settings/r.interpreters.exclude), [`r.interpreters.override`](positron://settings/r.interpreters.override), and [`r.interpreters.default`](positron://settings/r.interpreters.default) support this variable and you can use it to point Positron to an R installation inside your project:
 
 ``` json
 {
-  "positron.r.customBinaries": ["${workspaceFolder}/.pixi/envs/default/bin/R"]
+  "r.customBinaries": ["${workspaceFolder}/.pixi/envs/default/bin/R"]
 }
 ```
 
@@ -45,13 +45,13 @@ To give an R installation its own label, environment variables, environment modu
 
 If Positron does not find an R installation, use these settings to tell it where to look:
 
-- [`positron.r.customRootFolders`](positron://settings/positron.r.customRootFolders): Suitable for R root folders that contain 1 or more R installations.
+- [`r.customRootFolders`](positron://settings/r.customRootFolders): Suitable for R root folders that contain 1 or more R installations.
   - Hypothetical example: `C:/nonstandardRLocation`
-- [`positron.r.customBinaries`](positron://settings/positron.r.customBinaries): Suitable for specific R executables.
+- [`r.customBinaries`](positron://settings/r.customBinaries): Suitable for specific R executables.
   - Hypothetical example: `C:/nonstandardRLocation/R-4.4.1/bin/x64/R.exe`
-- [`positron.r.interpreters.condaDiscovery`](positron://settings/positron.r.interpreters.condaDiscovery): Enables discovery of R installations managed by conda. This support is experimental and not all Positron features may work as expected.
-- [`positron.r.interpreters.pixiDiscovery`](positron://settings/positron.r.interpreters.pixiDiscovery): Enables discovery of R installations managed by pixi. This support is also experimental.
-- [`positron.r.interpreters.pathDiscoveryMode`](positron://settings/positron.r.interpreters.pathDiscoveryMode): Controls whether Positron looks for the R on your `PATH`, which is the R that `which R` finds.
+- [`r.interpreters.condaDiscovery`](positron://settings/r.interpreters.condaDiscovery): Enables discovery of R installations managed by conda. This support is experimental and not all Positron features may work as expected.
+- [`r.interpreters.pixiDiscovery`](positron://settings/r.interpreters.pixiDiscovery): Enables discovery of R installations managed by pixi. This support is also experimental.
+- [`r.interpreters.pathDiscoveryMode`](positron://settings/r.interpreters.pathDiscoveryMode): Controls whether Positron looks for the R on your `PATH`, which is the R that `which R` finds.
   - `auto` (the default): Looks on macOS and Linux, but not on Windows, where searching the `PATH` can be slow.
   - `on`: Always looks.
   - `off`: Never looks.
@@ -60,9 +60,9 @@ If Positron does not find an R installation, use these settings to tell it where
 
 To keep Positron from using some R installations, use one of these settings. Positron does not show these installations in any interpreter list, and it does not start them.
 
-- [`positron.r.interpreters.exclude`](positron://settings/positron.r.interpreters.exclude): Hides specific R installations. Each path is an R executable or a folder. A folder hides every R installation at or under that folder. This also applies to R installations that Positron finds through `positron.r.customRootFolders` or `positron.r.customBinaries`.
+- [`r.interpreters.exclude`](positron://settings/r.interpreters.exclude): Hides specific R installations. Each path is an R executable or a folder. A folder hides every R installation at or under that folder. This also applies to R installations that Positron finds through `r.customRootFolders` or `r.customBinaries`.
   - Example: `/opt/R/4.2.3` hides R 4.2.3 on Linux.
-- [`positron.r.interpreters.override`](positron://settings/positron.r.interpreters.override): Shows only specific R installations. Each path is an R executable or a folder of R installations. Do not use the folder of one installation, such as `/opt/R/4.4.2`, because Positron finds nothing there.
+- [`r.interpreters.override`](positron://settings/r.interpreters.override): Shows only specific R installations. Each path is an R executable or a folder of R installations. Do not use the folder of one installation, such as `/opt/R/4.4.2`, because Positron finds nothing there.
   - Example: `/opt/R` shows only the R installations in `/opt/R` on Linux.
   - Example: `/opt/R/4.4.2/bin/R` shows only R 4.4.2 on Linux.
 
@@ -73,32 +73,32 @@ When you set `override`, Positron does not search anywhere else. It skips all of
 - The Windows registry
 - The `r-versions` file that Posit Workbench and RStudio Server use
 - R installations from conda, pixi, and environment modules
-- The `positron.r.customRootFolders` and `positron.r.customBinaries` settings in [Finding R in other locations](#finding-r-in-other-locations)
+- The `r.customRootFolders` and `r.customBinaries` settings in [Finding R in other locations](#finding-r-in-other-locations)
 
 When you set `override`, Positron ignores `exclude`. If both settings include the same R installation, Positron still shows it.
 
 ### Choose which R starts
 
-[`positron.r.interpreters.default`](positron://settings/positron.r.interpreters.default) sets the R that Positron starts for the folder you have open, even if you used a different R in that folder last time. This setting controls which R starts, not when R starts. To control when R starts, use the [`interpreters.startupBehavior`](positron://settings/interpreters.startupBehavior) setting, described in [Interpreter Startup](interpreter-startup.llms.md).
+[`r.interpreters.default`](positron://settings/r.interpreters.default) sets the R that Positron starts for the folder you have open, even if you used a different R in that folder last time. This setting controls which R starts, not when R starts. To control when R starts, use the [`interpreters.startupBehavior`](positron://settings/interpreters.startupBehavior) setting, described in [Interpreter Startup](interpreter-startup.llms.md).
 
-Set `positron.r.interpreters.default` to the path of one R executable. The executable must exist on disk, and the path cannot point to a folder.
+Set `r.interpreters.default` to the path of one R executable. The executable must exist on disk, and the path cannot point to a folder.
 
 - Example on Linux: `/opt/R/4.4.2/bin/R`
 - Example on macOS: `/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/bin/R`
 - Example on Windows: `C:/Program Files/R/R-4.4.2/bin/x64/R.exe`
 
-Where you set `positron.r.interpreters.default` decides which folders use it:
+Where you set `r.interpreters.default` decides which folders use it:
 
 - In your user settings, the setting applies to every folder you open.
 - In a project’s `.vscode/settings.json` file, the setting applies only to that project’s folder. If you set it in both places, Positron uses the project’s value.
 
-Positron ignores `positron.r.interpreters.default` in these cases:
+Positron ignores `r.interpreters.default` in these cases:
 
 - The path is in `exclude`, or is inside a folder in `exclude`.
 - You set `override`, and the path is not in `override` or inside a folder in `override`.
 - The path does not exist.
 
-In these cases, Positron chooses an R as though you had not set `positron.r.interpreters.default`. To learn how Positron chooses an R in that case, see [Subsequent runs](interpreter-startup.llms.md#subsequent-runs) in Interpreter Startup.
+In these cases, Positron chooses an R as though you had not set `r.interpreters.default`. To learn how Positron chooses an R in that case, see [Subsequent runs](interpreter-startup.llms.md#subsequent-runs) in Interpreter Startup.
 
 ## Unsupported R installations
 

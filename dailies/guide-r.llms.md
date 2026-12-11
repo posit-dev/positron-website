@@ -55,4 +55,4 @@ Positron can run R code once the session is fully operational, via the `positron
 
 [^1]: The [`editor.detectIndentation`](positron://settings/editor.detectIndentation) setting is enabled by default, which means Positron infers indentation from the contents of each file you open. If your files already use 2-space indentation, this detection takes precedence over your `editor.tabSize` setting, and your override will appear to have no effect. To always use your configured indentation, also disable detection with `"editor.detectIndentation": false`.
 
-[^2]: You can choose which pipe operator to insert via the [`positron.r.pipe`](positron://settings/positron.r.pipe) setting.
+[^2]: You can choose which pipe operator to insert via the [`r.pipe`](positron://settings/r.pipe) setting.

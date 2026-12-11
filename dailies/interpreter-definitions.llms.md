@@ -73,7 +73,7 @@ Positron applies the same environment variables to terminals when a console sess
 
 ## Use only defined interpreters
 
-To make the defined interpreters the only available interpreters, set [`interpreters.discovery`](positron://settings/interpreters.discovery) to `definitionsOnly`. Positron then does not look for other interpreters, and ignores the other discovery settings, such as [`python.interpreters.include`](positron://settings/python.interpreters.include) and [`positron.r.customRootFolders`](positron://settings/positron.r.customRootFolders). The exception is [`python.interpreters.exclude`](positron://settings/python.interpreters.exclude) and [`python.interpreters.override`](positron://settings/python.interpreters.override): if they filter out a defined Python interpreter, it does not appear.
+To make the defined interpreters the only available interpreters, set [`interpreters.discovery`](positron://settings/interpreters.discovery) to `definitionsOnly`. Positron then does not look for other interpreters, and ignores the other discovery settings, such as [`python.interpreters.include`](positron://settings/python.interpreters.include) and [`r.customRootFolders`](positron://settings/r.customRootFolders). The exception is [`python.interpreters.exclude`](positron://settings/python.interpreters.exclude) and [`python.interpreters.override`](positron://settings/python.interpreters.override): if they filter out a defined Python interpreter, it does not appear.
 
 You can set `interpreters.discovery` for each language. For example, to use only defined interpreters for Python, but keep the usual discovery for R:
 
