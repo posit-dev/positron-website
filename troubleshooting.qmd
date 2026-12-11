@@ -102,7 +102,7 @@ If you seem to have gotten things in a bad state, you can reset Positron to fact
 
 1. Back up any configuration you want to keep, like your personalized keyboard shortcuts (use the command _Preferences: Open Keyboard Shortcuts (JSON)_) or your user settings (use the command _Preferences: Open User Settings (JSON)_). You'll want to keep these JSON files in a new location away from where Positron stores them.
 2. Close all Positron instances completely.
-3. Clear out Positron state according to your operating system.
+3. Clear out Positron state according to your operating system.[^moved-folders]
 
 ::: {.panel-tabset group="os"}
 
@@ -152,6 +152,12 @@ rm -rf ~/.positron
 
 4. [Download the latest release](./download.qmd) of Positron and install it.
 5. Apply any configuration you backed up, like your keyboard shortcuts or settings.
+
+[^moved-folders]: These commands delete the default folders. If you moved Positron's folders, delete the moved folders instead:
+
+    - `POSITRON_APPDATA`: the `Positron` folder inside it
+    - `POSITRON_EXTENSIONS` or `--extensions-dir`: that folder
+    - `POSITRON_PORTABLE` or `--user-data-dir`: that folder
 
 :::
 
