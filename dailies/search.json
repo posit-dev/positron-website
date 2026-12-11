@@ -28,7 +28,7 @@
     "href": "windows-portable.html#portable-mode",
     "title": "Windows Zip and Portable Mode",
     "section": "Portable mode",
-    "text": "Portable mode\nBy default, the zip stores your settings, extensions, and logs in your user profile, in the same places an installed copy uses. In portable mode, it keeps them next to the application instead.\nTo turn on portable mode, create an empty folder named data next to Positron.exe:\nPositron\\\n├── Positron.exe\n├── data\\\n└── ...\nThe next time you start Positron, it writes your settings, extensions, logs, and other state under data\\ rather than to your user profile. To keep temporary files in the folder as well, create a data\\tmp folder too.\nBecause everything lives in one folder, you can copy the whole folder to a USB drive or another machine and pick up where you left off.",
+    "text": "Portable mode\nBy default, the zip stores your settings, extensions, and logs in your user profile, in the same places an installed copy uses. In portable mode, it keeps them next to the application instead.\nTo turn on portable mode, create an empty folder named data next to Positron.exe:\nPositron\\\n├── Positron.exe\n├── data\\\n└── ...\nThe next time you start Positron, it writes your settings, extensions, logs, and other state under data\\ rather than to your user profile. To keep temporary files in the folder as well, create a data\\tmp folder too.\nBecause everything lives in one folder, you can copy the whole folder to a USB drive or another machine and pick up where you left off.\nTo keep the portable data in a different folder, set the POSITRON_PORTABLE environment variable to the path of that folder. The folder must exist before you start Positron. Positron ignores VSCODE_PORTABLE, which VS Code uses for its own portable mode.",
     "crumbs": [
       "Guides",
       "Configuration",
@@ -464,7 +464,7 @@
     "href": "troubleshooting.html#resetting-positron",
     "title": "Troubleshooting",
     "section": "Resetting Positron",
-    "text": "Resetting Positron\nIf you seem to have gotten things in a bad state, you can reset Positron to factory-fresh as follows.\n\nBack up any configuration you want to keep, like your personalized keyboard shortcuts (use the command Preferences: Open Keyboard Shortcuts (JSON)) or your user settings (use the command Preferences: Open User Settings (JSON)). You’ll want to keep these JSON files in a new location away from where Positron stores them.\nClose all Positron instances completely.\nClear out Positron state according to your operating system.\n\n\nWindowsMacLinux\n\n\nDelete Positron state:\n\n\nPowerShell\n\nRemove-Item -Path $env:APPDATA\\Positron -Recurse -Force\n\nDelete extensions:\n\n\nPowerShell\n\nRemove-Item -Path $env:USERPROFILE\\.positron -Recurse -Force\n\n\n\nDelete Positron state:\n\n\nTerminal\n\nrm -rf ~/Library/Application\\ Support/Positron\n\nDelete extensions:\n\n\nTerminal\n\nrm -rf ~/.positron\n\n\n\nDelete Positron state:\n\n\nTerminal\n\nrm -rf ~/.config/Positron\n\nDelete extensions:\n\n\nTerminal\n\nrm -rf ~/.positron\n\n\n\n\n\nDownload the latest release of Positron and install it.\nApply any configuration you backed up, like your keyboard shortcuts or settings.",
+    "text": "Resetting Positron\nIf you seem to have gotten things in a bad state, you can reset Positron to factory-fresh as follows.\n\nBack up any configuration you want to keep, like your personalized keyboard shortcuts (use the command Preferences: Open Keyboard Shortcuts (JSON)) or your user settings (use the command Preferences: Open User Settings (JSON)). You’ll want to keep these JSON files in a new location away from where Positron stores them.\nClose all Positron instances completely.\nClear out Positron state according to your operating system.1\n\n\nWindowsMacLinux\n\n\nDelete Positron state:\n\n\nPowerShell\n\nRemove-Item -Path $env:APPDATA\\Positron -Recurse -Force\n\nDelete extensions:\n\n\nPowerShell\n\nRemove-Item -Path $env:USERPROFILE\\.positron -Recurse -Force\n\n\n\nDelete Positron state:\n\n\nTerminal\n\nrm -rf ~/Library/Application\\ Support/Positron\n\nDelete extensions:\n\n\nTerminal\n\nrm -rf ~/.positron\n\n\n\nDelete Positron state:\n\n\nTerminal\n\nrm -rf ~/.config/Positron\n\nDelete extensions:\n\n\nTerminal\n\nrm -rf ~/.positron\n\n\n\n\n\nDownload the latest release of Positron and install it.\nApply any configuration you backed up, like your keyboard shortcuts or settings.",
     "crumbs": [
       "Help",
       "Troubleshooting"
@@ -476,6 +476,17 @@
     "title": "Troubleshooting",
     "section": "Ask for help",
     "text": "Ask for help\nFinally, ask for help early and often. If you’re having trouble, we’d like to hear about it, perhaps even before you blow away any state that might tell us what the issue was. Join us on GitHub Discussions!",
+    "crumbs": [
+      "Help",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "objectID": "troubleshooting.html#footnotes",
+    "href": "troubleshooting.html#footnotes",
+    "title": "Troubleshooting",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nThese commands delete the default folders. If you moved Positron’s folders, delete the moved folders instead:\n\nPOSITRON_APPDATA: the Positron folder inside it\nPOSITRON_EXTENSIONS or --extensions-dir: that folder\nPOSITRON_PORTABLE or --user-data-dir: that folder\n\n↩︎",
     "crumbs": [
       "Help",
       "Troubleshooting"
@@ -3428,6 +3439,18 @@
     "title": "Extensions",
     "section": "Extension trust and security",
     "text": "Extension trust and security\nExtensions can offer Positron powerful new capabilities. However, they can also present risks; the risks are similar to installing and using Python or R packages, and can include risk of malicious code execution or inappropriate data access. Third-party extensions can read or modify files, make network requests, and take other actions that could accidentally or maliciously result in a security issue.\n\nExtension trust\nPositron has no control over the behavior of third-party extensions, including how they manage your personal data. You should only install third-party extensions if you trust the publisher.\nOpen VSX has several mechanisms in place to help protect users, including requiring membership within a namespace to publish and displaying a Verified Publisher badge for specific, verified namespaces.\nFor example, Posit’s Air extension displays the “Posit Software, PBC” Verified Publisher badge.\n\n\n\nAir extension as displayed in Positron\n\n\nYou can vet an extension in a few different ways:\n\nVerified Publisher: The  badge indicates a Verified Publisher and access to that namespace.\nDownloads: Total downloads can be an indicator of adoption.\nRepository: Most extensions are open source and you can inspect or scan the source code, learn more about the project and developers, and look for open issues.\nRatings: The community is able to rate extensions with a traditional star-based system.\nPublished date: Is the extension kept up to date?\n\nAdditionally, when you first install an extension from a namespace you have not installed from before, Positron will prompt you to confirm your trust in that publisher.\n\n\n\nModal prompt to confirm trust in that specific extension publisher\n\n\nOpen VSX removes known malicious extensions and also makes use of the extension blocklist from the VS Code marketplace. To report suspicious or questionable extensions, or to report abuse, please reach out to Open VSX via their security portal or via the “Report Abuse” button on the specific extension’s page of Open VSX.\nFor more information about the full set of extension privileges and security that come from upstream Code OSS, please see the VS Code documentation on Extension runtime security.",
+    "crumbs": [
+      "Guides",
+      "Configuration",
+      "Extensions"
+    ]
+  },
+  {
+    "objectID": "extensions.html#extensions-folder",
+    "href": "extensions.html#extensions-folder",
+    "title": "Extensions",
+    "section": "Where Positron stores extensions",
+    "text": "Where Positron stores extensions\nPositron installs extensions in its own folder, so they stay separate from VS Code. By default, this folder is .positron/extensions in your home folder:\n\nWindows: %USERPROFILE%\\.positron\\extensions\nmacOS and Linux: ~/.positron/extensions\n\nTo keep your extensions in a different folder, do one of these:\n\nSet the POSITRON_EXTENSIONS environment variable to the path of the folder.\nStart Positron from a terminal with the --extensions-dir option, for example positron --extensions-dir /path/to/extensions. To use the positron command, add Positron to your PATH. This option takes precedence over POSITRON_EXTENSIONS.\n\nIn portable mode, Positron keeps its extensions in the portable data folder, unless you set one of the options above.\n\n\n\n\n\n\nImportant\n\n\n\nStarting in Positron 2027.01, Positron ignores the VSCODE_EXTENSIONS, VSCODE_PORTABLE, and VSCODE_APPDATA environment variables. If you set one of these for Positron in an earlier release, set POSITRON_EXTENSIONS, POSITRON_PORTABLE, or POSITRON_APPDATA instead. Because Positron ignores the VSCODE_* names, you can set them for VS Code with no effect on Positron.",
     "crumbs": [
       "Guides",
       "Configuration",

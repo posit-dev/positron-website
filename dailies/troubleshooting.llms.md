@@ -87,7 +87,7 @@ If you seem to have gotten things in a bad state, you can reset Positron to fact
 
 1.  Back up any configuration you want to keep, like your personalized keyboard shortcuts (use the command *Preferences: Open Keyboard Shortcuts (JSON)*) or your user settings (use the command *Preferences: Open User Settings (JSON)*). You’ll want to keep these JSON files in a new location away from where Positron stores them.
 2.  Close all Positron instances completely.
-3.  Clear out Positron state according to your operating system.
+3.  Clear out Positron state according to your operating system.[^1]
 
 ## Windows
 
@@ -137,3 +137,11 @@ rm -rf ~/.positron
 ## Ask for help
 
 Finally, ask for help early and often. If you’re having trouble, we’d like to hear about it, perhaps even before you blow away any state that might tell us what the issue was. Join us on [GitHub Discussions](https://github.com/posit-dev/positron/discussions)!
+
+## Footnotes
+
+[^1]: These commands delete the default folders. If you moved Positron’s folders, delete the moved folders instead:
+
+    - `POSITRON_APPDATA`: the `Positron` folder inside it
+    - `POSITRON_EXTENSIONS` or `--extensions-dir`: that folder
+    - `POSITRON_PORTABLE` or `--user-data-dir`: that folder

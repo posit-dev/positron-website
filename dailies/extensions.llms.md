@@ -123,6 +123,24 @@ Open VSX removes known malicious extensions and also makes use of the extension 
 
 For more information about the full set of extension privileges and security that come from upstream Code OSS, please see the VS Code documentation on [Extension runtime security](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security).
 
+## Where Positron stores extensions
+
+Positron installs extensions in its own folder, so they stay separate from VS Code. By default, this folder is `.positron/extensions` in your home folder:
+
+- **Windows**: `%USERPROFILE%\.positron\extensions`
+- **macOS and Linux**: `~/.positron/extensions`
+
+To keep your extensions in a different folder, do one of these:
+
+- Set the `POSITRON_EXTENSIONS` environment variable to the path of the folder.
+- Start Positron from a terminal with the `--extensions-dir` option, for example `positron --extensions-dir /path/to/extensions`. To use the `positron` command, [add Positron to your PATH](add-to-path.llms.md). This option takes precedence over `POSITRON_EXTENSIONS`.
+
+In [portable mode](windows-portable.llms.md#portable-mode), Positron keeps its extensions in the portable data folder, unless you set one of the options above.
+
+> **IMPORTANT:**
+>
+> Starting in Positron 2027.01, Positron ignores the `VSCODE_EXTENSIONS`, `VSCODE_PORTABLE`, and `VSCODE_APPDATA` environment variables. If you set one of these for Positron in an earlier release, set `POSITRON_EXTENSIONS`, `POSITRON_PORTABLE`, or `POSITRON_APPDATA` instead. Because Positron ignores the `VSCODE_*` names, you can set them for VS Code with no effect on Positron.
+
 ## Custom extension gallery
 
 Positron can browse and install extensions from a gallery other than the default. This is most useful for organizations that mirror extensions on their own [Posit Package Manager](https://posit.co/products/enterprise/package-manager/) instance, including air-gapped deployments.

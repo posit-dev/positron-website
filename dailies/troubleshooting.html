@@ -429,7 +429,7 @@ Note
 <ol type="1">
 <li>Back up any configuration you want to keep, like your personalized keyboard shortcuts (use the command <em>Preferences: Open Keyboard Shortcuts (JSON)</em>) or your user settings (use the command <em>Preferences: Open User Settings (JSON)</em>). You’ll want to keep these JSON files in a new location away from where Positron stores them.</li>
 <li>Close all Positron instances completely.</li>
-<li>Clear out Positron state according to your operating system.</li>
+<li>Clear out Positron state according to your operating system.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
 </ol>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="os">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Windows</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mac</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Linux</a></li></ul>
@@ -496,7 +496,19 @@ Note
 
 </section>
 
-</main> <!-- /main -->
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>These commands delete the default folders. If you moved Positron’s folders, delete the moved folders instead:</p>
+<ul>
+<li><code>POSITRON_APPDATA</code>: the <code>Positron</code> folder inside it</li>
+<li><code>POSITRON_EXTENSIONS</code> or <code>--extensions-dir</code>: that folder</li>
+<li><code>POSITRON_PORTABLE</code> or <code>--user-data-dir</code>: that folder</li>
+</ul>
+<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li>
+</ol>
+</section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

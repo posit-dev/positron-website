@@ -984,6 +984,7 @@ Important
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>└── ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The next time you start Positron, it writes your settings, extensions, logs, and other state under <code>data\</code> rather than to your user profile. To keep temporary files in the folder as well, create a <code>data\tmp</code> folder too.</p>
 <p>Because everything lives in one folder, you can copy the whole folder to a USB drive or another machine and pick up where you left off.</p>
+<p>To keep the portable data in a different folder, set the <code>POSITRON_PORTABLE</code> environment variable to the path of that folder. The folder must exist before you start Positron. Positron ignores <code>VSCODE_PORTABLE</code>, which VS Code uses for its own portable mode.</p>
 </section>
 <section id="updates" class="level2">
 <h2 class="anchored" data-anchor-id="updates">Updates</h2>

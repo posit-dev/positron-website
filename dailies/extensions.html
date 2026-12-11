@@ -938,6 +938,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#extension-trust" id="toc-extension-trust" class="nav-link" data-scroll-target="#extension-trust">Extension trust</a></li>
   </ul></li>
+  <li><a href="#extensions-folder" id="toc-extensions-folder" class="nav-link" data-scroll-target="#extensions-folder">Where Positron stores extensions</a></li>
   <li><a href="#custom-extension-gallery" id="toc-custom-extension-gallery" class="nav-link" data-scroll-target="#custom-extension-gallery">Custom extension gallery</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/extensions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/extensions.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -1088,6 +1089,33 @@ Note
 <p>Open VSX removes known malicious extensions and also makes use of the extension blocklist from the VS Code marketplace. To report suspicious or questionable extensions, or to report abuse, please reach out to Open VSX via their <a href="https://github.com/eclipse/openvsx/security">security portal</a> or via the “Report Abuse” button on the specific extension’s page of Open VSX.</p>
 <p>For more information about the full set of extension privileges and security that come from upstream Code OSS, please see the VS Code documentation on <a href="https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security">Extension runtime security</a>.</p>
 </section>
+</section>
+<section id="extensions-folder" class="level2">
+<h2 class="anchored" data-anchor-id="extensions-folder">Where Positron stores extensions</h2>
+<p>Positron installs extensions in its own folder, so they stay separate from VS Code. By default, this folder is <code>.positron/extensions</code> in your home folder:</p>
+<ul>
+<li><strong>Windows</strong>: <code>%USERPROFILE%\.positron\extensions</code></li>
+<li><strong>macOS and Linux</strong>: <code>~/.positron/extensions</code></li>
+</ul>
+<p>To keep your extensions in a different folder, do one of these:</p>
+<ul>
+<li>Set the <code>POSITRON_EXTENSIONS</code> environment variable to the path of the folder.</li>
+<li>Start Positron from a terminal with the <code>--extensions-dir</code> option, for example <code>positron --extensions-dir /path/to/extensions</code>. To use the <code>positron</code> command, <a href="./add-to-path.html">add Positron to your PATH</a>. This option takes precedence over <code>POSITRON_EXTENSIONS</code>.</li>
+</ul>
+<p>In <a href="./windows-portable.html#portable-mode">portable mode</a>, Positron keeps its extensions in the portable data folder, unless you set one of the options above.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Starting in Positron 2027.01, Positron ignores the <code>VSCODE_EXTENSIONS</code>, <code>VSCODE_PORTABLE</code>, and <code>VSCODE_APPDATA</code> environment variables. If you set one of these for Positron in an earlier release, set <code>POSITRON_EXTENSIONS</code>, <code>POSITRON_PORTABLE</code>, or <code>POSITRON_APPDATA</code> instead. Because Positron ignores the <code>VSCODE_*</code> names, you can set them for VS Code with no effect on Positron.</p>
+</div>
+</div>
 </section>
 <section id="custom-extension-gallery" class="level2">
 <h2 class="anchored" data-anchor-id="custom-extension-gallery">Custom extension gallery</h2>

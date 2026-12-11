@@ -35,6 +35,8 @@ The next time you start Positron, it writes your settings, extensions, logs, and
 
 Because everything lives in one folder, you can copy the whole folder to a USB drive or another machine and pick up where you left off.
 
+To keep the portable data in a different folder, set the `POSITRON_PORTABLE` environment variable to the path of that folder. The folder must exist before you start Positron. Positron ignores `VSCODE_PORTABLE`, which VS Code uses for its own portable mode.
+
 ## Updates
 
 Positron checks for updates as usual when you run it from the zip. When a new version is available, it offers to open the download in your browser. It never installs the update for you. Instead, you can download the new zip, extract it, and copy your `data` folder across if you are using portable mode.
