@@ -1,5 +1,5 @@
 ---
-title: "Comparing RStudio and Positron Features"
+title: "Comparing RStudio and Positron features"
 description: "Compare RStudio and Positron features side-by-side. Understand what each IDE offers, what they share, and the future of both IDEs."
 ---
 
@@ -12,20 +12,34 @@ Positron is under much more active development, with a rapidly expanding set of 
 RStudio development, on the other hand, is much more focused on bug fixes and product stability.
 Some work, such as [Posit Assistant](assistant.qmd), comes to both IDEs.
 
-## Features unique to RStudio
+## Features unique to Positron
 
-Some features are present in RStudio, but not in Positron.
-Some of these features might come to Positron later, but if any of these are dealbreakers for you, that is a reason for you to stick with RStudio.
+Some features are available in Positron, but not in RStudio.
+If any of these features are very appealing to you, that is a reason to move some or perhaps all of your work to Positron.
 
-* Deeper support for the visual editor in Quarto and R Markdown documents.
+* Easy access to [multiple R versions](r-installations.qmd) and [multiple concurrent R sessions](managing-interpreters.qmd).
+  R runs separately from the IDE, so if R crashes, you can start a new session without restarting Positron.
 
-* `.Rproj` project files and project-level options.
-  Positron treats any folder as a project instead.
-  Read more in [Migrating from RStudio: The Rproj File](migrate-rstudio-rproj.qmd).
+* Python as a first-class citizen, with support for data science workflows that is on par with R.
+
+* [SQL support](guide-sql.qmd), with completions and diagnostics from your connected database, and support for other languages via built-in language intelligence or extensions.
+
+* An integrated [Data Explorer](data-explorer.qmd) to sort, filter, and profile data frames in your R or Python sessions.
+  It also opens data files directly, without loading them first, including CSV, Parquet, Excel, SAS, SPSS, and Stata files.
+
+* An [Object Explorer](object-explorer.qmd) for data that is not rectangular, such as lists and model fits.
+  It can copy the code that gets to any item, such as `fit$coefficients[["wt"]]`.
+
+* A [notebook editor](positron-notebook-editor.qmd) for Jupyter notebooks (`.ipynb`) that works with R and Python.
+
+* Security vulnerability flags for installed R and Python packages in the [**Packages** pane](packages-pane.qmd).
+
+* An experimental, built-in [Model Context Protocol (MCP) server](mcp-server.qmd) so coding agents such as Claude Code, Codex, and Gemini CLI can work in your live R and Python sessions.
+
+* Extensibility via a large marketplace of third-party [extensions](extensions.qmd).
 
 ::: {.content-visible unless-profile="workbench"}
-* A free, open source server edition, RStudio Server.
-  Positron can [connect to a remote server over Secure Shell (SSH)](remote-ssh.qmd) from the desktop app, but running Positron itself on a server requires [Posit Workbench or an academic license](faqs.qmd#how-can-i-use-positron-with-a-server).
+* [Remote sessions](remote-ssh.qmd), i.e., where the UI is local but the compute is elsewhere, and [Dev Containers](dev-containers.qmd).
 :::
 
 ## Features in both IDEs
@@ -42,9 +56,6 @@ If one of these kept you from trying Positron, take another look.
 
 * A **History** pane for your Console input.
 
-* Saving the workspace to `.RData` on exit and restoring it on startup, if you opt in with the [`r.saveAndRestoreWorkspace`](positron://settings/r.saveAndRestoreWorkspace) setting.
-  You can also open `.RData` and `.rds` files to load them into your session.
-
 * Many [RStudio addins](migrate-rstudio-settings-and-extensions.qmd#extending-positron-yourself) via _R: Run RStudio Addin_, and `.Rmd` templates from your installed packages via _R: New R Markdown from Template_.
 
 * [Breakpoints and debugging](guide-r-debugging.qmd) for R scripts, packages, and Shiny apps.
@@ -53,34 +64,23 @@ If one of these kept you from trying Positron, take another look.
 
 * AI assistance with [Posit Assistant](assistant.qmd).
 
-## Features unique to Positron
+## Features unique to RStudio
 
-Some features are available in Positron, but not in RStudio.
-If any of these features are very appealing to you, that is a reason to move some or perhaps all of your work to Positron.
+Some features are present in RStudio, but not in Positron.
+Some of these features might come to Positron later, but if any of these are dealbreakers for you, that is a reason for you to stick with RStudio.
 
-* Easy access to [multiple R versions](r-installations.qmd) and [multiple concurrent R sessions](managing-interpreters.qmd).
-  R runs separately from the IDE, so if R crashes, you can start a new session without restarting Positron.
+* Saving and reloading workspace state when you restart R.
+  Follow along for updates in [the GitHub issue](https://github.com/posit-dev/positron/issues/10936).
 
-* Python as a first-class citizen, with support for data science workflows that is on par with R.
+* Deeper support for the visual editor in Quarto and R Markdown documents.
 
-* [SQL support](guide-sql.qmd), with completions and diagnostics from your connected database, and support for other languages via built-in language intelligence or extensions.
-
-* An integrated [Data Explorer](data-explorer.qmd) to sort, filter, and profile data frames in your R (or Python) sessions.
-  It also opens data files directly, without loading them first, including CSV, Parquet, Excel, SAS, SPSS, and Stata files.
-
-* An [Object Explorer](object-explorer.qmd) for data that is not rectangular, such as lists and model fits.
-  It can copy the code that gets to any item, such as `fit$coefficients[["wt"]]`.
-
-* A [notebook editor](positron-notebook-editor.qmd) for Jupyter notebooks (`.ipynb`) that works with R and Python.
-
-* Security vulnerability flags for installed R and Python packages in the [**Packages** pane](packages-pane.qmd).
-
-* An experimental, built-in [Model Context Protocol (MCP) server](mcp-server.qmd) so coding agents such as Claude Code, Codex, and Gemini CLI can work in your live R and Python sessions.
-
-* Extensibility via a large marketplace of third-party [extensions](extensions.qmd).
+* `.Rproj` project files and project-level options.
+  Positron treats any folder as a project instead.
+  Read more in [Migrating from RStudio: The Rproj File](migrate-rstudio-rproj.qmd).
 
 ::: {.content-visible unless-profile="workbench"}
-* [Remote sessions](remote-ssh.qmd), i.e., where the UI is local but the compute is elsewhere, and [Dev Containers](dev-containers.qmd).
+* A free, open source server edition, RStudio Server.
+  Positron can [connect to a remote server over Secure Shell (SSH)](remote-ssh.qmd) from the desktop app, but running Positron itself on a server requires [Posit Workbench or an academic license](faqs.qmd#how-can-i-use-positron-with-a-server).
 :::
 
 

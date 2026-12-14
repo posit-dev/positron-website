@@ -236,7 +236,7 @@ Positron supports most [RStudio addins](https://rstudio.github.io/rstudio-extens
 
 Part of migrating confidently is knowing exactly where the edges are, so nothing surprises you later.
 
-A few RStudio features are not in Positron. Many features are in both IDEs, and Positron has some features that RStudio does not. See [Comparing RStudio and Positron Features](migrate-rstudio-compare.qmd) for the full side-by-side list. If a feature that only RStudio has is essential to your workflow, it is perfectly reasonable to keep using RStudio for that task.
+A few RStudio features are not in Positron. Many features are in both IDEs, and Positron has some features that RStudio does not. See [Comparing RStudio and Positron features](migrate-rstudio-compare.qmd) for the full side-by-side list. If a feature that only RStudio has is essential to your workflow, it is perfectly reasonable to keep using RStudio for that task.
 
 ::: {.callout-note}
 If you ever miss a button or pane from RStudio, check the Command Palette first. Almost every action in Positron lives there, and your familiar keyboard shortcuts usually work too.
