@@ -10,7 +10,7 @@ RStudio is stable and actively supported, and there is no timeline to deprecate 
 That being said, RStudio and Positron are at very different points in their respective lifecycles, which is relevant when making decisions about adoption.
 Positron is under much more active development, with a rapidly expanding set of features.
 RStudio development, on the other hand, is much more focused on bug fixes and product stability.
-Some work, such as [Posit Assistant](assistant.qmd), comes to both IDEs.
+Some work, such as [Posit Assistant](assistant.qmd), is available in both IDEs.
 
 ## Features unique to Positron
 
@@ -20,7 +20,7 @@ If any of these features are very appealing to you, that is a reason to move som
 * Easy access to [multiple R versions](r-installations.qmd) and [multiple concurrent R sessions](managing-interpreters.qmd).
   R runs separately from the IDE, so if R crashes, you can start a new session without restarting Positron.
 
-* Python as a first-class citizen, with support for data science workflows that is on par with R.
+* [Python as a first-class citizen](guide-python.qmd), with support for data science workflows that is on par with R.
 
 * [SQL support](guide-sql.qmd), with completions and diagnostics from your connected database, and support for other languages via built-in language intelligence or extensions.
 
@@ -34,7 +34,7 @@ If any of these features are very appealing to you, that is a reason to move som
 
 * Security vulnerability flags for installed R and Python packages in the [**Packages** pane](packages-pane.qmd).
 
-* An experimental, built-in [Model Context Protocol (MCP) server](mcp-server.qmd) so coding agents such as Claude Code, Codex, and Gemini CLI can work in your live R and Python sessions.
+* A built-in [Model Context Protocol (MCP) server](mcp-server.qmd) so coding agents such as Claude Code, Codex, and Gemini CLI can work in your live R and Python sessions.
 
 * Extensibility via a large marketplace of third-party [extensions](extensions.qmd).
 

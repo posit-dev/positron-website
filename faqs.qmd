@@ -5,7 +5,7 @@ description: "Get answers to common questions about Positron: supported language
 
 ### What programming languages are supported in Positron?
 
-* R, Python, and SQL are first-class supported languages via efforts here at Posit. Learn more about [SQL in Positron](guide-sql.qmd).
+* [R](guide-r.qmd), [Python](guide-python.qmd), and [SQL](guide-sql.qmd) are first-class supported languages via efforts here at Posit.
 * Positron provides public APIs for additional data science languages to use via extensions, such as the community-maintained [Julia for Positron](https://github.com/TidierOrg/positron-julia) extension.
 * Additional languages typically used in package development are supported via existing third party extensions. These don't make use of the full Positron data science experience including an interactive console, plots, and similar. Some examples include Rust, Javascript/Typescript, C/C++, or Lua.
 
