@@ -27,7 +27,7 @@
 - [Migrating to Positron from VS Code](https://positron.posit.co/dailies/migrate-vscode.llms.md)
 - [Creating R snippets](https://positron.posit.co/dailies/migrate-rstudio-snippets.llms.md)
 - [The Rproj File](https://positron.posit.co/dailies/migrate-rstudio-rproj.llms.md)
-- [Comparing RStudio and Positron Features](https://positron.posit.co/dailies/migrate-rstudio-compare.llms.md)
+- [Comparing RStudio and Positron features](https://positron.posit.co/dailies/migrate-rstudio-compare.llms.md)
 - [Managing Interpreters](https://positron.posit.co/dailies/managing-interpreters.llms.md)
 - [Legacy Notebook Editor](https://positron.posit.co/dailies/legacy-notebook-editor.llms.md)
 - [Language Guides](https://positron.posit.co/dailies/language-guides.llms.md)

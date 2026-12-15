@@ -259,24 +259,7 @@ Positron supports most [RStudio addins](https://rstudio.github.io/rstudio-extens
 
 Part of migrating confidently is knowing exactly where the edges are, so nothing surprises you later.
 
-## What is not in Positron (and what to do instead)
-
-A few RStudio features are not yet in Positron. If any of these are essential to your workflow, it is perfectly reasonable to keep using RStudio for that task:
-
-- **Saving and reloading workspace state on R restart.** Positron starts each session clean. Rely on your scripts to rebuild state.
-- **Dedicated panes and buttons for code profiling and package development.** The underlying tooling still works from the Console and Command Palette.
-- **A data import widget.** Follow progress on [GitHub](https://github.com/posit-dev/positron/issues/5515). In the meantime, use `readr` or `readxl` in code.
-
-## What Positron does that RStudio cannot
-
-And here is what you gain by making the move:
-
-- Positron gives you easy access to [multiple R versions](r-installations.llms.md) and [multiple concurrent R sessions](managing-interpreters.llms.md) in one window.
-- If a session crashes, you can open a new one without restarting the IDE.
-- Python is a first-class citizen, with data science support on par with R and the ability to run R and Python in the same session.
-- An integrated [Data Explorer](data-explorer.llms.md) works with data frames and files such as CSV and Parquet.
-- A large third-party extension marketplace provides tools from providers like SAS, Snowflake, and Databricks.
-- [Remote sessions](remote-ssh.llms.md) in Posit Workbench keep the UI local while compute runs on a remote server.
+A few RStudio features are not in Positron. Many features are in both IDEs, and Positron has some features that RStudio does not. See [Comparing RStudio and Positron features](migrate-rstudio-compare.llms.md) for the full side-by-side list. If a feature that only RStudio has is essential to your workflow, it is perfectly reasonable to keep using RStudio for that task.
 
 > **NOTE:**
 >

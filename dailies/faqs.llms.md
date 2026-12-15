@@ -4,17 +4,17 @@ Get answers to common questions about Positron: supported languages, RStudio dif
 
 ### What programming languages are supported in Positron?
 
-- R, Python, and SQL are first-class supported languages via efforts here at Posit. For SQL support, install the [ggsql](https://ggsql.org) extension.
+- [R](guide-r.llms.md), [Python](guide-python.llms.md), and [SQL](guide-sql.llms.md) are first-class supported languages via efforts here at Posit.
 - Positron provides public APIs for additional data science languages to use via extensions, such as the community-maintained [Julia for Positron](https://github.com/TidierOrg/positron-julia) extension.
 - Additional languages typically used in package development are supported via existing third party extensions. These don’t make use of the full Positron data science experience including an interactive console, plots, and similar. Some examples include Rust, Javascript/Typescript, C/C++, or Lua.
 
 ### How is Positron different from RStudio, VS Code, or Jupyter notebooks?
 
-- Positron supports R, Python, or both, with an integrated Console that drives specialized views and panes, such as the [Data Explorer](data-explorer.llms.md) and the [**Variables** pane](variables-pane.llms.md), so you can inspect your session as you work. SQL is available through the [ggsql](https://ggsql.org/) extension, and extensions can add support for other languages.
+- Positron supports R, Python, or both, with an integrated Console that drives specialized views and panes, such as the [Data Explorer](data-explorer.llms.md) and the [**Variables** pane](variables-pane.llms.md). These let you inspect your session as you work. Positron also has built-in [SQL support](guide-sql.llms.md), and extensions can add support for other languages.
 - Positron runs the interpreter separately from the IDE, so unlike in RStudio a crash in R/Python won’t always crash the IDE. It also means that you can swap between versions of your preferred language on the fly without a full reload of the IDE, just the integrated console.
 - Positron supports VS Code compatible extensions (`.vsix` files), providing extensibility of capabilities beyond the core IDE itself. By building on Code OSS, Positron gets rich text editor capabilities and access to 1,000s of community extensions out of the box. [Read more about using extensions with Positron](extensions.llms.md).
 - Positron is deeply focused on native data science workflows; it provides a batteries-included and cohesive experience beyond that of a general-purpose IDE or text editor such as VS Code.
-- Positron Assistant is our native GenAI client and offers novel data science and Positron-specific context compared to other IDE AI tooling. We provide a data-science-centric IDE and allow the LLM to interact with the most important parts of Positron to get better context for better results! This includes providing optional information such as the active R/Python session state, defined dataframe or other objects, viewing plots from the **Plots** pane, and the **Console** inputs and outputs.
+- [Posit Assistant](assistant.llms.md) brings AI assistance to Positron with data science and Positron-specific context. It can use optional information such as the active Python, R, or SQL session state, dataframes and other objects, plots from the **Plots** pane, and **Console** inputs and outputs.
 
 ### How can I use Positron with a server?
 

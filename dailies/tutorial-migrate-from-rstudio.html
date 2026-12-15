@@ -319,11 +319,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#add-features-with-extensions" id="toc-add-features-with-extensions" class="nav-link" data-scroll-target="#add-features-with-extensions">Add features with extensions</a></li>
   <li><a href="#run-your-rstudio-addins" id="toc-run-your-rstudio-addins" class="nav-link" data-scroll-target="#run-your-rstudio-addins">Run your RStudio addins</a></li>
   </ul></li>
-  <li><a href="#know-the-gaps" id="toc-know-the-gaps" class="nav-link" data-scroll-target="#know-the-gaps">Know the gaps</a>
-  <ul class="collapse">
-  <li><a href="#what-is-not-in-positron-and-what-to-do-instead" id="toc-what-is-not-in-positron-and-what-to-do-instead" class="nav-link" data-scroll-target="#what-is-not-in-positron-and-what-to-do-instead">What is not in Positron (and what to do instead)</a></li>
-  <li><a href="#what-positron-does-that-rstudio-cannot" id="toc-what-positron-does-that-rstudio-cannot" class="nav-link" data-scroll-target="#what-positron-does-that-rstudio-cannot">What Positron does that RStudio cannot</a></li>
-  </ul></li>
+  <li><a href="#know-the-gaps" id="toc-know-the-gaps" class="nav-link" data-scroll-target="#know-the-gaps">Know the gaps</a></li>
   <li><a href="#your-forever-positron-is-ready" id="toc-your-forever-positron-is-ready" class="nav-link" data-scroll-target="#your-forever-positron-is-ready">Your forever Positron is ready</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/posit-dev/positron-website/edit/main/tutorial-migrate-from-rstudio.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/posit-dev/positron-website/blob/main/tutorial-migrate-from-rstudio.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/posit-dev/positron/issues/" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -869,26 +865,7 @@ Note
 <section id="know-the-gaps" class="level1">
 <h1>Know the gaps</h1>
 <p>Part of migrating confidently is knowing exactly where the edges are, so nothing surprises you later.</p>
-<section id="what-is-not-in-positron-and-what-to-do-instead" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-not-in-positron-and-what-to-do-instead">What is not in Positron (and what to do instead)</h2>
-<p>A few RStudio features are not yet in Positron. If any of these are essential to your workflow, it is perfectly reasonable to keep using RStudio for that task:</p>
-<ul>
-<li><strong>Saving and reloading workspace state on R restart.</strong> Positron starts each session clean. Rely on your scripts to rebuild state.</li>
-<li><strong>Dedicated panes and buttons for code profiling and package development.</strong> The underlying tooling still works from the Console and Command Palette.</li>
-<li><strong>A data import widget.</strong> Follow progress on <a href="https://github.com/posit-dev/positron/issues/5515">GitHub</a>. In the meantime, use <code>readr</code> or <code>readxl</code> in code.</li>
-</ul>
-</section>
-<section id="what-positron-does-that-rstudio-cannot" class="level2">
-<h2 class="anchored" data-anchor-id="what-positron-does-that-rstudio-cannot">What Positron does that RStudio cannot</h2>
-<p>And here is what you gain by making the move:</p>
-<ul>
-<li>Positron gives you easy access to <a href="./r-installations.html">multiple R versions</a> and <a href="./managing-interpreters.html">multiple concurrent R sessions</a> in one window.</li>
-<li>If a session crashes, you can open a new one without restarting the IDE.</li>
-<li>Python is a first-class citizen, with data science support on par with R and the ability to run R and Python in the same session.</li>
-<li>An integrated <a href="./data-explorer.html">Data Explorer</a> works with data frames and files such as CSV and Parquet.</li>
-<li>A large third-party extension marketplace provides tools from providers like SAS, Snowflake, and Databricks.</li>
-<li><a href="./remote-ssh.html">Remote sessions</a> in Posit Workbench keep the UI local while compute runs on a remote server.</li>
-</ul>
+<p>A few RStudio features are not in Positron. Many features are in both IDEs, and Positron has some features that RStudio does not. See <a href="./migrate-rstudio-compare.html">Comparing RStudio and Positron features</a> for the full side-by-side list. If a feature that only RStudio has is essential to your workflow, it is perfectly reasonable to keep using RStudio for that task.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -902,7 +879,6 @@ Note
 <p>If you ever miss a button or pane from RStudio, check the Command Palette first. Almost every action in Positron lives there, and your familiar keyboard shortcuts usually work too.</p>
 </div>
 </div>
-</section>
 </section>
 <section id="your-forever-positron-is-ready" class="level1">
 <h1>Your forever Positron is ready</h1>
