@@ -3,7 +3,7 @@ title: "Interpreter Sessions"
 description: "Learn what an interpreter session is in Positron, how to start one, and which parts of Positron use the active session."
 ---
 
-When you start Python or R in Positron, you start an interpreter session. A session is a running instance of an interpreter, and it holds your variables, the packages you imported or loaded, and other state.
+When you start a language in Positron's console, you start an interpreter session. A session is a running instance of an interpreter, and it holds your variables, the packages you imported or loaded, and other state.
 
 ## Start a session
 
