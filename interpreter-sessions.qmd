@@ -3,7 +3,7 @@ title: "Interpreter Sessions"
 description: "Learn what an interpreter session is in Positron, how to start one, and which parts of Positron use the active session."
 ---
 
-When you start a language in Positron's console, you start an interpreter session. A session is a running instance of an interpreter, and it holds your variables, the packages you imported or loaded, and other state.
+When you run Python or R code in Positron, the code runs in a session. A session is a running instance of a language, for example Python 3.13 or R 4.5. Positron calls the Python or R program an _interpreter_, so these are also called interpreter sessions. The session holds your variables, the packages you imported or loaded, and other state. When you run a line from a script or type code in the **Console**, Positron sends that code to a session for that language.
 
 ## Start a session
 
@@ -26,7 +26,7 @@ The interpreters in the **New Console Session** list are like the kernels you ch
 Positron finds the Python and R installations on your computer. If an interpreter that you expect is not in the list, see [Python installations](python-installations.qmd) or [R installations](r-installations.qmd).
 
 ::: {.content-visible when-profile="workbench"}
-In Posit Workbench, your administrator can control which interpreters are available. If an interpreter that you need is not in the list, speak to your Workbench administrator.
+In Posit Workbench, your administrator can control which interpreters are available. If an interpreter that you need is not in the list, speak to your Workbench administrator. For more information, see [Interpreters](https://docs.posit.co/ide/server-pro/user/positron/guide/interpreter.html) in the Posit Workbench User Guide.
 :::
 
 For other ways to start a console session, see [Create a console session](managing-interpreters.qmd#create-a-console-session).
@@ -57,9 +57,9 @@ When you run more than one session for the same language, check which session is
 ::: {.callout-note}
 ## If you are coming from Jupyter
 
-In JupyterHub, each notebook has its own kernel, and you see the state of a kernel only in its notebook. Positron also gives each notebook its own session. Positron additionally has console sessions, which do not belong to one document. When you run code from a script, it runs in a console session.
+In Jupyter, each notebook has its own kernel, and you see the state of a kernel only in its notebook. Positron also gives each notebook its own session. Positron additionally has console sessions, which do not belong to one document. When you run code from a script, it runs in a console session.
 
-The **Variables** pane and the other panes show the state of the active session. When you select a notebook, its session becomes active. When you go back to a script, the last console session that you used becomes active again.
+While you work in a notebook, the **Variables** pane and the other panes show the state of that notebook's session. While you work in a script, they show the state of a console session.
 :::
 
 To check session status, or to restart, rename, or delete a session, see [Managing Interpreters](managing-interpreters.qmd).
