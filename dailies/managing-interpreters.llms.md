@@ -8,40 +8,20 @@ Positron comes with full support for Python and R interpreters out of the box. Y
 
 Positron has two types of interpreter sessions:
 
-- **Console sessions** drive the **Console** pane. Create and manage them from the Interpreter picker or the **Console** pane.
-- **Notebook sessions** are tied to a specific notebook. Create and manage them from the notebook editor’s Kernel Selector.
+- **Console sessions** drive the **Console** pane. Create and manage them from the **Interpreter picker** or the **Console** pane.
+- **Notebook sessions** are tied to a specific notebook, or to a Quarto document with [inline output](quarto-inline-output.llms.md). For a notebook, create and manage them from the notebook editor’s Kernel Selector.
 
-The Interpreter picker lists every running interpreter session so you can manage them all from one place.
+The **Interpreter picker** lists every running interpreter session so you can manage them all from one place.
 
-At any given time, one interpreter session is designated as the *active* interpreter session. This is the language environment currently in use for interactive and language-specific features within the IDE.
+For an overview of what a session is and which parts of Positron use the active session, see [Interpreter Sessions](interpreter-sessions.llms.md).
 
 ## Interpreter sessions
 
 This section covers behaviors that apply to all interpreter sessions, regardless of type. For workflows specific to a session type, see [Console sessions](#console-sessions) or [Notebook sessions](#notebook-sessions).
 
-### Active interpreter session
-
-The active interpreter session is the language environment currently in use. It provides the execution context for various panes within the IDE such as the **Console**, **Variables**, **Plots**, and **Editor** panes. Language-specific features such as code execution, completion, and diagnostics are all scoped to the active interpreter session.
-
-The active interpreter session can always be identified in the Interpreter picker located in the top right. The Interpreter picker also shows the current status of the session.
-
-[![Positron IDE with a red square around the interpreter picker. R 4.5.2 is the active console session and is highlighted in the Console pane.](images/active-interpreter-session.png)](images/active-interpreter-session.png "Active interpreter session")
-
-Active interpreter session
-
-When working with multiple sessions for the same language, check which interpreter session is active before executing code. The active session name is always visible in the Interpreter picker.
-
-### Language-specific features
-
-The active interpreter session drives several language-specific features:
-
-**Code completion**: The active interpreter session provides the context for code completions in the Editor pane. To get accurate completions, ensure the appropriate interpreter session for the language of your document is active.
-
-**Diagnostics**: Error checking and code analysis use the active session environment. Diagnostics include syntax errors, import issues, and variable references. The active interpreter session determines which packages and variables are available for diagnostic checks.
-
 ### Interpreter session status
 
-Every interpreter session has an execution status. The **Console** pane list displays a status indicator next to each console session, and the Interpreter picker displays a status indicator next to the active session’s name regardless of its type.
+Every interpreter session has an execution status. The **Console** pane list displays a status indicator next to each console session, and the **Interpreter picker** displays a status indicator next to the active session’s name regardless of its type.
 
 An interpreter session can be in one of the following states:
 
@@ -55,11 +35,11 @@ Console session status icons from **Console** pane
 
 ### View running interpreter sessions
 
-You can view running console sessions from the **Console** pane. Alternatively, you can select the Interpreter picker to view all running interpreter sessions, grouped into a **Console Sessions** list and a **Notebook Sessions** list.
+You can view running console sessions from the **Console** pane. Alternatively, you can click the **Interpreter picker** to view all running interpreter sessions, grouped into a **Console Sessions** list and a **Notebook Sessions** list.
 
 ### Change the active interpreter session
 
-Select a console session from the list in the **Console** pane to make it the active interpreter. Alternatively, you can select the Interpreter picker and then select a session from the list:
+Select a console session from the list in the **Console** pane to make it the active interpreter. Alternatively, you can click the **Interpreter picker** and then select a session from the list:
 
 - Selecting a session from the **Console Sessions** group focuses the **Console** pane and makes that console session active.
 - Selecting a session from the **Notebook Sessions** group focuses the editor tab for the associated notebook and makes that notebook session active.
@@ -72,7 +52,7 @@ A console session drives the **Console** pane and runs code that you execute fro
 
 ### Create a console session
 
-Select the Interpreter picker and choose **New Console Session…** to see a list of all the registered interpreters. You can also bring up the list by running the *Interpreter: Start New Console Session* command from the Command Palette. Select an interpreter from the list to start a console session for it.
+Click the **Interpreter picker** and choose **New Console Session** to see a list of all the registered interpreters. You can also bring up the list by running the *Interpreter: Start New Console Session* command from the Command Palette. Select an interpreter from the list to start a console session for it.
 
 Alternatively, you can select the icon next to the icon in the **Console** pane. The dropdown lists the most recently used interpreters. The **Start Another…** option will display a list of all the registered interpreters. Select an interpreter from either list to start an instance.
 
@@ -145,9 +125,6 @@ To stop extensions from reading console history, set [`console.historyApiEnabled
 
 ## Notebook sessions
 
-Notebook sessions run the code from a Jupyter Notebook’s cells and are tied to the notebook file. To manage a notebook session, use the Kernel Selector and the restart icon in the notebook editor’s action bar. Closing the notebook shuts down its session.
+Notebook sessions run the code from a Jupyter Notebook’s cells and are tied to the notebook file. To manage a notebook session, use the Kernel Selector and the restart icon in the notebook editor’s action bar. Closing the notebook shuts down its session. For more on working with notebooks, see the [Positron Notebook Editor](positron-notebook-editor.llms.md).
 
-For more on working with notebooks, see:
-
-- [Positron Notebook Editor](positron-notebook-editor.llms.md)
-- [Jupyter Notebooks](jupyter-notebooks.llms.md)
+A Quarto document with [inline output](quarto-inline-output.llms.md) also uses a notebook session. Each Quarto document gets its own session, which runs the code from the document’s cells.

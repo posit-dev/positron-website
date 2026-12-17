@@ -18,7 +18,7 @@ Interface of the Positron IDE showing Activity Bar, Primary Side Bar, Editor, Pa
 - The **Panel** is below the editor by default and contains the fully interactive, integrated Console as well as the [Terminal](https://code.visualstudio.com/docs/terminal/basics) You can also access logs from [Output](troubleshooting.llms.md#output-panel) channels in the Panel.
 - The **Secondary Side Bar** is on the right by default. You can switch between the **Session** pane (where you can explore the [variables](variables-pane.llms.md) you have defined and the [plots](plots-pane.llms.md) you have created), the [**Connections**](connections-pane.llms.md) pane, the [**Help**](help-pane.llms.md) pane, the **History** pane, and the **Viewer** pane.
 
-The **Title Bar** at the very top of the window shows the active file and project, along with window controls. Below it, the **Top Bar** provides global project tools such as file search, the project switcher, and the [interpreter selector](managing-interpreters.llms.md#active-interpreter-session) with the ability to start, stop, and switch interpreters. The **Status Bar** at the bottom of the window displays details such as your git branch, language mode, [Quarto version](quarto.llms.md), and cursor position.
+The **Title Bar** at the very top of the window shows the active file and project, along with window controls. Below it, the **Top Bar** provides global project tools such as file search, the project switcher, and the [interpreter selector](interpreter-sessions.llms.md) with the ability to start, stop, and switch interpreters. The **Status Bar** at the bottom of the window displays details such as your git branch, language mode, [Quarto version](quarto.llms.md), and cursor position.
 
 ## Layout customization
 

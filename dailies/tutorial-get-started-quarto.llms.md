@@ -45,7 +45,7 @@ R Project template
 
 Create R Project dialog
 
-On the next screen, select a version of R to use from those available on your computer. Then click **Create**. Positron scaffolds the folder for you and launches an R console session automatically.
+On the next screen, select a version of R to use from those available on your computer. Then click **Create**. Positron scaffolds the folder for you and launches an R [console session](interpreter-sessions.llms.md) automatically.
 
 [![Create R Environment dialog.](images/create-r-environment.png)](images/create-r-environment.png "Create R Environment dialog")
 

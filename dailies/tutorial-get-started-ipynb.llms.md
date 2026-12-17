@@ -106,7 +106,7 @@ You can also open an existing Jupyter Notebook by selecting it in the File Explo
 
 Above the notebook, Positron adds a toolbar with buttons to run your code, add new cells, select a different kernel, and more. You can use these buttons to interact with your notebook.
 
-When you first open your notebook, it uses your active environment as its kernel. The Positron toolbar also updates to show your Jupyter Notebook as the active session. This means that the rest of the IDE reflects the state of your notebook. For example, the Variables pane shows the variables in your notebook’s kernel.
+When you first open your notebook, it uses your active environment as its kernel. The Positron toolbar also updates to show your Jupyter Notebook as the [active session](interpreter-sessions.llms.md). This means that the rest of the IDE reflects the state of your notebook. For example, the Variables pane shows the variables in your notebook’s kernel.
 
 ## Explore some data
 

@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./interpreter-startup.html" rel="next">
-<link href="./dev-containers.html" rel="prev">
+<link href="./interpreter-sessions.html" rel="prev">
 <link href="./images/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -86,17 +86,17 @@ ul.task-list li input[type="checkbox"] {
 
 <meta property="og:title" content="Managing Interpreters – Positron">
 <meta property="og:description" content="Manage multiple interpreter sessions in Positron. Switch between environments, configure startup options, and run multiple sessions simultaneously.">
-<meta property="og:image" content="https://positron.posit.co/dailies/images/active-interpreter-session.png">
+<meta property="og:image" content="https://positron.posit.co/dailies/images/console-pane-interpreter-session-status.png">
 <meta property="og:site_name" content="Positron">
-<meta property="og:image:alt" content="Positron IDE with a red square around the interpreter picker. R 4.5.2 is the active console session and is highlighted in the Console pane.">
-<meta property="og:image:height" content="1520">
-<meta property="og:image:width" content="1920">
+<meta property="og:image:alt" content="Three status indicators: green circle for idle, blue spinner for busy, and red circle for shutdown.">
+<meta property="og:image:height" content="132">
+<meta property="og:image:width" content="46">
 <meta name="twitter:title" content="Managing Interpreters – Positron">
 <meta name="twitter:description" content="Manage multiple interpreter sessions in Positron. Switch between environments, configure startup options, and run multiple sessions simultaneously.">
-<meta name="twitter:image" content="https://positron.posit.co/dailies/images/active-interpreter-session.png">
-<meta name="twitter:image:alt" content="Positron IDE with a red square around the interpreter picker. R 4.5.2 is the active console session and is highlighted in the Console pane.">
-<meta name="twitter:image-height" content="1520">
-<meta name="twitter:image-width" content="1920">
+<meta name="twitter:image" content="https://positron.posit.co/dailies/images/console-pane-interpreter-session-status.png">
+<meta name="twitter:image:alt" content="Three status indicators: green circle for idle, blue spinner for busy, and red circle for shutdown.">
+<meta name="twitter:image-height" content="132">
+<meta name="twitter:image-width" content="46">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -200,7 +200,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./managing-interpreters.html">Interpreters</a></li><li class="breadcrumb-item"><a href="./managing-interpreters.html">Managing Interpreters</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./interpreter-sessions.html">Interpreters</a></li><li class="breadcrumb-item"><a href="./managing-interpreters.html">Managing Interpreters</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -729,13 +729,19 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="true">
+            <a href="./interpreter-sessions.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Interpreters</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-17" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./interpreter-sessions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Interpreter Sessions</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./managing-interpreters.html" class="sidebar-item-text sidebar-link active">
@@ -890,8 +896,6 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#interpreter-sessions" id="toc-interpreter-sessions" class="nav-link active" data-scroll-target="#interpreter-sessions">Interpreter sessions</a>
   <ul class="collapse">
-  <li><a href="#active-interpreter-session" id="toc-active-interpreter-session" class="nav-link" data-scroll-target="#active-interpreter-session">Active interpreter session</a></li>
-  <li><a href="#language-specific-features" id="toc-language-specific-features" class="nav-link" data-scroll-target="#language-specific-features">Language-specific features</a></li>
   <li><a href="#interpreter-session-status" id="toc-interpreter-session-status" class="nav-link" data-scroll-target="#interpreter-session-status">Interpreter session status</a></li>
   <li><a href="#view-running-interpreter-sessions" id="toc-view-running-interpreter-sessions" class="nav-link" data-scroll-target="#view-running-interpreter-sessions">View running interpreter sessions</a></li>
   <li><a href="#change-the-active-interpreter-session" id="toc-change-the-active-interpreter-session" class="nav-link" data-scroll-target="#change-the-active-interpreter-session">Change the active interpreter session</a></li>
@@ -914,7 +918,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./managing-interpreters.html">Interpreters</a></li><li class="breadcrumb-item"><a href="./managing-interpreters.html">Managing Interpreters</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./interpreter-sessions.html">Interpreters</a></li><li class="breadcrumb-item"><a href="./managing-interpreters.html">Managing Interpreters</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Managing Interpreters</h1>
 </div>
@@ -942,35 +946,17 @@ ul.task-list li input[type="checkbox"] {
 <p>Positron comes with full support for Python and R interpreters out of the box. You can extend Positron to support other types of interpreters by installing extensions that provide such functionality, such as the extensions for <a href="https://github.com/TidierOrg/positron-julia">Julia</a> or <a href="https://ggsql.org/">ggsql</a>. Read more about <a href="./extensions.html">extensions in Positron</a>.</p>
 <p>Positron has two types of interpreter sessions:</p>
 <ul>
-<li><strong>Console sessions</strong> drive the <strong>Console</strong> pane. Create and manage them from the Interpreter picker or the <strong>Console</strong> pane.</li>
-<li><strong>Notebook sessions</strong> are tied to a specific notebook. Create and manage them from the notebook editor’s Kernel Selector.</li>
+<li><strong>Console sessions</strong> drive the <strong>Console</strong> pane. Create and manage them from the <strong>Interpreter picker</strong> or the <strong>Console</strong> pane.</li>
+<li><strong>Notebook sessions</strong> are tied to a specific notebook, or to a Quarto document with <a href="./quarto-inline-output.html">inline output</a>. For a notebook, create and manage them from the notebook editor’s Kernel Selector.</li>
 </ul>
-<p>The Interpreter picker lists every running interpreter session so you can manage them all from one place.</p>
-<p>At any given time, one interpreter session is designated as the <em>active</em> interpreter session. This is the language environment currently in use for interactive and language-specific features within the IDE.</p>
+<p>The <strong>Interpreter picker</strong> lists every running interpreter session so you can manage them all from one place.</p>
+<p>For an overview of what a session is and which parts of Positron use the active session, see <a href="./interpreter-sessions.html">Interpreter Sessions</a>.</p>
 <section id="interpreter-sessions" class="level2">
 <h2 class="anchored" data-anchor-id="interpreter-sessions">Interpreter sessions</h2>
 <p>This section covers behaviors that apply to all interpreter sessions, regardless of type. For workflows specific to a session type, see <a href="#console-sessions">Console sessions</a> or <a href="#notebook-sessions">Notebook sessions</a>.</p>
-<section id="active-interpreter-session" class="level3">
-<h3 class="anchored" data-anchor-id="active-interpreter-session">Active interpreter session</h3>
-<p>The active interpreter session is the language environment currently in use. It provides the execution context for various panes within the IDE such as the <strong>Console</strong>, <strong>Variables</strong>, <strong>Plots</strong>, and <strong>Editor</strong> panes. Language-specific features such as code execution, completion, and diagnostics are all scoped to the active interpreter session.</p>
-<p>The active interpreter session can always be identified in the Interpreter picker located in the top right. The Interpreter picker also shows the current status of the session.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="images/active-interpreter-session.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Active interpreter session"><img src="images/active-interpreter-session.png" class="img-fluid figure-img" alt="Positron IDE with a red square around the interpreter picker. R 4.5.2 is the active console session and is highlighted in the Console pane." width="700"></a></p>
-<figcaption>Active interpreter session</figcaption>
-</figure>
-</div>
-<p>When working with multiple sessions for the same language, check which interpreter session is active before executing code. The active session name is always visible in the Interpreter picker.</p>
-</section>
-<section id="language-specific-features" class="level3">
-<h3 class="anchored" data-anchor-id="language-specific-features">Language-specific features</h3>
-<p>The active interpreter session drives several language-specific features:</p>
-<p><strong>Code completion</strong>: The active interpreter session provides the context for code completions in the Editor pane. To get accurate completions, ensure the appropriate interpreter session for the language of your document is active.</p>
-<p><strong>Diagnostics</strong>: Error checking and code analysis use the active session environment. Diagnostics include syntax errors, import issues, and variable references. The active interpreter session determines which packages and variables are available for diagnostic checks.</p>
-</section>
 <section id="interpreter-session-status" class="level3">
 <h3 class="anchored" data-anchor-id="interpreter-session-status">Interpreter session status</h3>
-<p>Every interpreter session has an execution status. The <strong>Console</strong> pane list displays a status indicator next to each console session, and the Interpreter picker displays a status indicator next to the active session’s name regardless of its type.</p>
+<p>Every interpreter session has an execution status. The <strong>Console</strong> pane list displays a status indicator next to each console session, and the <strong>Interpreter picker</strong> displays a status indicator next to the active session’s name regardless of its type.</p>
 <p>An interpreter session can be in one of the following states:</p>
 <ul>
 <li><strong>Idle (green)</strong>: The interpreter session is available to run code</li>
@@ -979,18 +965,18 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/console-pane-interpreter-session-status.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Console session status icons from Console pane"><img src="images/console-pane-interpreter-session-status.png" class="img-fluid figure-img" alt="Three status indicators: green circle for idle, blue spinner for busy, and red circle for shutdown."></a></p>
+<p><a href="images/console-pane-interpreter-session-status.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Console session status icons from Console pane"><img src="images/console-pane-interpreter-session-status.png" class="img-fluid figure-img" alt="Three status indicators: green circle for idle, blue spinner for busy, and red circle for shutdown."></a></p>
 <figcaption>Console session status icons from <strong>Console</strong> pane</figcaption>
 </figure>
 </div>
 </section>
 <section id="view-running-interpreter-sessions" class="level3">
 <h3 class="anchored" data-anchor-id="view-running-interpreter-sessions">View running interpreter sessions</h3>
-<p>You can view running console sessions from the <strong>Console</strong> pane. Alternatively, you can select the Interpreter picker to view all running interpreter sessions, grouped into a <strong>Console Sessions</strong> list and a <strong>Notebook Sessions</strong> list.</p>
+<p>You can view running console sessions from the <strong>Console</strong> pane. Alternatively, you can click the <strong>Interpreter picker</strong> to view all running interpreter sessions, grouped into a <strong>Console Sessions</strong> list and a <strong>Notebook Sessions</strong> list.</p>
 </section>
 <section id="change-the-active-interpreter-session" class="level3">
 <h3 class="anchored" data-anchor-id="change-the-active-interpreter-session">Change the active interpreter session</h3>
-<p>Select a console session from the list in the <strong>Console</strong> pane to make it the active interpreter. Alternatively, you can select the Interpreter picker and then select a session from the list:</p>
+<p>Select a console session from the list in the <strong>Console</strong> pane to make it the active interpreter. Alternatively, you can click the <strong>Interpreter picker</strong> and then select a session from the list:</p>
 <ul>
 <li>Selecting a session from the <strong>Console Sessions</strong> group focuses the <strong>Console</strong> pane and makes that console session active.</li>
 <li>Selecting a session from the <strong>Notebook Sessions</strong> group focuses the editor tab for the associated notebook and makes that notebook session active.</li>
@@ -1003,7 +989,7 @@ ul.task-list li input[type="checkbox"] {
 <p>A console session drives the <strong>Console</strong> pane and runs code that you execute from documents in the Editor pane.</p>
 <section id="create-a-console-session" class="level3">
 <h3 class="anchored" data-anchor-id="create-a-console-session">Create a console session</h3>
-<p>Select the Interpreter picker and choose <strong>New Console Session…</strong> to see a list of all the registered interpreters. You can also bring up the list by running the <em>Interpreter: Start New Console Session</em> command from the Command Palette. Select an interpreter from the list to start a console session for it.</p>
+<p>Click the <strong>Interpreter picker</strong> and choose <strong>New Console Session</strong> to see a list of all the registered interpreters. You can also bring up the list by running the <em>Interpreter: Start New Console Session</em> command from the Command Palette. Select an interpreter from the list to start a console session for it.</p>
 <p>Alternatively, you can select the <i class="fa-solid fa-chevron-down" aria-label="chevron-down"></i> icon next to the <i class="fa-solid fa-plus" aria-label="plus"></i> icon in the <strong>Console</strong> pane. The dropdown lists the most recently used interpreters. The <strong>Start Another…</strong> option will display a list of all the registered interpreters. Select an interpreter from either list to start an instance.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1088,12 +1074,8 @@ Note
 </section>
 <section id="notebook-sessions" class="level2">
 <h2 class="anchored" data-anchor-id="notebook-sessions">Notebook sessions</h2>
-<p>Notebook sessions run the code from a Jupyter Notebook’s cells and are tied to the notebook file. To manage a notebook session, use the Kernel Selector and the restart icon in the notebook editor’s action bar. Closing the notebook shuts down its session.</p>
-<p>For more on working with notebooks, see:</p>
-<ul>
-<li><a href="./positron-notebook-editor.html">Positron Notebook Editor</a></li>
-<li><a href="./jupyter-notebooks.html">Jupyter Notebooks</a></li>
-</ul>
+<p>Notebook sessions run the code from a Jupyter Notebook’s cells and are tied to the notebook file. To manage a notebook session, use the Kernel Selector and the restart icon in the notebook editor’s action bar. Closing the notebook shuts down its session. For more on working with notebooks, see the <a href="./positron-notebook-editor.html">Positron Notebook Editor</a>.</p>
+<p>A Quarto document with <a href="./quarto-inline-output.html">inline output</a> also uses a notebook session. Each Quarto document gets its own session, which runs the code from the document’s cells.</p>
 
 
 </section>
@@ -1501,8 +1483,8 @@ Note
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./dev-containers.html" class="pagination-link" aria-label="Dev Containers">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Dev Containers</span>
+      <a href="./interpreter-sessions.html" class="pagination-link" aria-label="Interpreters">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Interpreters</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
