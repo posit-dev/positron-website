@@ -41,7 +41,7 @@ Follow these steps:
 
 ![Create R Project dialog](images/create-r-project.png){.drop-shadow width=450 fig-alt="Create R Project dialog."}
 
-On the next screen, select a version of R to use from those available on your computer. Then click **Create**. Positron scaffolds the folder for you and launches an R console session automatically.
+On the next screen, select a version of R to use from those available on your computer. Then click **Create**. Positron scaffolds the folder for you and launches an R [console session](interpreter-sessions.qmd) automatically.
 
 ![Create R Environment dialog](images/create-r-environment.png){.drop-shadow width=450 fig-alt="Create R Environment dialog."}
 

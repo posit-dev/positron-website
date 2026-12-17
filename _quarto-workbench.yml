@@ -194,7 +194,9 @@ website:
             - develop-data-apps.qmd
             - publish-to-connect.qmd
         - section: "Interpreters"
+          href: interpreter-sessions.qmd
           contents:
+            - interpreter-sessions.qmd
             - managing-interpreters.qmd
             - interpreter-startup.qmd
             - interpreter-definitions.qmd

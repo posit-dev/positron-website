@@ -197,7 +197,9 @@ website:
             - remote-ssh.qmd
             - dev-containers.qmd
         - section: "Interpreters"
+          href: interpreter-sessions.qmd
           contents:
+            - interpreter-sessions.qmd
             - managing-interpreters.qmd
             - interpreter-startup.qmd
             - interpreter-definitions.qmd
