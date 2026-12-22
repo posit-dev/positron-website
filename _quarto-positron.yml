@@ -222,9 +222,12 @@ website:
             - migrate-rstudio-snippets.qmd
             - migrate-rstudio-rproj.qmd
             - migrate-rstudio-compare.qmd
-        - section: "Extending Positron"  
+        - section: "Extending Positron"
+          href: extension-development.qmd
           contents:
           - extension-development.qmd
+          - extension-development-examples.qmd
+          - extension-development-testing.qmd
     - title: "Release Notes"
       style: "docked"
       contents:
