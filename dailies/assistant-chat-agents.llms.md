@@ -25,7 +25,12 @@ You can also create [custom chat agents](#custom-chat-agents) to suit your speci
 
 View detailed descriptions and example prompts
 
-[TABLE]
+| Agent | Description | Example Prompts |
+|----|----|----|
+| **Ask** | Provides answers to questions, helps with debugging, and generates code suggestions. The Ask agent offers code you can apply in your Editor or run in the Console, but it will not edit or run code automatically. | “How do I plot a histogram in Python?” or “Why am I getting a syntax error in my R script?” or “Can you explain what this function does?” |
+| **Edit** | Suggests code changes based on your prompts that you can apply to your files. The Edit agent helps you modify existing code but requires your approval for each change. | “Refactor this function to improve readability.” or “Convert this R code to Python.” or “Add error handling to this script.” |
+| **Agent** | Determines the steps needed for your request and autonomously carries out the work. The Agent can execute code in the Console, create and modify files, and identify next steps based on previous results. | “Create a new Python file and set up a basic data analysis workflow.” or “Install the required packages and run the code in the Console.” or “Generate a summary report from my current dataset.” |
+| **Plan** | Creates a step-by-step plan to accomplish your request. The Plan agent retrieves relevant context and develops a detailed plan, which it presents for your review before proceeding with execution. | “Outline the steps needed to analyze a dataset and generate visualizations.” or “Plan how to test and debug this R script.” or “Create a plan to display my data in an interactive Shiny app.” |
 
 ## Custom chat agents
 

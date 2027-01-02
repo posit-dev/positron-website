@@ -22,7 +22,16 @@ Action Bar Regions
 
 Action Bars are made up of Action Bar Elements.
 
-[TABLE]
+| Element | Description |
+|----|----|
+| ![Action Bar Button](images/action-bar-button.png) ![Action Bar Button With Text](images/action-bar-button-with-text.png) | **Button**: Executes an action. |
+| ![Action Bar Menu Button](images/action-bar-menu-button.png) | **Menu button**: Displays a drop-down menu of actions. |
+| ![Action Bar Split Menu Button Right](images/action-bar-split-menu-button-right.png) ![Action Bar Split Menu Button Left](images/action-bar-split-menu-button-left.png) | **Split menu button**: Displays a drop-down menu of actions with a default action button on the left. |
+| ![Action Bar Toggle](images/action-bar-toggle.png) | **Toggle**: Toggles between options. |
+| ![Action Bar Checkbox](images/action-bar-checkbox.png) | **Checkbox**: Enables or disables an option. |
+| ![Action Bar Information](images/action-bar-information.png) | **Information**: Displays contextual information. |
+| ![Action Bar Separator](images/action-bar-separator.png) | **Separator**: Separates elements. |
+| ![Action Bar Overflow Button](images/action-bar-overflow-button.png) | **Overflow Button**: Displays a drop-down menu of overflow actions. |
 
 ### Tooltips
 
