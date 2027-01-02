@@ -1882,11 +1882,35 @@
     ]
   },
   {
+    "objectID": "extension-development-testing.html",
+    "href": "extension-development-testing.html",
+    "title": "Testing Extensions",
+    "section": "",
+    "text": "These resources can help you test an extension that you develop for Positron:",
+    "crumbs": [
+      "Guides",
+      "Extending Positron",
+      "Testing Extensions"
+    ]
+  },
+  {
+    "objectID": "extension-development-testing.html#testing-against-the-positron-api-in-ci",
+    "href": "extension-development-testing.html#testing-against-the-positron-api-in-ci",
+    "title": "Testing Extensions",
+    "section": "Testing against the Positron API in CI",
+    "text": "Testing against the Positron API in CI\nYou can run extension-host integration tests against the live positron.* API in continuous integration (CI) without building Positron from source. The @posit-dev/positron-test-electron package downloads a real Positron build (daily or stable) and runs your test suite against it, the same way @vscode/test-electron works for VS Code.\nStart with the sample GitHub Actions workflow in the Positron extension template. It runs your Positron API tests on every push and pull request. The workflow checks out your extension, sets up Node.js, installs dependencies with npm ci, and uses the posit-dev/setup-positron action to run your tests against a Positron build. Copy this workflow into your extension to get CI coverage with minimal setup.\nThe test script in the template builds on @posit-dev/positron-test-electron, which you can also call directly for more control. Install it as a development dependency:\nnpm install --save-dev @posit-dev/positron-test-electron\nRun your test suite programmatically:\nimport * as path from 'path';\nimport { runTests } from '@posit-dev/positron-test-electron';\n\nasync function main() {\n    const code = await runTests({\n        channel: 'daily',\n        extensionDevelopmentPath: path.resolve(__dirname, '../../'),\n        extensionTestsPath: path.resolve(__dirname, './suite/index.js'),\n    });\n    process.exit(code);\n}\n\nmain();\nOr run it from the command line:\nnpx positron-test-electron \\\n    --channel daily \\\n    --extension-development-path . \\\n    --extension-tests-path ./out/test/index.js\nSet channel to daily to test against upcoming changes, or stable to test against released builds. You can also pin a specific version, such as 2026.08.0-365. The package supports macOS, Windows, and Linux.",
+    "crumbs": [
+      "Guides",
+      "Extending Positron",
+      "Testing Extensions"
+    ]
+  },
+  {
     "objectID": "extending-connections.html",
     "href": "extending-connections.html",
     "title": "Extending the Connections Pane",
     "section": "",
-    "text": "Note\n\n\n\nThis page describes extending the classic Connections pane. The Data Connections experience is the default in Positron, and this pane is hidden unless you set dataConnections.enabled to false and reload Positron.\nThe Connections pane can be extended by:",
+    "text": "Note\n\n\n\nThis page describes extending the classic Connections pane. The Data Connections experience is the default in Positron, and this pane is hidden unless you set dataConnections.enabled to false and reload Positron.\nTo support a new data source, do not build on this pane. Instead, add a data connection driver.\nThe Connections pane can be extended by:",
     "crumbs": [
       "Guides",
       "Database Connections",
@@ -3336,6 +3360,78 @@
     ]
   },
   {
+    "objectID": "extension-development-examples.html",
+    "href": "extension-development-examples.html",
+    "title": "Extension Examples",
+    "section": "",
+    "text": "These examples show how to use Positron features in an extension. To set up an extension first, see Extension Development.\nThe examples use the vscode module and the tryAcquirePositronApi() function. Import both at the top of your extension script:",
+    "crumbs": [
+      "Guides",
+      "Extending Positron",
+      "Extension Examples"
+    ]
+  },
+  {
+    "objectID": "extension-development-examples.html#display-a-web-page",
+    "href": "extension-development-examples.html#display-a-web-page",
+    "title": "Extension Examples",
+    "section": "Display a web page",
+    "text": "Display a web page\nconst disposable = vscode.commands.registerCommand('myExtension.showWebPage', () =&gt; {\n    const positron = tryAcquirePositronApi();\n    if (positron) {\n        const url = vscode.Uri.parse('https://example.com');\n        positron.window.previewUrl(url);\n    }\n});\nAdd this command to your package.json:\n{\n    \"command\": \"myExtension.showWebPage\",\n    \"title\": \"Show Web Page\"\n}",
+    "crumbs": [
+      "Guides",
+      "Extending Positron",
+      "Extension Examples"
+    ]
+  },
+  {
+    "objectID": "extension-development-examples.html#run-code-in-the-console",
+    "href": "extension-development-examples.html#run-code-in-the-console",
+    "title": "Extension Examples",
+    "section": "Run code in the Console",
+    "text": "Run code in the Console\nExecute code in the active Python or R session:\nconst disposable = vscode.commands.registerCommand('myExtension.runCode', () =&gt; {\n    const positron = tryAcquirePositronApi();\n    if (positron) {\n        // Run Python code\n        positron.runtime.executeCode('python', 'print(\"Hello from extension!\")', true);\n        \n        // Or run R code\n        // positron.runtime.executeCode('r', 'print(\"Hello from R\")', true);\n    }\n});\nThe third parameter (true) means the code appears in the console history.\n\n\n\n\n\n\nImportant\n\n\n\nThe executeCode API should be used with caution because R and Python both have the ability to run arbitrary code with the user’s full permissions.\nAvoid building code strings from untrusted inputs, including those under indirect control (e.g., filenames). If you must incorporate untrusted strings into the code string, ensure that they are escaped properly.",
+    "crumbs": [
+      "Guides",
+      "Extending Positron",
+      "Extension Examples"
+    ]
+  },
+  {
+    "objectID": "extension-development-examples.html#stream-output-with-observers",
+    "href": "extension-development-examples.html#stream-output-with-observers",
+    "title": "Extension Examples",
+    "section": "Stream output with observers",
+    "text": "Stream output with observers\nCapture and process output from long-running computations as they execute:\nexport async function runLongTask(code: string) {\n  const positron = tryAcquirePositronApi();\n  if (!positron) return;\n\n  // Create an observer to handle output events\n  const observer = {\n    onStarted: () =&gt; vscode.window.showInformationMessage(\"Analysis started\"),\n    onOutput: (message) =&gt; {\n      // Process output chunks as they arrive\n      console.log(\"Output:\", message.text || message);\n    },\n    onError: (error) =&gt; {\n      console.error(\"Runtime error:\", error);\n      vscode.window.showErrorMessage(`Error: ${error.message}`);\n    },\n    onFinished: () =&gt; vscode.window.showInformationMessage(\"Analysis complete\"),\n  };\n\n  // Execute code with streaming output\n  await positron.runtime.executeCode(\n    \"python\",\n    code,\n    true,    // show in console\n    false,   // not an evaluation\n    undefined,\n    undefined,\n    observer\n  );\n}\nUse observers to process output progressively without blocking the UI. This approach works especially well for monitoring long-running analyses or streaming results.",
+    "crumbs": [
+      "Guides",
+      "Extending Positron",
+      "Extension Examples"
+    ]
+  },
+  {
+    "objectID": "extension-development-examples.html#add-links-to-console-output",
+    "href": "extension-development-examples.html#add-links-to-console-output",
+    "title": "Extension Examples",
+    "section": "Add links to Console output",
+    "text": "Add links to Console output\nA Console link provider makes parts of the Console output into clickable links. It works like a terminal link provider in VS Code. Use it when your extension knows what some text in the output refers to, such as a file, a function definition, or a step in a pipeline.\nThis example does not run inside a command. Instead, register the provider when your extension activates. Add onStartupFinished to activationEvents in your package.json, so that Positron activates your extension without a command:\n\"activationEvents\": [\"onStartupFinished\"]\nThen register the provider in your activate() function:\nexport function activate(context: vscode.ExtensionContext) {\n    const positron = tryAcquirePositronApi();\n    if (!positron) {\n        return;\n    }\n\n    // Matches text such as `R/analysis.R:12`. For simplicity, this example assumes that\n    // paths are relative to the workspace folder.\n    const fileLocation = /([\\w./-]+\\.R):(\\d+)/g;\n\n    const disposable = positron.window.registerConsoleLinkProvider('r', {\n        provideConsoleLinks(consoleLine, token) {\n            const folder = vscode.workspace.workspaceFolders?.[0];\n            if (!folder) {\n                return [];\n            }\n            return [...consoleLine.line.matchAll(fileLocation)].map(match =&gt; ({\n                startIndex: match.index,\n                length: match[0].length,\n                target: vscode.Uri.joinPath(folder.uri, match[1]),\n                line: Number(match[2]),\n                tooltip: `Open ${match[1]}`,\n            }));\n        }\n    });\n    context.subscriptions.push(disposable);\n}\nPositron asks your provider about a line of output when the user moves the mouse pointer over it. The consoleLine argument has the text of the line (line), without color or formatting codes. It also has the sessionId and languageId of the session that wrote the line. The provider returns the links in that line:\n\nstartIndex and length give the range of the link in line. Both count UTF-16 code units, like JavaScript string indexes.\ntarget is the Uniform Resource Identifier (URI) to open when the user clicks the link. Note that Positron does not run command: URIs.\nline and column are optional, 1-based positions to reveal in target. Positron ignores column if you do not also set line. Use them only for targets that open in an editor, because line replaces any fragment (#...) that target has.\ntooltip is optional text to show when the user points to or focuses the link.\n\nA link keeps the color of its text, like a link in the terminal. It shows an underline when the user points to it or focuses it.\n\n\nMore details about how Positron uses your provider\n\n\nThe first argument to registerConsoleLinkProvider() is a language ID, such as r or python. Register a provider once for each language that it supports.\nPositron asks about lines of standard output, standard error, and output messages. It does not ask about error messages, tracebacks, empty lines, or lines longer than 4096 UTF-16 code units.\nPositron asks about each line once. It asks again the next time the user points to the line if the text of the line changes, such as a progress bar that rewrites its line. It also asks again after an extension registers or removes a provider.\nPositron cancels a request when the output leaves the Console, or when an extension registers or removes a provider. Check token.isCancellationRequested in long-running work.\nPositron shortens a link that runs past the end of the line, and drops a link that starts outside it. When links overlap, Positron keeps the one that starts first. A link never replaces a hyperlink that the output already has. Positron also drops a link that overlaps a web address (http or https) in the line, because Positron already makes those clickable.",
+    "crumbs": [
+      "Guides",
+      "Extending Positron",
+      "Extension Examples"
+    ]
+  },
+  {
+    "objectID": "extension-development-examples.html#add-a-data-connection-driver",
+    "href": "extension-development-examples.html#add-a-data-connection-driver",
+    "title": "Extension Examples",
+    "section": "Add a data connection driver",
+    "text": "Add a data connection driver\nA data connection driver adds a data source to Data Connections. This example registers a mock driver that has two tables and does not need a real database.\nAdd this activation event to your package.json, so that Positron activates your extension when it needs the list of drivers:\n\"activationEvents\": [\"onView:workbench.panel.positronDataConnections\"]\nThen register the driver in your activate() function:\nexport function activate(context: vscode.ExtensionContext) {\n    const positron = tryAcquirePositronApi();\n    if (!positron) {\n        return;\n    }\n\n    // The tables and columns in the mock database.\n    const tables = {\n        users: ['id', 'name'],\n        orders: ['id', 'user_id', 'total'],\n    };\n\n    const disposable = positron.dataConnections.registerDriver({\n        id: 'my-extension-mockdb',\n        name: 'Mock Database',\n        description: 'Connect to a mock database',\n        iconSvg: '&lt;svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\"&gt;&lt;circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"steelblue\"/&gt;&lt;/svg&gt;',\n        supportedLanguageIds: [],\n        mechanisms: [{\n            id: 'name',\n            label: 'Database Name',\n            description: 'Connect with a database name',\n            parameters: [{\n                id: 'database',\n                label: 'Database Name',\n                type: positron.DataConnectionParameterType.String,\n                required: true,\n            }],\n        }],\n        connect: async (mechanismId, parameters) =&gt; {\n            // Use `parameters.database` to open a real connection here.\n            let connected = true;\n            return {\n                isReadOnly: async () =&gt; true,\n                isConnected: async () =&gt; connected,\n                disconnect: async () =&gt; { connected = false; },\n                getChildren: async () =&gt; Object.entries(tables).map(([table, columns]) =&gt; ({\n                    name: table,\n                    kind: positron.DataConnectionNodeKind.Table,\n                    getChildren: async () =&gt; columns.map(column =&gt; ({\n                        name: column,\n                        kind: positron.DataConnectionNodeKind.Field,\n                    })),\n                })),\n            };\n        },\n    });\n    context.subscriptions.push(disposable);\n}\nTo try the driver, open the Data Connections view and select Add Connection. After you save the connection, expand it to see the tables.\n\nmechanisms lists the ways to connect, such as a password or a connection string. Positron makes a form from the parameters of each one. For passwords and tokens, use a parameter with secret: true, so that Positron keeps the value in secret storage.\nconnect() receives the values from the form and returns the connection. If the connection fails, throw an error.\ngetChildren() returns the items to show in the tree. Positron calls it when the user expands a connection or an item.\n\nA driver can also open a table in the Data Explorer with preview(), or generate Python and R code with generateConnectionCode(). For a complete driver, see the SQLite driver in the Positron repository.",
+    "crumbs": [
+      "Guides",
+      "Extending Positron",
+      "Extension Examples"
+    ]
+  },
+  {
     "objectID": "extension-development.html",
     "href": "extension-development.html",
     "title": "Extension Development",
@@ -3343,8 +3439,7 @@
     "text": "Positron is compatible with VS Code extensions so you can create extensions as you would for VS Code. You can use Positron to develop your extension and run it in a new Extension Development Host window.",
     "crumbs": [
       "Guides",
-      "Extending Positron",
-      "Extension Development"
+      "Extending Positron"
     ]
   },
   {
@@ -3355,8 +3450,7 @@
     "text": "Prerequisites\nTo follow these docs and run the examples, you’ll need:\n\nBasic familiarity with TypeScript/JavaScript and npm\nAn up-to-date version of Positron installed\nNode.js (version 18 or greater)\n\nThese docs use the @posit-dev/positron npm package for type safety and IntelliSense.\nThe easiest way to follow along is to download the Positron extension template and add the examples to it as needed.\nFor more comprehensive setup instructions see the VS Code documentation on developing an extension.",
     "crumbs": [
       "Guides",
-      "Extending Positron",
-      "Extension Development"
+      "Extending Positron"
     ]
   },
   {
@@ -3364,11 +3458,10 @@
     "href": "extension-development.html#what-can-you-build",
     "title": "Extension Development",
     "section": "What can you build?",
-    "text": "What can you build?\nThe Positron API provides access to Positron-specific features like running code in active Python or R sessions, utilizing Positron’s preview pane, or contributing new database connections.\nThe following are the different sections of the API and how they’re used.\n\n\n\n\n\n\n\nNamespace\nTypical use case\n\n\n\n\npositron.window\nPreview URLs and HTML, monitor console layout\n\n\npositron.runtime\nExecute Python or R code in the active console, enumerate sessions, inspect variables\n\n\npositron.connections\nAdd database / service drivers with custom credential UI\n\n\npositron.languages\nProvide statement range & help topic providers for new languages\n\n\npositron.methods\nCall low-level RPCs or show purpose-built dialogs\n\n\npositron.environment\nInspect environment variable contributions from all installed extensions",
+    "text": "What can you build?\nThe Positron API provides access to Positron-specific features like running code in active Python or R sessions, utilizing Positron’s preview pane, or contributing new database connections.\nThe following are the different sections of the API and how they’re used.\n\n\n\nNamespace\nTypical use case\n\n\n\n\npositron.window\nPreview URLs and HTML, monitor Console layout, add links to Console output\n\n\npositron.runtime\nExecute Python or R code in the active console, enumerate sessions, inspect variables\n\n\npositron.dataConnections\nAdd drivers for databases and other data sources to Data Connections\n\n\npositron.languages\nProvide statement range & help topic providers for new languages\n\n\npositron.methods\nCall low-level RPCs or show purpose-built dialogs\n\n\npositron.environment\nInspect environment variable contributions from all installed extensions",
     "crumbs": [
       "Guides",
-      "Extending Positron",
-      "Extension Development"
+      "Extending Positron"
     ]
   },
   {
@@ -3379,8 +3472,7 @@
     "text": "Setting up your extension\nThe easiest way to start an extension is to use the Positron extension template.\nAlternatively, you can use VS Code’s extension template system to scaffold out a plain VS Code extension and then add Positron functionality to that by installing the Positron npm package.\nnpm install @posit-dev/positron\n\nKey files\nThere are two files that are critical when setting up your extension.\n\nExtension script (extension.ts)\nimport * as vscode from 'vscode';\nimport { tryAcquirePositronApi } from '@posit-dev/positron';\n\nexport function activate(context: vscode.ExtensionContext) {\n    // Register a command\n    const disposable = vscode.commands.registerCommand('myExtension.helloWorld', () =&gt; {\n        const positron = tryAcquirePositronApi();\n        \n        if (positron) {\n            vscode.window.showInformationMessage('Hello from Positron!');\n            // Use Positron features here\n        } else {\n            vscode.window.showInformationMessage('Hello from VS Code!');\n        }\n    });\n    \n    context.subscriptions.push(disposable);\n}\n\nexport function deactivate() {}\nThe activate() function is run when your extension is activated. It’s where you setup the code behind commands and other extension contributions.\n\n\nExtension manifest (package.json)\n{\n    \"name\": \"my-extension\",\n    \"displayName\": \"My Extension\",\n    \"version\": \"0.0.1\",\n    \"engines\": {\n        \"vscode\": \"^1.74.0\"\n    },\n    \"activationEvents\": [],\n    \"main\": \"./out/extension.js\",\n    \"contributes\": {\n        \"commands\": [\n            {\n                \"command\": \"myExtension.helloWorld\",\n                \"title\": \"Hello World\"\n            }\n        ]\n    },\n    \"dependencies\": {\n        \"@posit-dev/positron\": \"^0.2.5\"\n    }\n}\nYour extension’s package.json file uses custom extension fields to declare what your extension contributes. It’s important to note that you need to add the contribution (in this case the command myExtension.helloWorld) to both the Typescript/Javascript code and the package.json.\nNow users can run your command from the Command Palette via .\n\n\n\nDetecting Positron\nYou have two ways to detect if your extension is running in Positron:\n\nOption 1: Context keys\nUse the isPositron context key in your extension manifest for simple detection:\n\"commands\": [\n    {\n        \"category\": \"My Extension\",\n        \"command\": \"myExtension.myCommand\",\n        \"title\": \"My Extension Command\",\n        \"enablement\": \"isPositron\"\n    }\n]\nThis enables commands, keybindings, and menu items to be visible only in Positron.\n\n\nOption 2: Positron API\nDetect Positron in your code:\nimport { tryAcquirePositronApi } from '@posit-dev/positron';\n\nconst positron = tryAcquirePositronApi();\nif (positron) {\n    // Positron features are available with full type safety\n}\nAlternatively, if you just need to check but don’t need the API you can use inPositron():\nimport { inPositron } from '@posit-dev/positron';\n\nif (inPositron()) {\n    // Behavior specific for Positron\n}",
     "crumbs": [
       "Guides",
-      "Extending Positron",
-      "Extension Development"
+      "Extending Positron"
     ]
   },
   {
@@ -3388,11 +3480,10 @@
     "href": "extension-development.html#examples",
     "title": "Extension Development",
     "section": "Examples",
-    "text": "Examples\nEach example shows how to use a Positron feature inside a command.\n\n\n\n\n\n\nNote\n\n\n\nPrefer to look at examples in a full extension context? Check out the Positron API showcase extension.\n\n\n\nDisplay a web page\nconst disposable = vscode.commands.registerCommand('myExtension.showWebPage', () =&gt; {\n    const positron = tryAcquirePositronApi();\n    if (positron) {\n        const url = vscode.Uri.parse('https://example.com');\n        positron.window.previewUrl(url);\n    }\n});\nAdd this command to your package.json:\n{\n    \"command\": \"myExtension.showWebPage\",\n    \"title\": \"Show Web Page\"\n}\n\n\nRun code in the Console\nExecute code in the active Python or R session:\nconst disposable = vscode.commands.registerCommand('myExtension.runCode', () =&gt; {\n    const positron = tryAcquirePositronApi();\n    if (positron) {\n        // Run Python code\n        positron.runtime.executeCode('python', 'print(\"Hello from extension!\")', true);\n        \n        // Or run R code\n        // positron.runtime.executeCode('r', 'print(\"Hello from R\")', true);\n    }\n});\nThe third parameter (true) means the code appears in the console history.\n\n\n\n\n\n\nImportant\n\n\n\nThe executeCode API should be used with caution because R and Python both have the ability to run arbitrary code with the user’s full permissions.\nAvoid building code strings from untrusted inputs, including those under indirect control (e.g., filenames). If you must incorporate untrusted strings into the code string, ensure that they are escaped properly.\n\n\n\n\nAdd a database connection\nRegister a custom database type with a working mock example:\n// In your activate function\nexport function activate(context: vscode.ExtensionContext) {\n    const positron = tryAcquirePositronApi();\n    if (positron) {\n        const disposable = positron.connections.registerConnectionDriver({\n        driverId: 'mockdb',\n        metadata: {\n            languageId: 'python',\n            name: 'Mock Database',\n            inputs: [\n                {\n                    id: 'database',\n                    label: 'Database Name',\n                    type: 'string',\n                    value: 'test_db'\n                }\n            ]\n        },\n        generateCode: (inputs) =&gt; {\n            // If any of the inputs are an ID, use that as the name\n            const dbName = inputs.find(i =&gt; i.id === 'database')?.value || 'test_db';\n            return mockDatabaseCode(dbName);\n        },\n        connect: async (code) =&gt; {\n            await positron.runtime.executeCode('python', code, true);\n        }\n    });\n        context.subscriptions.push(disposable);\n    }\n}\n\n\nMock database code\n\nIn this example we simulate a database connection with a basic Python class. Swap this logic out for your use case!\n// Mock database code generator. \nconst mockDatabaseCode = (dbName: string) =&gt; `\n# Mock database connection\nclass MockDatabase:\n    def __init__(self, name):\n        self.name = name\n        self.tables = ['users', 'products', 'orders']\n        print(f\"Connected to mock database: {name}\")\n        print(f\"Available tables: {', '.join(self.tables)}\")\n    \n    def query(self, sql):\n        return f\"Mock result for: {sql}\"\n\n# Create connection\nmock_db = MockDatabase(\"${dbName}\")\nprint(\"\\\\nConnection successful! Try: mock_db.query('SELECT * FROM users')\")\n`;\nThe mockDatabaseCode function generates Python code that creates a simple mock database class. This lets you test the connection without installing a real database.\n\n\n\nAdvanced examples\nThese examples demonstrate more advanced integrations with Positron’s data science features:\n\nStream output with observers\nCapture and process output from long-running computations as they execute:\nimport * as vscode from \"vscode\";\n\nexport async function runLongTask(code: string) {\n  const positron = tryAcquirePositronApi();\n  if (!positron) return;\n\n  // Create an observer to handle output events\n  const observer = {\n    onStarted: () =&gt; vscode.window.showInformationMessage(\"Analysis started\"),\n    onOutput: (message) =&gt; {\n      // Process output chunks as they arrive\n      console.log(\"Output:\", message.text || message);\n    },\n    onError: (error) =&gt; {\n      console.error(\"Runtime error:\", error);\n      vscode.window.showErrorMessage(`Error: ${error.message}`);\n    },\n    onFinished: () =&gt; vscode.window.showInformationMessage(\"Analysis complete\"),\n  };\n\n  // Execute code with streaming output\n  await positron.runtime.executeCode(\n    \"python\",\n    code,\n    true,    // show in console\n    false,   // not an evaluation\n    undefined,\n    undefined,\n    observer\n  );\n}\nUse observers to process output progressively without blocking the UI. This approach works especially well for monitoring long-running analyses or streaming results.",
+    "text": "Examples\nSee Extension Examples for code that you can add to your extension:\n\nDisplay a web page\nRun code in the Console\nStream output with observers\nAdd links to Console output\nAdd a data connection driver",
     "crumbs": [
       "Guides",
-      "Extending Positron",
-      "Extension Development"
+      "Extending Positron"
     ]
   },
   {
@@ -3400,11 +3491,10 @@
     "href": "extension-development.html#best-practices",
     "title": "Extension Development",
     "section": "Best practices",
-    "text": "Best practices\n\nPerformance\n\nBatch API calls when possible; use getSessionVariables() instead of multiple individual lookups.\nAll API methods are asynchronous; always use await or handle promises appropriately.\n\n\n\nTesting\n\nThe Positron extension template has simple testing infrastructure setup for you that can be extended to fit your extension’s needs.\nThe Positron showcase extension has a more fleshed out testing implementation.\nRefer to the VS Code testing docs for more information.\n\n\nTesting against the Positron API in CI\nYou can run extension-host integration tests against the live positron.* API in continuous integration (CI) without building Positron from source. The @posit-dev/positron-test-electron package downloads a real Positron build (daily or stable) and runs your test suite against it, the same way @vscode/test-electron works for VS Code.\nStart with the sample GitHub Actions workflow in the Positron extension template. It runs your Positron API tests on every push and pull request. The workflow checks out your extension, sets up Node.js, installs dependencies with npm ci, and uses the posit-dev/setup-positron action to run your tests against a Positron build. Copy this workflow into your extension to get CI coverage with minimal setup.\nThe test script in the template builds on @posit-dev/positron-test-electron, which you can also call directly for more control. Install it as a development dependency:\nnpm install --save-dev @posit-dev/positron-test-electron\nRun your test suite programmatically:\nimport * as path from 'path';\nimport { runTests } from '@posit-dev/positron-test-electron';\n\nasync function main() {\n    const code = await runTests({\n        channel: 'daily',\n        extensionDevelopmentPath: path.resolve(__dirname, '../../'),\n        extensionTestsPath: path.resolve(__dirname, './suite/index.js'),\n    });\n    process.exit(code);\n}\n\nmain();\nOr run it from the command line:\nnpx positron-test-electron \\\n    --channel daily \\\n    --extension-development-path . \\\n    --extension-tests-path ./out/test/index.js\nSet channel to daily to test against upcoming changes, or stable to test against released builds. You can also pin a specific version, such as 2026.08.0-365. The package supports macOS, Windows, and Linux.\n\n\n\nResource management\n\nClean up event listeners in your extension’s deactivate() function.\nAdd disposables to context.subscriptions for automatic cleanup.\n\n\n\nSecurity\n\nSet localResourceRoots when creating webviews.\nUse content security policies for webviews that load external content.\nNever expose sensitive data in webview messages.",
+    "text": "Best practices\n\nPerformance\n\nBatch API calls when possible; use getSessionVariables() instead of multiple individual lookups.\nAll API methods are asynchronous; always use await or handle promises appropriately.\n\n\n\nTesting\n\nSee Testing Extensions to test your extension against the Positron API, both locally and in continuous integration (CI).\n\n\n\nResource management\n\nClean up event listeners in your extension’s deactivate() function.\nAdd disposables to context.subscriptions for automatic cleanup.\n\n\n\nSecurity\n\nSet localResourceRoots when creating webviews.\nUse content security policies for webviews that load external content.\nNever expose sensitive data in webview messages.",
     "crumbs": [
       "Guides",
-      "Extending Positron",
-      "Extension Development"
+      "Extending Positron"
     ]
   },
   {
@@ -3415,8 +3505,7 @@
     "text": "Version compatibility\nYou can ensure your extension only activates in versions of Positron that you explicitly support by declaring a suitable version range in your package.json.\n\nPositron versioning\nPositron follows a calendar versioning scheme, while VS Code uses semantic versioning. Because of this, common range operators such as the caret (^) behave differently on each platform:\n\nVS Code: major.minor.patch\n\nA caret range stays within the current major version; ^1.74.0 expands to &gt;=1.74.0 and &lt;2.0.0.\nStepping up to 2.0.0 can therefore introduce breaking changes.\n\nPositron: YYYY.M.P (year · month · patch)\n\nUnder calendar versioning, the caret simply means “this version or anything newer”; ^2025.6.0 translates to &gt;=2025.6.0 with no upper bound.\nEntering a new year (2026.x.x) is not automatically breaking—always consult the release notes.\n\n\n\n\nSpecifying Positron version requirements\nAdd a positron entry under the engines section of your package.json to declare the minimum build that your extension supports.\n{\n    \"engines\": {\n        \"vscode\": \"^1.74.0\",    // VS Code 1.74.0 or later\n        \"positron\": \"^2025.6.0\" // Positron 2025.6.0 or later\n    }\n}\n\n\n@posit-dev/positron versioning\nYou can check the version compatibility table in the @posit-dev/positron package to check for any breaking changes you may need to be aware of.",
     "crumbs": [
       "Guides",
-      "Extending Positron",
-      "Extension Development"
+      "Extending Positron"
     ]
   },
   {
@@ -3427,8 +3516,7 @@
     "text": "Next steps\n\nResources\n\nStart quickly with the Positron extension template.\nSee more examples of the available API in the showcase extension.\nComplete type documentation is available on npm.\nBrowse the source code of the API package repository.\nFor inspiration, browse real-world extensions built with the Positron API, like Julia for Positron and Shiny.\n\n\n\nGet help\n\nAsk questions in GitHub discussions.\nFile bugs in the API repository.\n\n\n\n\n\n\n\nNote\n\n\n\nStart with the extension template to get a working setup quickly. Then add features one at a time as you learn the API.",
     "crumbs": [
       "Guides",
-      "Extending Positron",
-      "Extension Development"
+      "Extending Positron"
     ]
   },
   {
